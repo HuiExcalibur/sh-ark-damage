@@ -1,0 +1,65 @@
+name: "界面或功能问题"
+description: "报告页面、交互、分享、导出或本地存档等功能异常"
+title: "[问题] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        感谢反馈。请尽量提供可复现的配置与环境信息。
+
+        提交前请移除分享链接、导出文件或截图里不愿公开的内容；截图可直接附在 Issue 中。
+  - type: textarea
+    id: summary
+    attributes:
+      label: "问题描述"
+      description: "简要说明发生了什么。"
+      placeholder: "例如：切换模组后结果没有刷新。"
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: "复现步骤"
+      placeholder: |
+        1. 选择 ...
+        2. 设置 ...
+        3. 观察 ...
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: "期望结果"
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: "实际结果"
+      description: "可附报错信息、控制台输出或截图。"
+    validations:
+      required: true
+  - type: textarea
+    id: config
+    attributes:
+      label: "配置或分享链接"
+      description: "干员、技能、等级、专精、潜能、模组、模式与目标参数，或 `#cfg=` 链接 / 导出 JSON。请先移除不愿公开的内容。"
+      placeholder: "例如：能天使 · 过载模式 · 专精三 · 潜能 1 · 无模组 · 0 防 0 抗"
+    validations:
+      required: false
+  - type: input
+    id: environment
+    attributes:
+      label: "使用环境"
+      placeholder: "例如：Chrome 版本 / Windows 11 / 桌面端"
+    validations:
+      required: true
+  - type: checkboxes
+    id: confirmations
+    attributes:
+      label: "提交前确认"
+      options:
+        - label: "我已搜索现有 Issue，没有找到重复问题"
+          required: true
+        - label: "我已检查附件和配置中不含不想公开的信息"
+          required: false

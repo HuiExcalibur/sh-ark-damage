@@ -1,0 +1,9 @@
+{
+  "FGT-Y": {"text":"生命值高于50%时攻击速度+10","status":"active","when":"hpAbove","threshold":50,"type":"aspd","mode":"add","value":10,"feature":"self-hp-v1"},
+  "FOR-Y": {"text":"攻击速度+10","status":"active","when":"always","type":"aspd","mode":"add","value":10,"feature":"module-trait-v1"},
+  "MAR-X": {"text":"攻击空中单位时攻击力提升至110%","status":"conditional","when":"targetAir","type":"attackScale","mode":"mult","value":1.1,"missing":"未计入对空攻击倍率（攻击目标是否为空中单位未知）"},
+  "MAR-Y": {"text":"范围内存在地面敌人时攻击速度+8","status":"conditional","when":"groundInRange","type":"aspd","mode":"add","value":8,"missing":"未计入范围内有地面敌人时的攻速 +8"},
+  "ART-Y": {"text":"攻击时无视敌人100点的防御力","status":"review","when":"always","type":"defPen","mode":"flat","value":100,"missing":"未计入无视 100 防御（技能及独立伤害来源待核）"},
+  "SWO-Y": {"text":"攻击时无视敌人70点的防御力","status":"review","when":"always","type":"defPen","mode":"flat","value":70,"missing":"未计入无视 70 防御（技能及多段攻击适用范围待核）"},
+  "CCR-X": {"text":"无视目标10点法术抗性","status":"review","when":"always","type":"resPen","mode":"flat","value":10,"missing":"未计入无视 10 法抗（独立附伤适用范围待核）"}
+}

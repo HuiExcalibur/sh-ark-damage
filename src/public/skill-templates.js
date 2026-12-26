@@ -1,0 +1,68 @@
+/**
+ * Runtime skill-template identifiers. Kept in src/public/ so the build side and browser can
+ * statically bind every generated rule to the same ids the browser registers.
+ */
+export const SKILL_TEMPLATE = Object.freeze({
+  zero: 'skill.zero',
+  primary: 'skill.primary-hit',
+  steady: 'skill.steady-window',
+  drone: 'skill.drone-window',
+  droneScenarios: 'skill.drone-scenarios',
+  droneVolley: 'skill.drone-volley',
+  procWindow: 'skill.proc-window',
+  solo: 'skill.solo-target',
+  scatter: 'skill.scatter-window',
+  shock: 'skill.shock-window',
+  nextHit: 'skill.next-hit',
+  fixedWindow: 'skill.fixed-window',
+  healingStrike: 'skill.healing-strike',
+  progression: 'skill.progression',
+  burst: 'skill.burst',
+  ammo: 'skill.ammo',
+  periodic: 'skill.periodic',
+  sequence: 'skill.sequence',
+  follow: 'skill.follow',
+  strike: 'skill.strike',
+  volley: 'skill.volley',
+  normalDouble: 'skill.normal-double',
+  barrage: 'skill.barrage',
+  stats: 'skill.stats',
+  interval: 'skill.interval',
+});
+
+export const SKILL_TEMPLATE_BY_KIND = Object.freeze({
+  primary: SKILL_TEMPLATE.primary,
+  steady: SKILL_TEMPLATE.steady,
+  drone: SKILL_TEMPLATE.drone,
+  droneScenarios: SKILL_TEMPLATE.droneScenarios,
+  droneVolley: SKILL_TEMPLATE.droneVolley,
+  procWindow: SKILL_TEMPLATE.procWindow,
+  solo: SKILL_TEMPLATE.solo,
+  scatter: SKILL_TEMPLATE.scatter,
+  shock: SKILL_TEMPLATE.shock,
+  nextHit: SKILL_TEMPLATE.nextHit,
+  fixedWindow: SKILL_TEMPLATE.fixedWindow,
+  healingStrike: SKILL_TEMPLATE.healingStrike,
+  progression: SKILL_TEMPLATE.progression,
+  burst: SKILL_TEMPLATE.burst,
+  ammo: SKILL_TEMPLATE.ammo,
+  periodic: SKILL_TEMPLATE.periodic,
+  sequence: SKILL_TEMPLATE.sequence,
+  follow: SKILL_TEMPLATE.follow,
+  strike: SKILL_TEMPLATE.strike,
+  volley: SKILL_TEMPLATE.volley,
+  normalDouble: SKILL_TEMPLATE.normalDouble,
+  barrage: SKILL_TEMPLATE.barrage,
+  stats: SKILL_TEMPLATE.stats,
+  interval: SKILL_TEMPLATE.interval,
+});
+
+export const SINGLE_CAST_SKILL_TEMPLATES = Object.freeze(new Set([
+  SKILL_TEMPLATE.sequence,
+  SKILL_TEMPLATE.follow,
+  SKILL_TEMPLATE.barrage,
+  SKILL_TEMPLATE.ammo,
+  SKILL_TEMPLATE.burst,
+  SKILL_TEMPLATE.nextHit,
+  SKILL_TEMPLATE.shock,
+]));

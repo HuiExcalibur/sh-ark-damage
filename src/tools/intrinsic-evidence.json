@@ -1,0 +1,92 @@
+{
+  "schema": "sh-ark-damage.intrinsic-evidence/v1",
+  "note": "项目维护的校正假设与稳定的本地逻辑标识；仅保存规范化后的最小派生事实，数值与目标身份按项目内数据核对。",
+  "moduleTalentTargets": [
+    {
+      "operatorId": "char_1012_skadi2",
+      "moduleType": "BAR-Y",
+      "stage": 2,
+      "targetTalent": "捕食习性",
+      "correctionId": "module-talent-target|char_1012_skadi2|BAR-Y|2|捕食习性",
+      "basis": "项目校正假设"
+    },
+    {
+      "operatorId": "char_1012_skadi2",
+      "moduleType": "BAR-Y",
+      "stage": 3,
+      "targetTalent": "捕食习性",
+      "correctionId": "module-talent-target|char_1012_skadi2|BAR-Y|3|捕食习性",
+      "basis": "项目校正假设"
+    },
+    {
+      "operatorId": "char_300_phenxi",
+      "moduleType": "ISW-α",
+      "stage": 2,
+      "targetTalent": "陈述苦难",
+      "correctionId": "module-talent-target|char_300_phenxi|ISW-α|2|陈述苦难",
+      "basis": "项目校正假设"
+    },
+    {
+      "operatorId": "char_300_phenxi",
+      "moduleType": "ISW-α",
+      "stage": 3,
+      "targetTalent": "陈述苦难",
+      "correctionId": "module-talent-target|char_300_phenxi|ISW-α|3|陈述苦难",
+      "basis": "项目校正假设"
+    }
+  ],
+  "enhancedTalentVariants": [
+    {
+      "operatorId": "char_4193_lemuen",
+      "talentOrder": 1,
+      "variant": 3,
+      "name": "跨境追缉许可",
+      "potentialMin": 5,
+      "moduleType": "DEA-X",
+      "stage": 2,
+      "text": "精英或领袖敌人在拉特兰干员的攻击范围内停留超过5（-2）秒后被通缉，受到来自拉特兰干员的伤害提升22%（+3%），来自蕾缪安的伤害改为提升28%（+3%）；蕾缪安可以攻击到所有被通缉的目标",
+      "values": {
+        "interval": 5,
+        "damage_scale": 1.22,
+        "damage_scale_add": 0.06
+      },
+      "correctionId": "enhanced-talent-variant|char_4193_lemuen|1|3|DEA-X|2|跨境追缉许可",
+      "basis": "项目校正假设"
+    },
+    {
+      "operatorId": "char_4193_lemuen",
+      "talentOrder": 1,
+      "variant": 4,
+      "name": "跨境追缉许可",
+      "potentialMin": 5,
+      "moduleType": "DEA-X",
+      "stage": 3,
+      "text": "精英或领袖敌人在拉特兰干员的攻击范围内停留超过4（-2）秒后被通缉，受到来自拉特兰干员的伤害提升25%（+3%），来自蕾缪安的伤害改为提升35%（+3%）；蕾缪安可以攻击到所有被通缉的目标",
+      "values": {
+        "interval": 4,
+        "damage_scale": 1.25,
+        "damage_scale_add": 0.10
+      },
+      "correctionId": "enhanced-talent-variant|char_4193_lemuen|1|4|DEA-X|3|跨境追缉许可",
+      "basis": "项目校正假设"
+    }
+  ],
+  "labelInferences": [
+    {
+      "operatorId": "char_1046_sbell2",
+      "talentOrder": 1,
+      "label": "第一天赋",
+      "correctionId": "label-inference|char_1046_sbell2|1|第一天赋",
+      "basis": "项目校正假设",
+      "reason": "页面天赋块按顺序排列；第一块缺少显式标签，第二块已显式标注为第二天赋，故第一块按顺序推断为第一天赋。"
+    },
+    {
+      "operatorId": "char_4152_morphs",
+      "talentOrder": 1,
+      "label": "第一天赋",
+      "correctionId": "label-inference|char_4152_morphs|1|第一天赋",
+      "basis": "项目校正假设",
+      "reason": "页面天赋块按顺序排列；第一块缺少显式标签，第二块已显式标注为第二天赋，故第一块按顺序推断为第一天赋。"
+    }
+  ]
+}

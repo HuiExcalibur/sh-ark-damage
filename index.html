@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#e7f4ff">
+  <title>鲨戈尔演算台 · sh-ark-damage</title>
+  <meta name="description" content="鲨戈尔演算台（sh-ark-damage）：基于 PRTS 数据的明日方舟伤害计算工具。选择干员、技能、专精、模组、潜能和玩法模式即可查看理论伤害；支持干员搜索、一步撤销和高级配置，并可查看逐步计算明细与导出结果。">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23e3f3ff'/%3E%3Cpath d='M32 6 12 17.5v29L32 58l20-11.5v-29z' fill='none' stroke='%231267af' stroke-width='3'/%3E%3Cpath d='M32 18 22 38h6l-2 10 12-17h-7z' fill='%231267af'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./src/runtime/styles.css">
+  <link rel="stylesheet" href="./src/runtime/workbench.css">
+  <link rel="stylesheet" href="./src/runtime/share-image.css">
+  <link rel="stylesheet" href="./src/runtime/ux.css">
+  <link rel="stylesheet" href="./src/runtime/covenant-picker.css">
+  <link rel="stylesheet" href="./src/runtime/watermark.css">
+</head>
+<body>
+  <a class="skip-link" href="#app">跳到主要内容</a>
+  <div id="app"></div>
+  <div id="calc-announcer" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></div>
+  <noscript>
+    <div style="padding:32px;color:#17313f;font-family:sans-serif">
+      鲨戈尔演算台需要启用 JavaScript 才能运行。请在浏览器中启用后刷新页面。
+    </div>
+  </noscript>
+  <script type="module" src="./src/runtime/ui/app.js"></script>
+</body>
+</html>

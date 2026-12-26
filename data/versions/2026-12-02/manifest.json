@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "datasetVersion": "2026-12-02",
+  "dataSchemaVersion": 1,
+  "runtimeContractVersion": 2,
+  "engineVersion": "1.27.0",
+  "engineCompatibility": {
+    "minVersion": "1.27.0",
+    "maxVersionExclusive": "1.28.0"
+  },
+  "capabilities": [
+    "skill-rules-v1",
+    "passives-v3",
+    "module-mechanics-v1",
+    "direct-damage-v1",
+    "runtime-contract-v2"
+  ],
+  "source": {
+    "snapshot": {
+      "source": "PRTS Wiki API",
+      "sourceUrl": "https://prts.wiki/",
+      "fetchedAt": "2026-12-23",
+      "operatorCount": 443,
+      "skillCount": 978,
+      "moduleCount": 515,
+      "notes": "干员和模组属性来自 PRTS Cargo API；潜能结合 Cargo 与干员页，技能各等级描述来自干员页。"
+    }
+  },
+  "files": {
+    "operators": {
+      "path": "operators.json",
+      "bytes": 2608231,
+      "sha256": "f29f53e3dd03fdd5c22ce3642ba93ba8e9186e91ad995f3dcc5b8d99de5c9735"
+    },
+    "skillFields": {
+      "path": "skill-fields.json",
+      "bytes": 4976784,
+      "sha256": "5deca83541cd155a4ddc88d93ec0e03313aadb1f25fe91ef4c07d23dc73e2797"
+    },
+    "skillRules": {
+      "path": "skill-rules.json",
+      "bytes": 797092,
+      "sha256": "47acf75c41deb1c12ecfbba02e6e5f7d3f6628c4a65abe984ee70c13060e751c"
+    },
+    "passives": {
+      "path": "passives.json",
+      "bytes": 1084690,
+      "sha256": "f53deb5d324c85c260624ce8934d82f805ad72d00e8acf5fee370ee2fbbd4c78"
+    },
+    "mechanics": {
+      "path": "mechanics.json",
+      "bytes": 7115,
+      "sha256": "20d19228de3cac0854c7e5ca9f4c4413be3eb003310923083a0f848c92040aaf"
+    }
+  }
+}

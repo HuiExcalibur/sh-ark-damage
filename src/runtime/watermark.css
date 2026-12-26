@@ -1,0 +1,151 @@
+/* A版晴海微光：天空至海底渐变底色，固定覆盖视口。 */
+html {
+  background:
+    radial-gradient(ellipse 64% 57% at 67% -9%, #e7fbff 0%, #a1dcff 31%, transparent 91%) fixed,
+    linear-gradient(178deg, #6eb8ed 0%, #5c9dd6 30%, #376faa 58%, #143663 100%) fixed;
+  background-size: cover;
+}
+
+/* 全站淡水印：精确文本 sh-ark-damage，只铺页面底层背景，不覆盖卡片与正文。 */
+body {
+  background-color: transparent;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='190' viewBox='0 0 320 190'%3E%3Ctext x='160' y='95' transform='rotate(-24 160 95)' text-anchor='middle' font-family='sans-serif' font-size='15' letter-spacing='1.4' fill='%233f6b7d' fill-opacity='0.08'%3Esh-ark-damage%3C/text%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 320px 190px;
+}
+
+/* A版晴海微光：固定光束层，与双鲨底图、文字水印共存。 */
+#app::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: .73;
+  background: url("./sunbeams.svg") center / 100% 100% no-repeat;
+}
+
+@media (prefers-contrast: more), (forced-colors: active) {
+  #app::before {
+    display: none;
+  }
+}
+
+/* 全站深海双鲨背景：固定视口伪元素，位于实色卡片下层，只在页面下部空隙露出。
+   1440×900：图顶 y≈535、图高 960，仅露出上方 365px；顶部 150px 渐显，最大 10% 不透明度。
+   宽高始终保持 3:2：16:9 时铺满宽度；超宽限制 180vh 并两侧渐隐；矮高比底端渐隐。 */
+body::after {
+  content: "";
+  position: fixed;
+  top: 59.4444vh;
+  left: 50%;
+  z-index: -1;
+  width: min(100vw, 180vh);
+  height: min(66.6667vw, 120vh);
+  transform: translateX(-50%);
+  background: url("./specter-background.webp") center top / contain no-repeat;
+  opacity: 0.1;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 150px, #000 calc(100% - 160px), transparent 100%);
+  mask-image: linear-gradient(to bottom, transparent 0, #000 150px, #000 calc(100% - 160px), transparent 100%);
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+@media (min-aspect-ratio: 9/5) and (min-width: 1061px) {
+  body::after {
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 150px, #000 calc(100% - 160px), transparent 100%), linear-gradient(to right, transparent 0, #000 8%, #000 92%, transparent 100%);
+    -webkit-mask-composite: source-in;
+    mask-image: linear-gradient(to bottom, transparent 0, #000 150px, #000 calc(100% - 160px), transparent 100%), linear-gradient(to right, transparent 0, #000 8%, #000 92%, transparent 100%);
+    mask-composite: intersect;
+  }
+}
+
+@media (max-width: 760px) {
+  .site-footer::after {
+    content: "";
+    display: block;
+    width: 152px;
+    height: 16px;
+    margin: -10px auto 12px;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='18' viewBox='0 0 180 18'%3E%3Ctext x='90' y='12' text-anchor='middle' font-family='sans-serif' font-size='13' letter-spacing='1.6' fill='%233f6b7d' fill-opacity='0.15'%3Esh-ark-damage%3C/text%3E%3C/svg%3E") center / contain no-repeat;
+    pointer-events: none;
+  }
+}
+
+/* 第四阶段幽灵鲨装饰：仅界面层伪元素，不占布局、不进分享图。 */
+.calc-page:has(> .workspace) {
+  position: relative;
+}
+
+.calc-page:has(> .workspace)::after {
+  content: "";
+  position: absolute;
+  top: 5px;
+  right: 36px;
+  z-index: 1;
+  width: 68px;
+  height: 68px;
+  background: url("./specter-peek.webp") center / contain no-repeat;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.ux-detail-head > :first-child {
+  margin-right: 72px;
+}
+
+.ux-detail-head [data-action="ux-close"] {
+  position: relative;
+}
+
+.ux-detail-head [data-action="ux-close"]::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: calc(100% + 8px);
+  z-index: 1;
+  width: 64px;
+  height: 64px;
+  transform: translateY(-50%);
+  background: url("./specter-notes.webp") center / contain no-repeat;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+@media (max-width: 1060px) {
+  body::after {
+    inset: 0;
+    width: auto;
+    height: auto;
+    transform: none;
+    background-position: right center;
+    background-size: cover;
+    opacity: 0.03;
+    -webkit-mask-image: none;
+    mask-image: none;
+    -webkit-mask-composite: initial;
+    mask-composite: initial;
+  }
+}
+
+@media (max-width: 760px) {
+  .calc-page:has(> .workspace)::after {
+    top: 15px;
+    right: 18px;
+    width: 56px;
+    height: 56px;
+  }
+
+  .ux-detail-head > :first-child {
+    margin-right: 64px;
+  }
+
+  .ux-detail-head [data-action="ux-close"]::before {
+    right: calc(100% + 6px);
+    width: 58px;
+    height: 58px;
+  }
+}

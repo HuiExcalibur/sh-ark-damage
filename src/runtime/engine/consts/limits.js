@@ -1,0 +1,21 @@
+// 执行器与外部模块输入的数值安全上限；语义不同者不复用同一常量。
+export const MAX_DIRECT_DAMAGE_COMPONENTS = 64;
+export const MAX_SKILL_SEGMENTS = 32;
+export const MAX_HITS_PER_SEGMENT = 100;
+export const MAX_CAST_ROUNDS = 1000;
+export const MAX_EXPLICIT_TRIGGER_COUNT = 1_000_000;
+export const MAX_COMPONENT_TEXT_LENGTH = 160;
+export const MAX_SKILL_SEGMENT_NAME_LENGTH = 80;
+
+export const DRONE_MAX_COUNT = 10;
+export const DRONE_MAX_PERCENT = 300;
+export const DRONE_BLAST_MAX_ATTEMPTS = 1000;
+
+export const MAX_OVERLOAD_WAVE_INTERVAL_FRAMES = 100_000;
+
+export const MAX_CYCLE_SEQUENCE_LENGTH = 100;
+export const MAX_PROGRESSION_STAGES = 100;
+export const MAX_PROGRESSION_PARAMETER_VALUE = 10000;
+
+export const MAX_MODULE_DIRECT_DAMAGE_COMPONENTS = 30;
+export const MAX_SOURCE_URL_LENGTH = 400;

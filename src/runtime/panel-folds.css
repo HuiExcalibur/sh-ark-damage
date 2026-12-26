@@ -1,0 +1,134 @@
+/* 配置板块独立折叠、重要动态摘要与紧凑复选点击区 */
+
+.panel-folds-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin: -4px 1px -2px;
+}
+.panel-folds-toolbar-label {
+  margin-right: auto;
+  width: fit-content;
+  max-width: 100%;
+  padding: 3px 8px;
+  border-radius: var(--radius-sm);
+  background: rgba(242, 249, 255, .93);
+  color: var(--text);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+.panel-folds-bulk-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 30px;
+  padding: 5px 10px;
+  border: 1px solid var(--line-strong);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--text-secondary);
+  font-family: var(--sans);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.2;
+  cursor: pointer;
+  transition: background .15s, border-color .15s, color .15s;
+}
+.panel-folds-bulk-btn:hover {
+  color: var(--primary-strong);
+  background: var(--primary-soft);
+  border-color: var(--primary-line);
+}
+.panel-folds-bulk-btn:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+.control-card .card-title-wrap h2 { min-width: 0; }
+.panel-fold-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  max-width: 100%;
+  margin: -3px -2px;
+  padding: 3px 2px;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  line-height: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.panel-fold-toggle:hover { color: var(--primary-strong); }
+.panel-fold-toggle:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+.panel-fold-arrow {
+  flex: 0 0 auto;
+  width: 8px;
+  height: 8px;
+  border-right: 1.8px solid currentColor;
+  border-bottom: 1.8px solid currentColor;
+  transform: rotate(45deg);
+  transition: transform .15s, color .15s;
+}
+.panel-fold-toggle[aria-expanded="false"] .panel-fold-arrow {
+  transform: rotate(-45deg);
+}
+.panel-fold-title {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.control-card.is-panel-collapsed > :not(.card-head):not(.panel-fold-summary) {
+  display: none !important;
+}
+.control-card.is-panel-collapsed > .card-head { margin-bottom: 0; }
+.control-card.is-panel-collapsed { padding-bottom: 15px; }
+
+.panel-fold-summary {
+  display: none;
+  margin: 10px 0 0;
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface-soft);
+  color: var(--text-secondary);
+  font-size: 11.5px;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+.control-card.is-panel-collapsed > .panel-fold-summary {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  overflow: hidden;
+}
+
+/* 缩小 .check-row 的空白点击范围；触控设备保持 44px 可达高度。 */
+#controls-root .check-row,
+.control-card .check-row {
+  width: fit-content;
+  max-width: 100%;
+  min-height: 24px;
+}
+@media (pointer: coarse) {
+  #controls-root .check-row,
+  .control-card .check-row {
+    min-height: 44px;
+    align-items: center;
+    padding-top: 4px;
+    padding-bottom: 4px;
+  }
+  #controls-root .check-row .check-box,
+  .control-card .check-row .check-box {
+    margin-top: 0;
+  }
+}

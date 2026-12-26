@@ -1,0 +1,1835 @@
+{
+  "schema": "sh-ark-damage.sixstar-scope/v1",
+  "basisDataset": "2026-12-23.10",
+  "note": "只对基准数据集未接入的 6★ 天赋块分类。scope=inScope 表示本体单目标范围内；outOfScope 表示召唤物/纯团队/额外目标/团队事件；notDamage 表示不改变对敌 HP 伤害。后续新接入规则后由构建脚本仅统计仍未接入的条目。",
+  "rows": [
+    {
+      "id": "char_112_siege:talent:2",
+      "operator": "推进之王",
+      "name": "粉碎",
+      "scope": "notDamage",
+      "subtype": "resource",
+      "reason": "仅技力：周围四格内有敌人倒下时获得1点技力。",
+      "needed": null
+    },
+    {
+      "id": "char_134_ifrit:talent:2",
+      "operator": "伊芙利特",
+      "name": "莱茵回路",
+      "scope": "notDamage",
+      "subtype": "resource",
+      "reason": "仅技力：每6秒额外回复2点技力。",
+      "needed": null
+    },
+    {
+      "id": "char_180_amgoat:talent:2",
+      "operator": "艾雅法拉",
+      "name": "乱火",
+      "scope": "notDamage",
+      "subtype": "resource",
+      "reason": "仅部署时随机获得7~15点技力（基础原文；攻击速度段为模组更新，不并入本天赋块）。",
+      "needed": null
+    },
+    {
+      "id": "char_291_aglina:talent:2",
+      "operator": "安洁莉娜",
+      "name": "兼职工作",
+      "scope": "notDamage",
+      "subtype": "healing",
+      "reason": "仅治疗：技能未开启时，全场友方单位每秒回复20点生命。",
+      "needed": null
+    },
+    {
+      "id": "char_147_shining:talent:1",
+      "operator": "闪灵",
+      "name": "黑恶魔的庇护",
+      "scope": "notDamage",
+      "subtype": "defense",
+      "reason": "仅防御：攻击范围内友方单位防御力+60。",
+      "needed": null
+    },
+    {
+      "id": "char_179_cgbird:talent:1",
+      "operator": "夜莺",
+      "name": "白恶魔的庇护",
+      "scope": "notDamage",
+      "subtype": "defense",
+      "reason": "仅法抗：攻击范围内友方单位法术抗性+15。",
+      "needed": null
+    },
+    {
+      "id": "char_179_cgbird:talent:2",
+      "operator": "夜莺",
+      "name": "转瞬即逝的幻影",
+      "scope": "outOfScope",
+      "subtype": "summon",
+      "reason": "幻影（独立召唤单位）：无法攻击和阻挡，75法抗、30%物理闪避、吸引攻击并持续流失生命。",
+      "needed": null
+    },
+    {
+      "id": "char_136_hsguma:talent:1",
+      "operator": "星熊",
+      "name": "战术装甲",
+      "scope": "notDamage",
+      "subtype": "defense",
+      "reason": "仅承伤：获得25%概率的伤害抵挡（基础原文；模组才追加成功抵挡后攻击力+35%，不并入）。",
+      "needed": null
+    },
+    {
+      "id": "char_136_hsguma:talent:2",
+      "operator": "星熊",
+      "name": "特种作战策略",
+      "scope": "notDamage",
+      "subtype": "defense",
+      "reason": "仅防御：在场时所有友方【重装】职业干员防御力提升6%。",
+      "needed": null
+    },
+    {
+      "id": "char_202_demkni:talent:2",
+      "operator": "塞雷娅",
+      "name": "精神回复",
+      "scope": "notDamage",
+      "subtype": "resource",
+      "reason": "仅技力：每次回复友方生命值时额外回复该单位1点技力。",
+      "needed": null
+    },
+    {
+      "id": "char_172_svrash:talent:2",
+      "operator": "银灰",
+      "name": "鹰眼视觉",
+      "scope": "notDamage",
+      "subtype": "utility",
+      "reason": "仅功能性：攻击范围内敌人的隐匿效果失效，不改变伤害数值。",
+      "needed": null
+    },
+    {
+      "id": "char_263_skadi:talent:2",
+      "operator": "斯卡蒂",
+      "name": "迅捷出击",
+      "scope": "notDamage",
+      "subtype": "resource",
+      "reason": "仅再部署：自身再部署时间-10秒。",
+      "needed": null
+    },
+    {
+      "id": "char_010_chen:talent:1",
+      "operator": "陈",
+      "name": "呵斥",
+      "scope": "notDamage",
+      "subtype": "resource",
+      "reason": "仅技力：在场时每4秒回复全场友方角色1点攻击/受击技力。",
+      "needed": null
+    },
+    {
+      "id": "char_188_helage:talent:2",
+      "operator": "赫拉格",
+      "name": "运筹帷幄",
+      "scope": "notDamage",
+      "subtype": "healing",
+      "reason": "仅治疗：未阻挡敌人时每秒回复60生命。",
+      "needed": null
+    },
+    {
+      "id": "char_248_mgllan:talent:1",
+      "operator": "麦哲伦",
+      "name": "支援无人机·龙腾",
+      "scope": "outOfScope",
+      "subtype": "summon",
+      "reason": "可以使用5个不阻挡敌人的无人机（最多同时部署3个），功能随技能改变；输出/功能单位为无人机。",
+      "needed": null
+    },
+    {
+      "id": "char_248_mgllan:talent:2",
+      "operator": "麦哲伦",
+      "name": "光学折射配件",
+      "scope": "outOfScope",
+      "subtype": "summon",
+      "reason": "无人机在部署后20秒内处于隐匿状态（不会成为敌方远程单位目标）；是无人机及其周边隐匿。",
+      "needed": null
+    },
+    {
+      "id": "char_213_mostma:talent:1",
+      "operator": "莫斯提马",
+      "name": "技力光环·术师",
+      "scope": "notDamage",
+      "subtype": "resource",
+      "reason": "仅技力：在场时所有【术师】干员的技力自然回复速度+0.4/秒。",
+      "needed": null
+    },
+    {
+      "id": "char_213_mostma:talent:2",
+      "operator": "莫斯提马",
+      "name": "主观缓时",
+      "scope": "notDamage",
+      "subtype": "control",
+      "reason": "仅减速：攻击范围内的敌人移动速度-15%。",
+      "needed": null
+    },
+    {
+      "id": "char_017_huang:talent:1",
+      "operator": "煌",
+      "name": "紧急除颤",
+      "scope": "notDamage",
+      "subtype": "survival",
+      "reason": "仅生存：生命值低于25%时仅一次回复50%生命并在6秒内使生命不低于50%（基础原文；无视防御段为模组）。",
+      "needed": null
+    },
+    {
+      "id": "char_017_huang:talent:2",
+      "operator": "煌",
+      "name": "严酷训练",
+      "scope": "notDamage",
+      "subtype": "survival",
+      "reason": "仅获得抵抗：在战场停留15秒后获得抵抗（基础原文；攻击力/攻速段为模组）。",
+      "needed": null
+    },
+    {
+      "id": "char_225_haak:talent:2",
+      "operator": "阿",
+      "name": "药剂扩散",
+      "scope": "notDamage",
+      "subtype": "healing",
+      "reason": "仅治疗：自身受到的治疗量+20%。",
+      "needed": null
+    },
+    {
+      "id": "char_2014_nian:talent:1",
+      "operator": "年",
+      "name": "积甲成山",
+      "scope": "notDamage",
+      "subtype": "defense",
+      "reason": "仅生命上限：编入队伍时所有【重装】职业干员生命上限+16%。",
+      "needed": null
+    },
+    {
+      "id": "char_2014_nian:talent:2",
+      "operator": "年",
+      "name": "干明可鉴",
+      "scope": "notDamage",
+      "subtype": "defense",
+      "reason": "仅护盾：部署后立即获得3层护盾（基础原文；护盾破裂加攻为模组）。",
+      "needed": null
+    },
+    {
+      "id": "char_2013_cerber:talent:1",
+      "operator": "刻俄柏",
+      "name": "剥壳",
+      "scope": "inScope",
+      "subtype": "extraHit-defenseBase",
+      "reason": "攻击时对当前目标额外造成其防御力40%的法术伤害（基础天赋原文；50%为模组档）。这是来源本体的对当前目标附加法伤段。",
+      "needed": {
+        "mechanism": "每次攻击附加一段独立法伤，基数为目标防御×40%，单独走法术抗性与5%保底，不吃主击的物理穿透。",
+        "inputs": [
+          "目标防御（现有目标输入）",
+          "每击是否触发（默认触发）"
+        ]
+      }
+    },
+    {
+      "id": "char_222_bpipe:talent:2",
+      "operator": "风笛",
+      "name": "军事传统",
+      "scope": "notDamage",
+      "subtype": "resource",
+      "reason": "仅初始技力：编入队伍时所有【先锋】干员初始技力+6。",
+      "needed": null
+    },
+    {
+      "id": "char_250_phatom:talent:1",
+      "operator": "傀影",
+      "name": "镜中虚影",
+      "scope": "outOfScope",
+      "subtype": "summon",
+      "reason": "可以使用一个属性更强的虚影，虚影拥有同技能和独立再部署时间；输出单位为独立虚影。",
+      "needed": null
+    },
+    {
+      "id": "char_250_phatom:talent:2",
+      "operator": "傀影",
+      "name": "虚影精通",
+      "scope": "outOfScope",
+      "subtype": "summon",
+      "reason": "虚影的再部署时间-10秒；纯虚影管理。",
+      "needed": null
+    },
+    {
+      "id": "char_400_weedy:talent:1",
+      "operator": "温蒂",
+      "name": "工程蓄水炮",
+      "scope": "outOfScope",
+      "subtype": "summon",
+      "reason": "可以使用持续20秒的蓄水炮（独立单位），能攻击单个敌人并推开。",
+      "needed": null
+    },
+    {
+      "id": "char_400_weedy:talent:2",
+      "operator": "温蒂",
+      "name": "蓄水炮强化",
+      "scope": "outOfScope",
+      "subtype": "summon",
+      "reason": "蓄水炮推力增加一级；在温蒂周围4格内时令其每3秒获得1点技力；召唤物相关。",
+      "needed": null
+    },
+    {
+      "id": "char_113_cqbw:talent:1",
+      "operator": "W",
+      "name": "设伏",
+      "scope": "notDamage",
+      "subtype": "survival",
+      "reason": "仅生存：停留10秒后获得60%物法闪避且降低嘲讽（基础原文；未受伤加攻为模组）。",
+      "needed": null
+    },
+    {
+      "id": "char_358_lisa:talent:1",
+      "operator": "铃兰",
+      "name": "技力光环·辅助",
+      "scope": "notDamage",
+      "subtype": "resource",
+      "reason": "仅技力：在场时所有【辅助】干员技力自然回复速度+0.4/秒（基础原文；攻击力+6%/+9%为模组更新）。",
+      "needed": null
+    },
+    {
+      "id": "char_293_thorns:talent:1",
+      "operator": "棘刺",
+      "name": "神经腐蚀",
+      "scope": "inScope",
+      "subtype": "dot",
+      "reason": "攻击使当前目标在3秒内每秒受125点法术伤害（对会远程攻击的目标伤害加倍）；来源为本体的对当前目标DoT。",
+      "needed": {
+        "mechanism": "3秒周期法术DoT，每跳125点法伤，每跳独立走法术抗性与5%保底；会远程攻击的目标×2。",
+        "inputs": [
+          "checkbox“目标会远程攻击”（→×2）",
+          "有效跳数（默认3跳/3秒）"
+        ]
+      }
+    },
+    {
+      "id": "char_293_thorns:talent:2",
+      "operator": "棘刺",
+      "name": "故土潮声",
+      "scope": "notDamage",
+      "subtype": "healing",
+      "reason": "仅治疗：2秒内没有主动攻击时，每秒回复最大生命3.5%。",
+      "needed": null
+    },
+    {
+      "id": "char_416_zumama:talent:2",
+      "operator": "森蚺",
+      "name": "愈战愈勇",
+      "scope": "notDamage",
+      "subtype": "resource",
+      "reason": "仅阻挡时技力回复速度+0.2/秒（基础原文；生息演算40%物理脆弱为模组）。",
+      "needed": null
+    },
+    {
+      "id": "char_350_surtr:talent:2",
+      "operator": "史尔特尔",
+      "name": "余烬",
+      "scope": "notDamage",
+      "subtype": "survival",
+      "reason": "仅生存：受到致命伤害时生命不低于1，8秒后强制退场（基础原文；攻速+30为模组）。",
+      "needed": null
+    },
+    {
+      "id": "char_423_blemsh:talent:1",
+      "operator": "瑕光",
+      "name": "剑盾骑士",
+      "scope": "notDamage",
+      "subtype": "resource",
+      "reason": "仅技力：在场时所有受击回复技能在干员攻击时也回复1点技力。",
+      "needed": null
+    },
+    {
+      "id": "char_311_mudrok:talent:1",
+      "operator": "泥岩",
+      "name": "沃土予身",
+      "scope": "notDamage",
+      "subtype": "defense",
+      "reason": "仅护盾/治疗：每9秒获得1层护盾（最多3层），每层破裂时回复自身20%生命。",
+      "needed": null
+    },
+    {
+      "id": "char_311_mudrok:talent:2",
+      "operator": "泥岩",
+      "name": "手足相惜",
+      "scope": "notDamage",
+      "subtype": "defense",
+      "reason": "仅承伤：受到来自【萨卡兹】敌人的伤害降低30%（基础原文；对非萨卡兹伤害+20%为模组）。",
+      "needed": null
+    },
+    {
+      "id": "char_264_f12yin:talent:2",
+      "operator": "山",
+      "name": "强壮肉体",
+      "scope": "notDamage",
+      "subtype": "defense",
+      "reason": "仅防御/闪避：防御力+10%，获得15%物理闪避（基础原文；闪避后战栗为模组）。",
+      "needed": null
+    },
+    {
+      "id": "char_332_archet:talent:1",
+      "operator": "空弦",
+      "name": "兰登战术",
+      "scope": "notDamage",
+      "subtype": "resource",
+      "reason": "仅技力：在场时所有【狙击】干员攻击回复技能每2.5秒回复1点技力（基础原文；IS模式攻击力+50%为模组）。",
+      "needed": null
+    },
+    {
+      "id": "char_332_archet:talent:2",
+      "operator": "空弦",
+      "name": "铁弦",
+      "scope": "notDamage",
+      "subtype": "resource",
+      "reason": "仅护盾/技力：部署后获得一层护盾，破裂后获得7点技力。",
+      "needed": null
+    },
+    {
+      "id": "char_362_saga:talent:1",
+      "operator": "嵯峨",
+      "name": "劝善",
+      "scope": "notDamage",
+      "subtype": "utility",
+      "reason": "仅保命/选目标：致命伤害时敌人保留1点生命并重伤（击杀者+2技力）；峨不攻击重伤单位；不改变本体伤害数值。",
+      "needed": null
+    },
+    {
+      "id": "char_362_saga:talent:2",
+      "operator": "嵯峨",
+      "name": "清明",
+      "scope": "notDamage",
+      "subtype": "survival",
+      "reason": "仅生存：生命低于40%时仅一次获得70%物理闪避和每秒回复5%最大生命，持续15秒。",
+      "needed": null
+    },
+    {
+      "id": "char_2015_dusk:talent:2",
+      "operator": "夕",
+      "name": "点睛",
+      "scope": "outOfScope",
+      "subtype": "summon",
+      "reason": "部署后首次攻击敌人在目标位置召唤“小自在”（持续25秒）；属独立召唤物（IS中其护盾/附伤亦为召唤物输出）。",
+      "needed": null
+    },
+    {
+      "id": "char_456_ash:talent:1",
+      "operator": "灰烬",
+      "name": "辅助装备",
+      "scope": "notDamage",
+      "subtype": "control",
+      "reason": "仅控制：部署后对攻击范围内一个敌人及其周围敌人投掷闪光弹，眩晕4秒（基础原文；对这些敌人物理伤害+10%为模组）。",
+      "needed": null
+    },
+    {
+      "id": "char_456_ash:talent:2",
+      "operator": "灰烬",
+      "name": "突击手",
+      "scope": "notDamage",
+      "subtype": "resource",
+      "reason": "仅部署费用/技力：首次部署费用-3，并在部署后立即获得17技力。",
+      "needed": null
+    },
+    {
+      "id": "char_474_glady:talent:1",
+      "operator": "歌蕾蒂娅",
+      "name": "阿戈尔的波涛",
+      "scope": "notDamage",
+      "subtype": "defense",
+      "reason": "仅生存：在场时所有【深海猎人】干员每秒回复2.5%生命且受到【海怪】的物理与法术伤害降低25%。",
+      "needed": null
+    },
+    {
+      "id": "char_003_kalts:talent:1",
+      "operator": "凯尔希",
+      "name": "Mon3tr",
+      "scope": "outOfScope",
+      "subtype": "summon",
+      "reason": "可以使用并治疗Mon3tr（召唤物），Mon3tr不在凯尔希攻击范围内时防御归0；召唤物管理。",
+      "needed": null
+    },
+    {
+      "id": "char_003_kalts:talent:2",
+      "operator": "凯尔希",
+      "name": "不毁重构",
+      "scope": "outOfScope",
+      "subtype": "summon",
+      "reason": "Mon3tr（凯尔希的召唤物/独立单位）被击倒后，对周围8格所有敌人造成1200点真实伤害并晕眩3秒；来源是Mon3tr的退场事件，不是凯尔希本体对当前目标。",
+      "needed": null
+    },
+    {
+      "id": "char_1012_skadi2:talent:1",
+      "operator": "浊心斯卡蒂",
+      "name": "远古血亲",
+      "scope": "outOfScope",
+      "subtype": "summon",
+      "reason": "可以使用持续25秒的海嗣，海嗣攻击范围视为自身攻击范围的延伸；属召唤物。",
+      "needed": null
+    },
+    {
+      "id": "char_426_billro:talent:1",
+      "operator": "卡涅利安",
+      "name": "生命之餐",
+      "scope": "notDamage",
+      "subtype": "healing",
+      "reason": "仅治疗：开启技能时立即恢复40%最大生命值；蓄力时翻倍。",
+      "needed": null
+    },
+    {
+      "id": "char_426_billro:talent:2",
+      "operator": "卡涅利安",
+      "name": "蓄势待发",
+      "scope": "notDamage",
+      "subtype": "resource",
+      "reason": "仅技力：技力超过上限时自然回复速度+0.6/秒。",
+      "needed": null
+    },
+    {
+      "id": "char_485_pallas:talent:2",
+      "operator": "帕拉斯",
+      "name": "女神的振奋",
+      "scope": "notDamage",
+      "subtype": "healing",
+      "reason": "仅治疗：每攻击一名敌人时为自身与身前一格我方干员恢复40点生命值。",
+      "needed": null
+    },
+    {
+      "id": "char_1013_chen2:talent:1",
+      "operator": "假日威龙陈",
+      "name": "节约风气",
+      "scope": "inScope",
+      "subtype": "ammoWindow",
+      "reason": "在场时自身弹药类技能攻击时有20%概率不消耗对应弹药；其他狙击干员同改动不计（基础原文）。在有限弹药/次数窗口内提高可攻击次数，属本体技能次数窗口。",
+      "needed": {
+        "mechanism": "自身弹药不消耗概率20%：按期望把弹药窗口的攻击次数放大为N/(1−0.20)=1.25N，或逐击按期望次数；不建逐发随机。",
+        "inputs": [
+          "checkbox“当前技能为弹药类技能”",
+          "技能弹药数N（或直接输入期望攻击次数）"
+        ]
+      }
+    },
+    {
+      "id": "char_479_sleach:talent:1",
+      "operator": "琴柳",
+      "name": "不退之旗",
+      "scope": "outOfScope",
+      "subtype": "teamOnly",
+      "reason": "部署时持有军旗；军旗周围8格干员攻速+10、敌人攻速-10。受益者是周围队友；琴柳（执旗手）不进行伤害普攻，不进入本体DPS。",
+      "needed": null
+    },
+    {
+      "id": "char_479_sleach:talent:2",
+      "operator": "琴柳",
+      "name": "精神感召",
+      "scope": "notDamage",
+      "subtype": "resource",
+      "reason": "仅部署费用：部署后下一名部署的干员费用-2。",
+      "needed": null
+    },
+    {
+      "id": "char_430_fartth:talent:2",
+      "operator": "远牙",
+      "name": "屏息",
+      "scope": "notDamage",
+      "subtype": "utility",
+      "reason": "仅嘲讽/命中判定：技能开启时嘲讽降低，攻击无视目标物理闪避；当前单目标伤害链不含命中/闪避，不改变伤害数值。",
+      "needed": null
+    },
+    {
+      "id": "char_420_flamtl:talent:1",
+      "operator": "焰尾",
+      "name": "前锋剑术",
+      "scope": "inScope",
+      "subtype": "extraHit",
+      "reason": "触发闪避时，下一次攻击变为二连击并攻击所有阻挡的敌人（基础天赋原文）。对当前目标而言是多一段命中；“所有阻挡的敌人”的额外目标不计。",
+      "needed": {
+        "mechanism": "下一击命中次数×2，两段各自独立走防御/5%保底；只取当前目标。",
+        "inputs": [
+          "checkbox“本次攻击已因闪避变为二连击”"
+        ]
+      }
+    },
+    {
+      "id": "char_420_flamtl:talent:2",
+      "operator": "焰尾",
+      "name": "红松骑士团团长",
+      "scope": "notDamage",
+      "subtype": "defense",
+      "reason": "仅生存：在场时所有【卡西米尔】干员获得22%物理闪避。",
+      "needed": null
+    },
+    {
+      "id": "char_1014_nearl2:talent:1",
+      "operator": "耀骑士临光",
+      "name": "不畏苦暗",
+      "scope": "inScope",
+      "subtype": "onDeployDamage",
+      "reason": "部署时对周围四格所有敌人造成80%攻击力的真实伤害并晕眩3秒；上一名部署干员势力为【卡西米尔】时额外造成一次。来源本体，当前目标在范围内时计一次。",
+      "needed": {
+        "mechanism": "部署时一次性真实伤害：单次=80%攻击力，按触发次数结算（1次，或满足卡西米尔条件时2次）；每段独立走真实伤害路径。",
+        "inputs": [
+          "checkbox“上一名部署干员为卡西米尔”",
+          "目标处于周围四格"
+        ]
+      }
+    },
+    {
+      "id": "char_206_gnosis:talent:1",
+      "operator": "灵知",
+      "name": "坚冰",
+      "scope": "inScope",
+      "subtype": "fragile",
+      "reason": "攻击造成1秒寒冷；范围内寒冷的敌人受到25%的脆弱，冻结的敌人脆弱效果提升至2倍（基础原文）。直接改变本体对当前目标伤害。",
+      "needed": {
+        "mechanism": "目标脆弱：寒冷→fragile(all) 25%；冻结→50%（两档互斥，取一档）。",
+        "inputs": [
+          "目标温度三态枚举“无/寒冷/冻结”"
+        ]
+      }
+    },
+    {
+      "id": "char_206_gnosis:talent:2",
+      "operator": "灵知",
+      "name": "殊途同归",
+      "scope": "notDamage",
+      "subtype": "survival",
+      "reason": "仅抵抗：在场的谢拉格干员部署10秒后获得抵抗（基础原文；攻击力+10%/+15%为模组）。",
+      "needed": null
+    },
+    {
+      "id": "char_322_lmlee:talent:2",
+      "operator": "老鲤",
+      "name": "有备无患",
+      "scope": "notDamage",
+      "subtype": "control",
+      "reason": "仅控制：特性消耗5费用，抵消下一次眩晕/冻结并使攻击来源眩晕3秒。",
+      "needed": null
+    },
+    {
+      "id": "char_2023_ling:talent:1",
+      "operator": "令",
+      "name": "挑灯问梦",
+      "scope": "outOfScope",
+      "subtype": "summon",
+      "reason": "可以使用5个召唤物（最多同时部署3个），功能随技能选择改变；纯召唤物。",
+      "needed": null
+    },
+    {
+      "id": "char_4042_lumen:talent:1",
+      "operator": "流明",
+      "name": "凡人之愿",
+      "scope": "notDamage",
+      "subtype": "utility",
+      "reason": "仅抵抗：治疗目标获得4秒抵抗，目标生命>75%时6秒。",
+      "needed": null
+    },
+    {
+      "id": "char_4042_lumen:talent:2",
+      "operator": "流明",
+      "name": "应急处理",
+      "scope": "notDamage",
+      "subtype": "healing",
+      "reason": "仅治疗：攻击范围内友方受到异常状态时立刻治疗其80%攻击力生命（12秒冷却）。",
+      "needed": null
+    },
+    {
+      "id": "char_1023_ghost2:talent:1",
+      "operator": "归溟幽灵鲨",
+      "name": "拥抱自我",
+      "scope": "outOfScope",
+      "subtype": "summon",
+      "reason": "PRTS 归溟幽灵鲨修订 446459 第一天赋原文明确标注「<替身>使周围敌人……」。精二每秒 40% 法伤及 X 模组二、三级的 60%/80% 法伤均由替身造成，不计入本体；模组面板攻击力仍计入。",
+      "needed": null
+    },
+    {
+      "id": "char_1023_ghost2:talent:2",
+      "operator": "归溟幽灵鲨",
+      "name": "阿戈尔的深邃",
+      "scope": "notDamage",
+      "subtype": "defense",
+      "reason": "仅生命上限：编入队伍时所有【深海猎人】干员生命值+20%。",
+      "needed": null
+    },
+    {
+      "id": "char_4048_doroth:talent:1",
+      "operator": "多萝西",
+      "name": "共振装置",
+      "scope": "outOfScope",
+      "subtype": "summon",
+      "reason": "可以使用8个共振装置（最多拥有10个），部署后立刻在攻击范围内召唤2个；装置为陷阱/独立实体。",
+      "needed": null
+    },
+    {
+      "id": "char_4055_bgsnow:talent:1",
+      "operator": "鸿雪",
+      "name": "自动打字机",
+      "scope": "outOfScope",
+      "subtype": "summon",
+      "reason": "可使用持续25秒的“打字机”（独立单位），拥有同技能和独立再部署。",
+      "needed": null
+    },
+    {
+      "id": "char_1026_gvial2:talent:2",
+      "operator": "百炼嘉维尔",
+      "name": "医学背景",
+      "scope": "notDamage",
+      "subtype": "healing",
+      "reason": "仅治疗：受到的治疗效果提升20%，生命低于一半时提升至40%（基础原文；物理脆弱为模组）。",
+      "needed": null
+    },
+    {
+      "id": "char_4064_mlynar:talent:2",
+      "operator": "玛恩纳",
+      "name": "无动于衷",
+      "scope": "inScope",
+      "subtype": "reflect",
+      "reason": "在场时自身更容易受击，所有卡西米尔干员被攻击时反弹相当于玛恩纳攻击力15%的真实伤害。玛恩纳自身是卡西米尔，自身受击时对攻击者（当前目标）的反伤属于本体来源；队友受击触发部分属团队事件，不计。",
+      "needed": {
+        "mechanism": "本体受击反伤：单次=15%玛恩纳攻击力真实伤害，每次受击独立结算；只计本体自身受击触发。",
+        "inputs": [
+          "本体受击/反伤触发次数（number）",
+          "checkbox“本次反伤仅取本体受击”"
+        ]
+      }
+    },
+    {
+      "id": "char_4072_ironmn:talent:1",
+      "operator": "白铁",
+      "name": "战地工程师",
+      "scope": "outOfScope",
+      "subtype": "summon",
+      "reason": "可以携带3个支援装置（最多可部署2个），效果随技能改变；纯装置。",
+      "needed": null
+    },
+    {
+      "id": "char_4072_ironmn:talent:2",
+      "operator": "白铁",
+      "name": "节约经费",
+      "scope": "outOfScope",
+      "subtype": "summon",
+      "reason": "白铁周围8格的自身装置损毁时有70%概率回收、使白铁额外获得1个装置；装置管理。",
+      "needed": null
+    },
+    {
+      "id": "char_427_vigil:talent:1",
+      "operator": "伺夜",
+      "name": "狼群领袖",
+      "scope": "outOfScope",
+      "subtype": "summon",
+      "reason": "可以在战术点召唤由初始两只“狼影”构成的狼群协助作战；狼影每25秒增加一只（至多3只），每只使狼群阻挡+1且攻击额外造成一次伤害（基础原文）。狼群是独立单位并追加攻击，不是伺夜本体增伤。",
+      "needed": null
+    },
+    {
+      "id": "char_4065_judge:talent:1",
+      "operator": "斥罪",
+      "name": "律法卫士",
+      "scope": "notDamage",
+      "subtype": "defense",
+      "reason": "仅护盾：部署后获得50%生命上限屏障，每击倒一名敌人获得10%生命上限屏障（上限300%）。",
+      "needed": null
+    },
+    {
+      "id": "char_4065_judge:talent:2",
+      "operator": "斥罪",
+      "name": "荆棘环身",
+      "scope": "inScope",
+      "subtype": "reflect",
+      "reason": "拥有来源于自身的屏障时，每次受到攻击对目标造成相当于斥罪攻击力50%的法术伤害（基础原文）。来源本体、作用对象是攻击者（当前目标）的反伤。",
+      "needed": {
+        "mechanism": "受击反伤：单次=50%攻击力法伤，每次受击独立走法术抗性与5%保底；屏障本身不计伤害。",
+        "inputs": [
+          "checkbox“拥有来自自身的屏障”",
+          "受击/反伤触发次数"
+        ]
+      }
+    },
+    {
+      "id": "char_1020_reed2:talent:2",
+      "operator": "焰影苇草",
+      "name": "映耀",
+      "scope": "notDamage",
+      "subtype": "healing",
+      "reason": "仅治疗：治疗其他友方单位时，焰影苇草同时享受50%的治疗量。",
+      "needed": null
+    },
+    {
+      "id": "char_4080_lin:talent:1",
+      "operator": "林",
+      "name": "计出万全",
+      "scope": "inScope",
+      "subtype": "triggerDamage",
+      "reason": "琉璃璧受单次超过200点伤害时破碎，对周围所有敌人造成相当于林攻击力100%的法术伤害并晕眩1秒，8秒后再次生成（基础原文）。来源本体天赋的一次性触发伤害，当前目标在周围时计一次。",
+      "needed": {
+        "mechanism": "护盾破碎触发一次100%攻击力法伤，独立走法术抗性与5%保底；按触发次数结算，不建护盾受击仿真。",
+        "inputs": [
+          "本窗口破碎/触发次数（0..n，默认满收益）",
+          "目标处于周围"
+        ]
+      }
+    },
+    {
+      "id": "char_4080_lin:talent:2",
+      "operator": "林",
+      "name": "韬光",
+      "scope": "notDamage",
+      "subtype": "resource",
+      "reason": "仅技力：受到攻击时50%概率回复1点技力。",
+      "needed": null
+    },
+    {
+      "id": "char_2024_chyue:talent:2",
+      "operator": "重岳",
+      "name": "万象为宾",
+      "scope": "notDamage",
+      "subtype": "resource",
+      "reason": "仅技力：技能击倒至少一个敌人时回复3点技力。",
+      "needed": null
+    },
+    {
+      "id": "char_4082_qiubai:talent:2",
+      "operator": "仇白",
+      "name": "落英",
+      "scope": "notDamage",
+      "subtype": "control",
+      "reason": "仅控制：攻击时20%概率使目标束缚1.5秒。",
+      "needed": null
+    },
+    {
+      "id": "char_4087_ines:talent:2",
+      "operator": "伊内丝",
+      "name": "影哨",
+      "scope": "notDamage",
+      "subtype": "utility",
+      "reason": "仅隐匿/减速：攻击范围内敌人隐匿失效且移速-30%，撤退后影哨延续。",
+      "needed": null
+    },
+    {
+      "id": "char_1031_slent2:talent:1",
+      "operator": "淬羽赫默",
+      "name": "无声砥柱",
+      "scope": "notDamage",
+      "subtype": "defense",
+      "reason": "仅庇护：攻击范围内友军获得10%庇护，生命越低越强（低于30%时最大24%）。",
+      "needed": null
+    },
+    {
+      "id": "char_1031_slent2:talent:2",
+      "operator": "淬羽赫默",
+      "name": "丰润羽翼",
+      "scope": "notDamage",
+      "subtype": "healing",
+      "reason": "仅治疗：攻击范围内生命低于50%的友军每秒回复相当于淬羽赫默攻击力5%的生命。",
+      "needed": null
+    },
+    {
+      "id": "char_4027_heyak:talent:2",
+      "operator": "霍尔海雅",
+      "name": "曾有羽翼",
+      "scope": "notDamage",
+      "subtype": "control",
+      "reason": "仅失重：攻击范围内生命值高于80%的敌人失重（基础原文；法术脆弱为模组）。",
+      "needed": null
+    },
+    {
+      "id": "char_249_mlyss:talent:1",
+      "operator": "缪尔赛思",
+      "name": "净水即生命",
+      "scope": "outOfScope",
+      "subtype": "summon",
+      "reason": "可召唤流形复制待部署干员90%属性协助作战，流形被击败后刷新；独立召唤物。",
+      "needed": null
+    },
+    {
+      "id": "char_249_mlyss:talent:2",
+      "operator": "缪尔赛思",
+      "name": "开源节流",
+      "scope": "notDamage",
+      "subtype": "resource",
+      "reason": "仅部署费用：携带时【莱茵生命】干员部署费用-2，首名额外-1。",
+      "needed": null
+    },
+    {
+      "id": "char_1032_excu2:talent:1",
+      "operator": "圣约送葬人",
+      "name": "受选之人",
+      "scope": "inScope",
+      "subtype": "extraHitProb",
+      "reason": "攻击时有20%概率额外攻击一次；技能期间每消耗1颗弹药这个概率提升5%，技能结束时重置（基础原文）。额外一击是来源本体的对当前目标额外命中，需独立扣防。",
+      "needed": {
+        "mechanism": "概率额外命中：p=min(100%, 20% + 5%×技能期间已消耗弹药数)；每次额外命中独立走防御/5%保底。",
+        "inputs": [
+          "技能期间已消耗弹药数（或直接概率）",
+          "是否技能期间"
+        ]
+      }
+    },
+    {
+      "id": "char_1033_swire2:talent:2",
+      "operator": "琳琅诗怀雅",
+      "name": "破财消灾",
+      "scope": "notDamage",
+      "subtype": "survival",
+      "reason": "仅生存/费用：受到致命伤害时消耗5点部署费用使生命恢复到70%（费用翻倍）。",
+      "needed": null
+    },
+    {
+      "id": "char_1016_agoat2:talent:1",
+      "operator": "纯烬艾雅法拉",
+      "name": "氤氲",
+      "scope": "notDamage",
+      "subtype": "healing",
+      "reason": "仅治疗：普通治疗使目标每秒额外受到一次10%治疗量的增益治疗，持续6秒（最多3层）。",
+      "needed": null
+    },
+    {
+      "id": "char_1016_agoat2:talent:2",
+      "operator": "纯烬艾雅法拉",
+      "name": "火山灰疗愈",
+      "scope": "notDamage",
+      "subtype": "defense",
+      "reason": "仅生命/承伤：攻击范围内友方生命上限+6%，受到的元素损伤降低12%。",
+      "needed": null
+    },
+    {
+      "id": "char_1034_jesca2:talent:1",
+      "operator": "涤火杰西卡",
+      "name": "灵活应变",
+      "scope": "outOfScope",
+      "subtype": "summon",
+      "reason": "可以使用持续50秒的机动盾牌（装置）；部署后自身转向盾牌且自身与身后单位防御+15%；装置及其生存。",
+      "needed": null
+    },
+    {
+      "id": "char_1034_jesca2:talent:2",
+      "operator": "涤火杰西卡",
+      "name": "蓄能释放",
+      "scope": "outOfScope",
+      "subtype": "summon",
+      "reason": "机动盾牌受到伤害时50%概率使涤火杰西卡获得1点技力；装置相关。",
+      "needed": null
+    },
+    {
+      "id": "char_4088_hodrer:talent:2",
+      "operator": "赫德雷",
+      "name": "余火之氅",
+      "scope": "notDamage",
+      "subtype": "defense",
+      "reason": "仅庇护：使自身与身后一格的友军获得18%庇护（基础原文；物理伤害+10%为模组）。",
+      "needed": null
+    },
+    {
+      "id": "char_4011_lessng:talent:1",
+      "operator": "止颂",
+      "name": "苦痛专注",
+      "scope": "notDamage",
+      "subtype": "defense",
+      "reason": "仅承伤：阻挡时受到的来自非自身阻挡敌人的物理和法术伤害降低35%（基础原文；无视12%防御为模组）。",
+      "needed": null
+    },
+    {
+      "id": "char_4098_vvana:talent:2",
+      "operator": "薇薇安娜",
+      "name": "散华",
+      "scope": "notDamage",
+      "subtype": "defense",
+      "reason": "仅护盾：攻击精英或领袖敌人时18%概率获得一层仅抵挡近战攻击的护盾（最多1层）。",
+      "needed": null
+    },
+    {
+      "id": "char_245_cello:talent:1",
+      "operator": "塑心",
+      "name": "无词哀歌",
+      "scope": "notDamage",
+      "subtype": "elementInjury",
+      "reason": "仅元素损伤：攻击范围内敌人每秒受到10%攻击力凋亡损伤并停顿0.2秒；不直接造成元素HP伤害。",
+      "needed": null
+    },
+    {
+      "id": "char_245_cello:talent:2",
+      "operator": "塑心",
+      "name": "精神逆构",
+      "scope": "notDamage",
+      "subtype": "elementInjury",
+      "reason": "仅元素损伤：使攻击范围内敌人受到的凋亡损伤提高20%（基础原文；元素脆弱/150元素DoT为模组）。",
+      "needed": null
+    },
+    {
+      "id": "char_4121_zuole:talent:2",
+      "operator": "左乐",
+      "name": "守正自明",
+      "scope": "notDamage",
+      "subtype": "resource",
+      "reason": "仅技力：攻击时20%概率获得1点技力，生命低于50%时70%（基础原文；攻击力120%为模组）。",
+      "needed": null
+    },
+    {
+      "id": "char_2025_shu:talent:1",
+      "operator": "黍",
+      "name": "百谷长青",
+      "scope": "notDamage",
+      "subtype": "healing",
+      "reason": "仅治疗/庇护：治疗干员时对目标与周围四格播种：每秒恢复70生命、获得10%庇护。",
+      "needed": null
+    },
+    {
+      "id": "char_2025_shu:talent:2",
+      "operator": "黍",
+      "name": "天有四时",
+      "scope": "inScope",
+      "subtype": "teamAllStat",
+      "reason": "在场时：三名不同职业干员→所有干员生命上限+12%；三名相同职业→所有干员攻速+12；编队有至少四名【岁】→所有干员攻击力+12%且每4秒+1技力。黍自身在场且属于【岁】，攻速/攻击力两项作用于本体，计入；生命上限与技力不计。",
+      "needed": {
+        "mechanism": "条件全队增益中的本体部分：自身攻速+12、攻击力+12%。",
+        "inputs": [
+          "checkbox“场上至少三名相同职业干员”",
+          "checkbox“编队中至少四名岁干员”"
+        ]
+      }
+    },
+    {
+      "id": "char_4123_ela:talent:1",
+      "operator": "艾拉",
+      "name": "雷鸣地雷",
+      "scope": "outOfScope",
+      "subtype": "summon",
+      "reason": "仅排除地雷实体、库存与控制。目标受地雷影响时，艾拉本体的“正中靶心”必定触发，三技能的目标脆弱也作用于本体；两项均须按目标条件核算，不计作地雷伤害。",
+      "needed": null
+    },
+    {
+      "id": "char_4132_ascln:talent:1",
+      "operator": "阿斯卡纶",
+      "name": "死亡拘审",
+      "scope": "inScope",
+      "subtype": "dotStack",
+      "reason": "攻击对当前目标施加效果：移速-18%，每秒受到10%阿斯卡纶当前攻击力的法术伤害，持续25秒，最多叠加三层（基础原文）。来源本体的对当前目标DoT。",
+      "needed": {
+        "mechanism": "周期法术DoT：每跳=10%当前攻击力×层数（0..3），每层每跳独立走法术抗性与5%保底；按固定跳数×层数简化。",
+        "inputs": [
+          "层数0–3",
+          "有效跳数（25秒/1秒=25跳）",
+          "攻击力快照（可填当前攻击力）"
+        ]
+      }
+    },
+    {
+      "id": "char_4134_cetsyr:talent:1",
+      "operator": "魔王",
+      "name": "过往尘埃",
+      "scope": "notDamage",
+      "subtype": "healing",
+      "reason": "仅治疗/特性增幅：微尘碰撞友方时使其受到魔王特性效果提升至1.5倍6秒；特性为治疗向。",
+      "needed": null
+    },
+    {
+      "id": "char_4134_cetsyr:talent:2",
+      "operator": "魔王",
+      "name": "魔王残响",
+      "scope": "notDamage",
+      "subtype": "defense",
+      "reason": "仅承伤：在场时所有友方单位受到【萨卡兹】敌人的伤害降低10%。",
+      "needed": null
+    },
+    {
+      "id": "char_4133_logos:talent:1",
+      "operator": "逻各斯",
+      "name": "语汇演化",
+      "scope": "inScope",
+      "subtype": "extra",
+      "reason": "随机索敌不排除原目标。当前目标是范围内唯一可选敌人时，触发后的法术附伤仍落在该目标上；不计算其他敌人。",
+      "needed": "每次符合条件的攻击按实际概率加权独立结算后的法伤，基础档为 40% 概率、60% 攻击力；另核对模组重复执行与目标减益。"
+    },
+    {
+      "id": "char_4133_logos:talent:2",
+      "operator": "逻各斯",
+      "name": "剜魂具辞",
+      "scope": "inScope",
+      "subtype": "targetDebuff",
+      "reason": "攻击使目标在5秒内法术抗性-10，且受到的法术伤害提高150点（基础原文）。两项都改变本体对当前目标的法术伤害。",
+      "needed": {
+        "mechanism": "目标侧减益：当次即可生效，法抗-10；每段适用法伤在攻击倍率后、法抗前加150点，不当作攻击方增伤。",
+        "inputs": [
+          "checkbox“目标处于剜魂具辞效果中”（或剩余秒数）"
+        ]
+      }
+    },
+    {
+      "id": "char_1035_wisdel:talent:2",
+      "operator": "维什戴尔",
+      "name": "死魂灵的余息",
+      "scope": "outOfScope",
+      "subtype": "summon",
+      "reason": "部署完成后立刻在攻击范围内召唤一个魂灵之影，在魂灵之影周围时获得迷彩；召唤物。",
+      "needed": null
+    },
+    {
+      "id": "char_4145_ulpia:talent:1",
+      "operator": "乌尔比安",
+      "name": "本性的坚守",
+      "scope": "notDamage",
+      "subtype": "healing",
+      "reason": "仅治疗：每次受到伤害时治疗自身100点生命；生命低于50%时提升至160点。",
+      "needed": null
+    },
+    {
+      "id": "char_4146_nymph:talent:1",
+      "operator": "妮芙",
+      "name": "失魂",
+      "scope": "inScope",
+      "subtype": "dotElemental",
+      "reason": "攻击处于凋亡损伤爆发期间的敌人时，使其每秒受到相当于攻击力40%的元素伤害，持续至爆发结束（基础原文）。来源本体、对当前目标的元素HP持续伤害。",
+      "needed": {
+        "mechanism": "元素DoT：每跳=40%攻击力元素伤害，走元素伤害抗性与5%保底；按有效跳数汇总，不累计损伤条。",
+        "inputs": [
+          "checkbox“目标处于凋亡损伤爆发期间”",
+          "有效跳数/剩余秒数"
+        ]
+      }
+    },
+    {
+      "id": "char_4138_narant:talent:2",
+      "operator": "娜仁图亚",
+      "name": "婀娜虚影",
+      "scope": "notDamage",
+      "subtype": "survival",
+      "reason": "仅生存：获得35%物理与法术闪避，周围8格内敌人物理/法术命中率-20%（基础原文；未受伤加攻为模组）。",
+      "needed": null
+    },
+    {
+      "id": "char_4058_pepe:talent:1",
+      "operator": "佩佩",
+      "name": "往昔传承",
+      "scope": "notDamage",
+      "subtype": "resource",
+      "reason": "仅技力：技能期间每击倒1名敌人，技能结束时获得1点技力，至多回复14点。",
+      "needed": null
+    },
+    {
+      "id": "char_1019_siege2:talent:2",
+      "operator": "维娜·维多利亚",
+      "name": "无拘的锋芒",
+      "scope": "notDamage",
+      "subtype": "control",
+      "reason": "仅战栗：对每个敌人首次造成伤害时使其战栗4秒（基础原文；对颤抖目标伤害+15%为模组）。",
+      "needed": null
+    },
+    {
+      "id": "char_1502_crosly:talent:1",
+      "operator": "弑君者",
+      "name": "吞咽苦厄",
+      "scope": "notDamage",
+      "subtype": "survival",
+      "reason": "仅生存：技能持续期间自身周围烟雾中的地面敌人物理与法术命中率-20%。",
+      "needed": null
+    },
+    {
+      "id": "char_4026_vulpis:talent:2",
+      "operator": "忍冬",
+      "name": "蓄势",
+      "scope": "notDamage",
+      "subtype": "resource",
+      "reason": "仅费用回复/治疗：在场时部署费用自然回复速度+10%；4秒未受伤时每秒恢复4%最大生命。",
+      "needed": null
+    },
+    {
+      "id": "char_1038_whitw2:talent:1",
+      "operator": "荒芜拉普兰德",
+      "name": "头狼",
+      "scope": "outOfScope",
+      "subtype": "summon",
+      "reason": "浮游单元（独立单位）每在场上停留20秒依次获得：伤害上限+10%、造成伤害使目标特殊能力失效2秒、数量+1（基础原文）。是独立实体状态机，不是本体对当前目标。",
+      "needed": null
+    },
+    {
+      "id": "char_1038_whitw2:talent:2",
+      "operator": "荒芜拉普兰德",
+      "name": "叙拉古的荣幸",
+      "scope": "notDamage",
+      "subtype": "resource",
+      "reason": "仅初始技力：编入队伍时所有【叙拉古】干员初始技力+5（基础原文；首次触发技能后攻速+10为模组）。",
+      "needed": null
+    },
+    {
+      "id": "char_1040_blaze2:talent:1",
+      "operator": "烛煌",
+      "name": "熔点引爆",
+      "scope": "inScope",
+      "subtype": "procElemental",
+      "reason": "全场有敌人灼燃损伤爆发开始时，立即对其造成350%攻击力元素伤害并回复12%最大生命（基础原文）。来源本体的对爆发目标单次伤害；当前目标爆发时计一次。",
+      "needed": {
+        "mechanism": "灼燃爆发触发一次350%攻击力元素伤害（每目标每次爆发一次），走元素伤害抗性与5%保底；回血不计入伤害。",
+        "inputs": [
+          "本窗口当前目标灼燃损伤爆发次数（默认0–n）"
+        ]
+      }
+    },
+    {
+      "id": "char_1040_blaze2:talent:2",
+      "operator": "烛煌",
+      "name": "绝处重燃",
+      "scope": "notDamage",
+      "subtype": "survival",
+      "reason": "仅生存：被击倒后倒地获得6000点屏障、不能攻击、每秒回复3%生命，回满后复活并使附近敌人晕眩5秒（基础原文；倒地反伤为模组）。",
+      "needed": null
+    },
+    {
+      "id": "char_2026_yu:talent:1",
+      "operator": "余",
+      "name": "礼尚往来",
+      "scope": "inScope",
+      "subtype": "dot",
+      "reason": "阻挡敌人时自身获得25%庇护，并使阻挡的目标每秒受到40%攻击力法伤和12%攻击力灼燃损伤（基础原文）。法伤DoT来源本体、对当前目标计入；灼燃损伤、庇护不计入HP伤害。",
+      "needed": {
+        "mechanism": "周期法伤：每跳=40%攻击力法伤，每跳独立走法抗与5%保底，按秒×跳数；灼燃损伤另行记录、不并入HP伤害。",
+        "inputs": [
+          "checkbox“目标被自身阻挡”",
+          "有效跳数/秒数"
+        ]
+      }
+    },
+    {
+      "id": "char_2026_yu:talent:2",
+      "operator": "余",
+      "name": "闲云隐市",
+      "scope": "notDamage",
+      "subtype": "healing",
+      "reason": "仅治疗：场上干员数量不低于4时，自身每秒回复1.5%生命与元素损伤（基础原文；低血增伤为模组）。",
+      "needed": null
+    },
+    {
+      "id": "char_4010_etlchi:talent:1",
+      "operator": "隐德来希",
+      "name": "萃血",
+      "scope": "inScope",
+      "subtype": "dotFixed",
+      "reason": "每次攻击偷取目标75点生命上限（最高1350），并使目标每秒受到200点法术伤害，持续5秒（基础原文）。来源本体、对当前目标的固定法术DoT；偷取生命上限不计伤害。",
+      "needed": {
+        "mechanism": "固定法术DoT：每跳200点法伤×持续5秒，每跳独立走法抗与5%保底；按施加次数/有效跳数简化，不建刷新时间轴。",
+        "inputs": [
+          "本次窗口有效跳数（默认5跳/次施加）或施加次数"
+        ]
+      }
+    },
+    {
+      "id": "char_4010_etlchi:talent:2",
+      "operator": "隐德来希",
+      "name": "重盈",
+      "scope": "notDamage",
+      "subtype": "survival",
+      "reason": "仅生存：生命低于25%时仅一次立刻回复50%最大生命，之后受到的物理伤害降低10%。",
+      "needed": null
+    },
+    {
+      "id": "char_4179_monstr:talent:1",
+      "operator": "Mon3tr",
+      "name": "自我修复",
+      "scope": "outOfScope",
+      "subtype": "teamOnly",
+      "reason": "可在攻击范围内的地面使用一个仅可被自身治疗的重构体；重构体周围友方单位攻击力+15%，治疗时可额外跳跃（基础原文）。只增益其他友方，Mon3tr本体为链愈师不靠该攻击输出；召唤物本体与治疗跳数也不计。",
+      "needed": null
+    },
+    {
+      "id": "char_4194_rmixer:talent:2",
+      "operator": "信仰搅拌机",
+      "name": "架盾送客仪礼",
+      "scope": "notDamage",
+      "subtype": "defense",
+      "reason": "仅屏障：8秒内未主动攻击时获得相当于生命上限15%的屏障（基础原文；拥有自身屏障时攻击+15%为模组）。",
+      "needed": null
+    },
+    {
+      "id": "char_1041_angel2:talent:1",
+      "operator": "新约能天使",
+      "name": "火力电台",
+      "scope": "inScope",
+      "subtype": "extra",
+      "reason": "新约能天使自身消耗弹药也能触发本体轰炸。只计当前目标可被轰炸选中时的本体伤害，不推演队友耗弹或其他溅射目标。",
+      "needed": "按本轮消耗发数逐发判定，基础档每发 25% 概率，单次 150% 攻击力物伤先扣防再加权。三技能一轮耗 5 发，不能再乘五连击段数。"
+    },
+    {
+      "id": "char_1042_phatm2:talent:1",
+      "operator": "酒神",
+      "name": "形为心役",
+      "scope": "notDamage",
+      "subtype": "elementInjury",
+      "reason": "仅元素损伤：攻击附带30%攻击力神经损伤，并对目标周围其他敌人造成20%攻击力神经损伤；不直接造成HP伤害。",
+      "needed": null
+    },
+    {
+      "id": "char_1042_phatm2:talent:2",
+      "operator": "酒神",
+      "name": "堕梦",
+      "scope": "notDamage",
+      "subtype": "elementInjury",
+      "reason": "仅元素损伤/攻速削弱：全场神经损伤爆发期间敌人攻速-12；攻击范围内敌人普通攻击时受70点神经损伤。",
+      "needed": null
+    },
+    {
+      "id": "char_1043_leizi2:talent:2",
+      "operator": "司霆惊蛰",
+      "name": "追责",
+      "scope": "inScope",
+      "subtype": "onSkillDamage",
+      "reason": "开启技能时，使攻击范围内所有地面地块落雷，对所有敌人造成100%攻击力法术伤害并战栗2秒（基础原文）。来源本体、开技一次性触发；只计当前目标落在范围内的一次。",
+      "needed": {
+        "mechanism": "onSkillActivate 触发一次100%攻击力法伤，独立走法抗与5%保底；按开技次数计。",
+        "inputs": [
+          "本窗口开技/触发次数（默认1次）",
+          "checkbox“当前目标位于地面且在攻击范围内”"
+        ]
+      }
+    },
+    {
+      "id": "char_4195_radian:talent:1",
+      "operator": "电弧",
+      "name": "卡带里的灵感",
+      "scope": "outOfScope",
+      "subtype": "summon",
+      "reason": "可以使用5个召唤物（最多同时部署3个），功能随技能选择改变（基础原文）。",
+      "needed": null
+    },
+    {
+      "id": "char_4195_radian:talent:2",
+      "operator": "电弧",
+      "name": "加油~",
+      "scope": "outOfScope",
+      "subtype": "summon",
+      "reason": "电弧的召唤物获得相当于电弧自身12%攻击力、防御力、生命值的鼓舞效果（基础原文）。只作用于召唤物，不乘给电弧本体；召唤物独立面板不在范围。",
+      "needed": null
+    },
+    {
+      "id": "char_4195_radian:talent:3",
+      "operator": "电弧",
+      "name": "后备精通Ⅰ",
+      "scope": "notDamage",
+      "subtype": "meta",
+      "reason": "仅集成战略事件解锁：解锁不期而遇/传说事件的电弧选项。",
+      "needed": null
+    },
+    {
+      "id": "char_4195_radian:talent:4",
+      "operator": "电弧",
+      "name": "后备精通Ⅱ",
+      "scope": "notDamage",
+      "subtype": "meta",
+      "reason": "仅集成战略分队元效果：特勤分队效果提升；原文未给任何对敌伤害数值。",
+      "needed": null
+    },
+    {
+      "id": "char_4195_radian:talent:5",
+      "operator": "电弧",
+      "name": "招募精通Ⅰ",
+      "scope": "notDamage",
+      "subtype": "meta",
+      "reason": "仅集成战略招募资源：被招募时希望消耗-4、被进阶时希望消耗-2。",
+      "needed": null
+    },
+    {
+      "id": "char_4195_radian:talent:6",
+      "operator": "电弧",
+      "name": "招募精通Ⅱ",
+      "scope": "notDamage",
+      "subtype": "meta",
+      "reason": "仅集成战略招募资源：招募券上限+1、护盾值+2、剩余烛火+1等。",
+      "needed": null
+    },
+    {
+      "id": "char_4195_radian:talent:7",
+      "operator": "电弧",
+      "name": "战斗精通Ⅰ",
+      "scope": "outOfScope",
+      "subtype": "summon",
+      "reason": "在【岁的界园志异】中，每到达新的一层电弧依次获得：召唤物部署费用-9、召唤物同时部署数量+2、召唤物攻击速度+35、召唤物不再消耗部署位（基础原文）。只服务召唤物，属模式专属召唤物管理。",
+      "needed": null
+    },
+    {
+      "id": "char_4195_radian:talent:8",
+      "operator": "电弧",
+      "name": "战斗精通Ⅱ",
+      "scope": "notDamage",
+      "subtype": "defense",
+      "reason": "仅生存：界园志异中电弧和其召唤物生命值、防御力+30%，法术抗性+15。",
+      "needed": null
+    },
+    {
+      "id": "char_4202_haruka:talent:1",
+      "operator": "遥",
+      "name": "浮光泡影",
+      "scope": "notDamage",
+      "subtype": "defense",
+      "reason": "仅庇护：每过一个攻击间隔使范围内一名友方获得30%庇护的浮泡。",
+      "needed": null
+    },
+    {
+      "id": "char_4202_haruka:talent:2",
+      "operator": "遥",
+      "name": "扶摇花火",
+      "scope": "notDamage",
+      "subtype": "healing",
+      "reason": "仅治疗：浮泡破碎时为其所在单位治疗相当于遥攻击力25%的生命。",
+      "needed": null
+    },
+    {
+      "id": "char_1044_hsgma2:talent:1",
+      "operator": "斩业星熊",
+      "name": "业火",
+      "scope": "notDamage",
+      "subtype": "survival",
+      "reason": "仅生存：生命降至0时进入“我执”，承伤累积至生命上限200%才被击倒，未受伤时回血。",
+      "needed": null
+    },
+    {
+      "id": "char_4182_oblvns:talent:2",
+      "operator": "丰川祥子",
+      "name": "毋畏遗忘",
+      "scope": "outOfScope",
+      "subtype": "teamOnly",
+      "reason": "对敌人造成伤害使Fever+3（资源）；其他Ave Mujica成员攻击范围延伸；攻击范围内干员攻击速度+12（基础原文）。原文限定“攻击范围内”，受益者是范围内队友、不含本体站位，属纯队友增益。",
+      "needed": null
+    },
+    {
+      "id": "char_4204_mantra:talent:1",
+      "operator": "真言",
+      "name": "噤声限域",
+      "scope": "inScope",
+      "subtype": "procElemental",
+      "reason": "场上敌人触发麻痹效果时，立即受到相当于真言攻击力135%的元素伤害；触发麻痹时有10%概率不消耗麻痹层数（基础原文）。来源本体、对触发目标的一次性元素伤害；不耗层仅资源。",
+      "needed": {
+        "mechanism": "麻痹触发事件→单次135%攻击力元素伤害，走元素伤害抗性与5%保底；按触发次数汇总。",
+        "inputs": [
+          "本窗口当前目标麻痹触发次数",
+          "checkbox“真言在场”"
+        ]
+      }
+    },
+    {
+      "id": "char_4204_mantra:talent:2",
+      "operator": "真言",
+      "name": "全局洞悉",
+      "scope": "notDamage",
+      "subtype": "control",
+      "reason": "仅控制：距离真言最近的一个侵入点出场的敌人出现时立刻获得1层麻痹。",
+      "needed": null
+    },
+    {
+      "id": "char_1047_halo2:talent:1",
+      "operator": "溯光星源",
+      "name": "数据建模",
+      "scope": "inScope",
+      "subtype": "statStack",
+      "reason": "对敌人造成停顿效果时，自身攻速+1，最多叠加18次（基础原文）。直接改变本体攻速属性。",
+      "needed": {
+        "mechanism": "自身攻速+已叠层数（每层+1，0–18），作用于攻速属性；不推叠层过程。",
+        "inputs": [
+          "number“已叠层数”0–18（默认满）"
+        ]
+      }
+    },
+    {
+      "id": "char_1046_sbell2:talent:1",
+      "operator": "圣聆初雪",
+      "name": "无垠的雪景",
+      "scope": "inScope",
+      "subtype": "terrainProc",
+      "reason": "攻击范围内的地面每隔5.5秒产生一层积雪，地面敌人经过时立即受到75%攻击力法术伤害，积雪层数另带减速（基础原文）。来源本体、经过当前目标时的一次性触发法伤。",
+      "needed": {
+        "mechanism": "积雪触发一次75%攻击力法伤，独立走法抗与5%保底；按当前窗口触发次数计，不建地块/层数/减速。",
+        "inputs": [
+          "本窗口当前目标经过积雪的触发次数",
+          "checkbox“目标为地面敌人”"
+        ]
+      }
+    },
+    {
+      "id": "char_1046_sbell2:talent:2",
+      "operator": "圣聆初雪",
+      "name": "圣山的祝福",
+      "scope": "notDamage",
+      "subtype": "control",
+      "reason": "仅控制/生存：受到伤害使敌人寒冷1.5秒；受到致命伤时回复全部生命并冻结自身4秒、攻击范围所有敌方8秒。",
+      "needed": null
+    },
+    {
+      "id": "char_1045_svash2:talent:1",
+      "operator": "凛御银灰",
+      "name": "开放性开局",
+      "scope": "notDamage",
+      "subtype": "resource",
+      "reason": "仅技力/再部署：待部署区加入“风雪之眼”并排序；左侧干员与自身部署时技力+4、下次再部署-20%（基础原文；攻击力+%为模组）。",
+      "needed": null
+    },
+    {
+      "id": "char_1045_svash2:talent:2",
+      "operator": "凛御银灰",
+      "name": "雪境先驱",
+      "scope": "notDamage",
+      "subtype": "defense",
+      "reason": "仅防御/生存：在场时【谢拉格】干员免疫冻结、防御+60且每秒回复1.5%最大生命，15秒后翻倍。",
+      "needed": null
+    },
+    {
+      "id": "char_4212_nasti:talent:1",
+      "operator": "娜斯提",
+      "name": "前方施工",
+      "scope": "outOfScope",
+      "subtype": "summon",
+      "reason": "可以携带3个装置（最多可部署2个），效果随技能改变；装置为召唤物。",
+      "needed": null
+    },
+    {
+      "id": "char_4212_nasti:talent:2",
+      "operator": "娜斯提",
+      "name": "注意安全",
+      "scope": "notDamage",
+      "subtype": "defense",
+      "reason": "仅庇护/技力：获得10%庇护；远程敌人出现后自身与高台干员15%庇护，每6秒+1技力。",
+      "needed": null
+    },
+    {
+      "id": "char_4056_titi:talent:1",
+      "operator": "缇缇",
+      "name": "凝固的时光",
+      "scope": "inScope",
+      "subtype": "extraHitDot",
+      "reason": "可攻击沉睡敌人；攻击非移动敌人时额外造成15%攻击力法术伤害；在场时沉睡中的敌人每秒受到30%攻击力法术伤害（基础原文）。两者都是来源本体的对当前目标额外法伤/DoT。",
+      "needed": {
+        "mechanism": "非移动目标：每次攻击附加一段15%攻击力法伤；沉睡目标：每秒30%攻击力法伤DoT；各段独立走法抗与5%保底。",
+        "inputs": [
+          "checkbox“目标非移动”",
+          "checkbox“目标处于沉睡”",
+          "DoT有效跳数"
+        ]
+      }
+    },
+    {
+      "id": "char_1050_chen3:talent:2",
+      "operator": "赤刃明霄陈",
+      "name": "寒暑觉知",
+      "scope": "notDamage",
+      "subtype": "healing",
+      "reason": "仅治疗/闪避：未受伤时每7秒随机治疗自身30%~160%攻击力生命，并闪避下次物理与法术攻击。",
+      "needed": null
+    },
+    {
+      "id": "char_2027_wang:talent:1",
+      "operator": "望",
+      "name": "铸子",
+      "scope": "outOfScope",
+      "subtype": "summon",
+      "reason": "可以使用6枚棋子（最多拥有7枚），棋子相连激活并触发效果；棋子为独立单位。",
+      "needed": null
+    },
+    {
+      "id": "char_2027_wang:talent:2",
+      "operator": "望",
+      "name": "料敌机先",
+      "scope": "outOfScope",
+      "subtype": "summon",
+      "reason": "棋子激活时所在连续直线每有一枚棋子，直线上所有棋子伤害+10%并无视9点法术抗性（最多3次，基础原文）。是棋子（独立单位）之间增益，不是望本体。",
+      "needed": null
+    },
+    {
+      "id": "char_4037_demetr:talent:1",
+      "operator": "贝洛内",
+      "name": "家族手段",
+      "scope": "inScope",
+      "subtype": "debuffDamageScale",
+      "reason": "攻击使目标在10秒内防御力降低7%（最多叠加5次），并使目标剩余生命越低自身对其伤害越高，剩余20%以下时最高128%（基础原文）。两者都直接改变本体对当前目标伤害。",
+      "needed": {
+        "mechanism": "目标防御-7%×层数（0–5）；本体对该目标伤害倍率按目标剩余生命给到最高1.28（≤20%时）。中间曲线原文未给，需显式输入倍率、不得补数。",
+        "inputs": [
+          "防御下降层数0–5",
+          "目标剩余生命比例或checkbox“目标生命≤20%”",
+          "显式伤害倍率1.0–1.28（中间值按输入）"
+        ]
+      }
+    },
+    {
+      "id": "char_4037_demetr:talent:2",
+      "operator": "贝洛内",
+      "name": "街头直觉",
+      "scope": "notDamage",
+      "subtype": "survival",
+      "reason": "仅闪避：获得40%的物理和法术闪避，部署后提高到80%并在20秒内逐渐衰减。",
+      "needed": null
+    },
+    {
+      "id": "char_1051_headb2:talent:1",
+      "operator": "怒潮凛冬",
+      "name": "汹涌怒火",
+      "scope": "outOfScope",
+      "subtype": "extraTarget",
+      "reason": "特性溅射造成的物理伤害提升24%，且溅射到的每个高台对周围四格所有地面敌人造成24%攻击力物理伤害和0.5秒停顿（基础原文）。两者只作用于溅射/额外目标，默认单目标下不增加当前主目标伤害。",
+      "needed": null
+    },
+    {
+      "id": "char_4226_veen:talent:2",
+      "operator": "维伊",
+      "name": "战争技艺",
+      "scope": "inScope",
+      "subtype": "dotStack",
+      "reason": "攻击和储存的能量使目标在5秒内每秒受到90点法术伤害，至多叠加3次（发射转置能量可以叠加3次）；维伊不以该效果影响的敌人为攻击目标（基础原文）。来源本体的对当前目标固定法伤DoT。",
+      "needed": {
+        "mechanism": "固定法伤DoT：每跳90点×层数（0–3）×5秒，每层每跳独立走法抗与5%保底；按有效跳数汇总。",
+        "inputs": [
+          "层数0–3",
+          "有效跳数（默认5秒）"
+        ]
+      }
+    },
+    {
+      "id": "char_4228_closur:talent:1",
+      "operator": "可露希尔",
+      "name": "精准投放",
+      "scope": "outOfScope",
+      "subtype": "summon",
+      "reason": "可以在战术点召唤指挥中心协助作战（15秒自动刷新）；范围内友方视为自身援军；召唤物。",
+      "needed": null
+    },
+    {
+      "id": "char_1052_kalts2:talent:1",
+      "operator": "凯尔希·思衡托",
+      "name": "遗尘守望",
+      "scope": "notDamage",
+      "subtype": "defense",
+      "reason": "仅生存：生命上限/防御+25%、阻挡+1、阻挡范围扩大，部署后起飞。",
+      "needed": null
+    },
+    {
+      "id": "char_1052_kalts2:talent:2",
+      "operator": "凯尔希·思衡托",
+      "name": "医者丰碑",
+      "scope": "notDamage",
+      "subtype": "healing",
+      "reason": "仅治疗/护盾：其他友方进入攻击范围获得护盾与每秒50点治疗30秒。",
+      "needed": null
+    },
+    {
+      "id": "char_1048_orchd2:talent:1",
+      "operator": "焰狐龙梓兰",
+      "name": "强击瓶专家",
+      "scope": "inScope",
+      "subtype": "attackScaleCount",
+      "reason": "部署后首次开启技能时，接下来50次攻击的攻击力提升至115%（基础原文）。直接改变本体逐击攻击倍率，按次数窗口生效。",
+      "needed": {
+        "mechanism": "attackScale 1.15，自首次开技起最多50次攻击；逐击消耗，不得按全程常驻×1.15。",
+        "inputs": [
+          "已生效/剩余攻击次数0–50（默认满50次）",
+          "checkbox“已首次开启技能”"
+        ]
+      }
+    },
+    {
+      "id": "char_4230_mcnist:talent:1",
+      "operator": "机械师",
+      "name": "结构性原理",
+      "scope": "outOfScope",
+      "subtype": "summon",
+      "reason": "可以使用一个持续30秒的结构性原理（独立再部署）；装置为独立单位。",
+      "needed": null
+    },
+    {
+      "id": "char_4230_mcnist:talent:2",
+      "operator": "机械师",
+      "name": "生命方程",
+      "scope": "notDamage",
+      "subtype": "defense",
+      "reason": "仅屏障：自身和结构性原理部署时获得最大生命30%的屏障，来自自身的屏障可抵挡超额伤害。",
+      "needed": null
+    },
+    {
+      "id": "char_4230_mcnist:talent:3",
+      "operator": "机械师",
+      "name": "后备精通Ⅰ",
+      "scope": "notDamage",
+      "subtype": "meta",
+      "reason": "仅集成战略临时助力：进入1层时作为临时助力加入队伍。",
+      "needed": null
+    },
+    {
+      "id": "char_4230_mcnist:talent:4",
+      "operator": "机械师",
+      "name": "后备精通Ⅱ",
+      "scope": "notDamage",
+      "subtype": "meta",
+      "reason": "仅集成战略分队元效果：特勤分队效果提升；原文未给任何对敌伤害数值。",
+      "needed": null
+    },
+    {
+      "id": "char_4230_mcnist:talent:5",
+      "operator": "机械师",
+      "name": "招募精通Ⅰ",
+      "scope": "notDamage",
+      "subtype": "meta",
+      "reason": "仅集成战略招募资源：被招募/进阶时希望消耗-4/-2。",
+      "needed": null
+    },
+    {
+      "id": "char_4230_mcnist:talent:6",
+      "operator": "机械师",
+      "name": "招募精通Ⅱ",
+      "scope": "notDamage",
+      "subtype": "meta",
+      "reason": "仅集成战略招募资源：零件箱容量+2、进阶获得结构性原理。",
+      "needed": null
+    },
+    {
+      "id": "char_4230_mcnist:talent:7",
+      "operator": "机械师",
+      "name": "战斗精通Ⅰ",
+      "scope": "notDamage",
+      "subtype": "defense",
+      "reason": "仅生存：黑流树海中机械师和其召唤物生命/防御+30%，法术抗性+15。",
+      "needed": null
+    },
+    {
+      "id": "char_4230_mcnist:talent:8",
+      "operator": "机械师",
+      "name": "战斗精通Ⅱ",
+      "scope": "inScope",
+      "subtype": "dot",
+      "reason": "在【沉沦者的黑流树海】中，机械师和其召唤物每秒对阻挡的敌人造成攻击力50%的法术伤害（基础原文）。机械师本体那一份是来源本体、对阻挡当前目标的周期法伤；召唤物那一份不计。",
+      "needed": {
+        "mechanism": "本体部分DoT：每跳=50%攻击力法伤，每跳独立走法抗与5%保底；按有效跳数。",
+        "inputs": [
+          "checkbox“目标被机械师本体阻挡”",
+          "有效跳数/秒数"
+        ]
+      }
+    },
+    {
+      "id": "char_4235_thumpy:talent:1",
+      "operator": "珊比",
+      "name": "探险理论",
+      "scope": "notDamage",
+      "subtype": "elementInjury",
+      "reason": "仅元素损伤：受到元素损伤-15%；造成物理伤害时附带10%攻击力侵蚀损伤并缩短目标侵蚀损伤冷却1秒。",
+      "needed": null
+    },
+    {
+      "id": "char_4235_thumpy:talent:2",
+      "operator": "珊比",
+      "name": "坚硬脚板",
+      "scope": "notDamage",
+      "subtype": "defense",
+      "reason": "仅防御/屏障：受到过来自珊比伤害的敌人侵蚀损伤爆发时，珊比获得8点防御力（最多30层）和250点屏障（基础原文；攻击力+5为模组）。",
+      "needed": null
+    },
+    {
+      "id": "char_4217_makoto:talent:1",
+      "operator": "结城理",
+      "name": "不羁之力",
+      "scope": "outOfScope",
+      "subtype": "summon",
+      "reason": "切换状态时停顿周围敌人；状态下结城理召唤人格面具作战，并改人格面具攻击间隔(+0.4)、攻击力+80%、生命+35%（基础原文）。输出单位为独立人格面具，不是结城理本体。",
+      "needed": null
+    },
+    {
+      "id": "char_4217_makoto:talent:2",
+      "operator": "结城理",
+      "name": "S.E.E.S.队长",
+      "scope": "outOfScope",
+      "subtype": "teamEvent",
+      "reason": "状态结束后，带领S.E.E.S.小队发动总攻击，对S.E.E.S.小队队员周围一定范围内的所有敌人造成相当于结城理攻击力430%的真实伤害（可叠加，基础原文）。多单位联合群体攻击，不是本体对当前目标。",
+      "needed": null
+    },
+    {
+      "id": "char_4231_clemnt:talent:1",
+      "operator": "克莱门莎",
+      "name": "生死定夺",
+      "scope": "inScope",
+      "subtype": "attackScaleProb",
+      "reason": "造成物理伤害时有25%概率攻击力提升至135%，目标防御力低于初始值时概率提升至50%（基础原文）。条件概率改变主击攻击倍率。",
+      "needed": {
+        "mechanism": "条件概率主击：attackScale 1.35，p=25%或50%；按期望（1+ p×0.35）或显式概率分支计入，不额外多打一段。",
+        "inputs": [
+          "checkbox“目标防御力低于初始值”（→50%，否则25%）"
+        ]
+      }
+    },
+    {
+      "id": "char_4231_clemnt:talent:2",
+      "operator": "克莱门莎",
+      "name": "习得性防御",
+      "scope": "notDamage",
+      "subtype": "defense",
+      "reason": "仅承伤：受到来自自身前方单位的物理和法术伤害降低30%，海怪来源降低50%。",
+      "needed": null
+    },
+    {
+      "id": "char_4246_dminon:talent:1",
+      "operator": "国度",
+      "name": "实质坍缩",
+      "scope": "inScope",
+      "subtype": "dotAura",
+      "reason": "自身攻击范围内弥漫“国度”，处于国度内的地面敌人攻速-15，每秒受到攻击力13%的法术伤害（基础原文）。来源本体、当前目标在国度内时的DoT。",
+      "needed": {
+        "mechanism": "每跳=13%攻击力法伤，每跳独立走法抗与5%保底；按有效跳数。",
+        "inputs": [
+          "checkbox“目标在国度内且为地面”",
+          "有效跳数/秒数"
+        ]
+      }
+    },
+    {
+      "id": "char_4246_dminon:talent:2",
+      "operator": "国度",
+      "name": "此身为界",
+      "scope": "inScope",
+      "subtype": "onExitDamage",
+      "reason": "自身离场时，对“国度”内的所有地面敌人造成相当于攻击力500%的法术伤害和5秒晕眩（基础原文）。来源本体、离场一次性触发；当前目标在国度内时计一次。",
+      "needed": {
+        "mechanism": "onExit 触发一次500%攻击力法伤，独立走法抗与5%保底；按离场/触发次数（每次部署最多1次）。",
+        "inputs": [
+          "checkbox“本次窗口本体离场”",
+          "checkbox“目标在国度内且为地面”"
+        ]
+      }
+    },
+    {
+      "id": "char_4244_tocka:talent:1",
+      "operator": "冻河",
+      "name": "夜的哑然",
+      "scope": "notDamage",
+      "subtype": "resource",
+      "reason": "仅技力/治疗：自身触发型效果触发时回复2点技力，并治疗攻击范围内一名友方80%攻击力生命。",
+      "needed": null
+    },
+    {
+      "id": "char_4244_tocka:talent:2",
+      "operator": "冻河",
+      "name": "雪的印痕",
+      "scope": "inScope",
+      "subtype": "dot",
+      "reason": "施加触发型效果后的下次普通攻击造成范围伤害，并使目标获得20%虚弱效果，持续6秒，期间每秒受到攻击力80%的法术伤害（基础原文）。来源本体的当前目标DoT；范围化的额外目标不计。",
+      "needed": {
+        "mechanism": "每跳=80%攻击力法伤×6跳（每秒），每跳独立走法抗与5%保底；只计当前目标。",
+        "inputs": [
+          "checkbox“已施加触发型效果且本次普攻命中”",
+          "有效跳数（默认6跳）"
+        ]
+      }
+    },
+    {
+      "id": "char_4247_oxi:talent:2",
+      "operator": "塔露拉",
+      "name": "我即火焰",
+      "scope": "inScope",
+      "subtype": "dotZone",
+      "reason": "在场时，全场敌人灼燃损伤爆发后5秒内，于可通行地面留下持续3秒的“足迹”，每0.3秒造成塔露拉攻击力12%的法术伤害（基础原文）。来源本体的区域周期法伤，当前目标站在足迹上时计入。",
+      "needed": {
+        "mechanism": "足迹DoT：每跳=12%攻击力法伤，每0.3秒一跳、持续3秒（约10跳/片）；按当前目标有效受击跳数汇总。",
+        "inputs": [
+          "当前目标有效受击跳数/足迹触发次数"
+        ]
+      }
+    },
+    {
+      "id": "char_4152_morphs:talent:1",
+      "operator": "莫菲丝",
+      "name": "卡尔顿一箩筐",
+      "scope": "outOfScope",
+      "subtype": "summon",
+      "reason": "攻击范围内敌人被击倒时召唤一只卡尔顿（最多4只）；无法再召唤则使一只卡尔顿额外堆叠一只；卡尔顿被击倒后有60%概率重生（基础原文）。独立召唤物状态机，不是本体。",
+      "needed": null
+    }
+  ]
+}

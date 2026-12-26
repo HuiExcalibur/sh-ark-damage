@@ -1,0 +1,1436 @@
+{
+  "schemaVersion": 1,
+  "kind": "third-party-calculator-crosscheck",
+  "reviewedAt": "2026-12-22",
+  "capturedAt": "2026-12-20T16:06:29+08:00",
+  "notGameEvidence": true,
+  "note": "第三方社区计算器对账，不是游戏实测，不写入 release-evidence；作为理论发布检查中的社区口径对账依据。",
+  "reviewedWith": {
+  "appVersion": "0.7.0",
+  "engineVersion": "1.27.0",
+  "datasetVersion": "2026-12-02"
+  },
+  "calculator": {
+    "name": "ArkDPS",
+    "url": "https://ark-dps.com/zh/",
+    "author": "极夜星辰（社区）",
+    "pageVersion": "UOEP v0.18.0",
+    "pageStatement": "数据更新于2026年12月2日，对应游戏版本2.8.01"
+  },
+  "protocol": {
+    "fixed": "潜能1、最高阶段满级、信赖100%、专精三、模组等级3；目标为单个普通地面敌人，重量0，减伤0%。",
+    "targets": [
+      [
+        0,
+        0
+      ],
+      [
+        800,
+        30
+      ],
+      [
+        1200,
+        50
+      ]
+    ],
+    "metric": "ArkDPS 详情里的 DPH 与本地 metrics.finalDamage 比较；单技能多分量按页面列示求和后与本地对应轮伤比较；另设星熊一技能 30 秒总伤时序对照（首击设为 immediate）。其余依赖轮数/帧时序的总伤与 DPS 不作为正对照。",
+    "rounding": "ArkDPS 的 DPH 显示为整数，branches 保留其显示值；允许绝对值误差 0.51 来解释整数显示。多分量合计使用页面显示值直接相加；加权分支按页面分支值再取期望，不再猜测页面未显示的浮点。",
+    "branch": "lowerBranch 取显示分支的较小值，对照本项目明确未计该概率天赋的常规分支；weightedExpectation 使用该项目技能规则中的触发概率。"
+  },
+  "tolerance": 0.51,
+  "checks": [
+    {
+      "id": "arkdps-hoshiguma-s1",
+      "source": "arkdps",
+      "operatorId": "char_136_hsguma",
+      "skillId": "sk1",
+      "label": "星熊 · 战意",
+      "level": 10,
+      "potential": 1,
+      "moduleId": "mod2",
+      "moduleStage": 3,
+      "moduleLetter": "Y",
+      "note": "三档 DPH；ArkDPS 条件为未抵挡伤害，与本项目未启用该模组条件加攻的状态一致。",
+      "observations": [
+        {
+          "enemy": {
+            "defense": 0,
+            "resistance": 0
+          },
+          "arkDpsDph": "784 (物理)",
+          "branches": [
+            784
+          ],
+          "comparison": "single"
+        },
+        {
+          "enemy": {
+            "defense": 800,
+            "resistance": 30
+          },
+          "arkDpsDph": "39 (物理)",
+          "branches": [
+            39
+          ],
+          "comparison": "single"
+        },
+        {
+          "enemy": {
+            "defense": 1200,
+            "resistance": 50
+          },
+          "arkDpsDph": "39 (物理)",
+          "branches": [
+            39
+          ],
+          "comparison": "single"
+        }
+      ]
+    },
+    {
+      "id": "arkdps-hoshiguma-s3",
+      "source": "arkdps",
+      "operatorId": "char_136_hsguma",
+      "skillId": "sk3",
+      "label": "星熊 · 力之锯",
+      "level": 10,
+      "potential": 1,
+      "moduleId": "mod2",
+      "moduleStage": 3,
+      "moduleLetter": "Y",
+      "note": "三档 DPH；不比较由不同时序口径得到的轮数/总伤。",
+      "observations": [
+        {
+          "enemy": {
+            "defense": 0,
+            "resistance": 0
+          },
+          "arkDpsDph": "1344 (物理)",
+          "branches": [
+            1344
+          ],
+          "comparison": "single"
+        },
+        {
+          "enemy": {
+            "defense": 800,
+            "resistance": 30
+          },
+          "arkDpsDph": "544 (物理)",
+          "branches": [
+            544
+          ],
+          "comparison": "single"
+        },
+        {
+          "enemy": {
+            "defense": 1200,
+            "resistance": 50
+          },
+          "arkDpsDph": "144 (物理)",
+          "branches": [
+            144
+          ],
+          "comparison": "single"
+        }
+      ]
+    },
+    {
+      "id": "arkdps-angelina-s3",
+      "source": "arkdps",
+      "operatorId": "char_291_aglina",
+      "skillId": "sk3",
+      "label": "安洁莉娜 · 秘杖反重力模式",
+      "level": 10,
+      "potential": 1,
+      "moduleId": "mod1",
+      "moduleStage": 3,
+      "moduleLetter": "X",
+      "note": "三档 DPH；本地显式未计天赋攻速，因此仅比较 DPH。",
+      "observations": [
+        {
+          "enemy": {
+            "defense": 0,
+            "resistance": 0
+          },
+          "arkDpsDph": "1593 (法术)",
+          "branches": [
+            1593
+          ],
+          "comparison": "single"
+        },
+        {
+          "enemy": {
+            "defense": 800,
+            "resistance": 30
+          },
+          "arkDpsDph": "1115 (法术)",
+          "branches": [
+            1115
+          ],
+          "comparison": "single"
+        },
+        {
+          "enemy": {
+            "defense": 1200,
+            "resistance": 50
+          },
+          "arkDpsDph": "796 (法术)",
+          "branches": [
+            796
+          ],
+          "comparison": "single"
+        }
+      ]
+    },
+    {
+      "id": "arkdps-mountain-s2",
+      "source": "arkdps",
+      "operatorId": "char_264_f12yin",
+      "skillId": "sk2",
+      "label": "山 · 横扫架势",
+      "level": 10,
+      "potential": 1,
+      "moduleId": "mod2",
+      "moduleStage": 3,
+      "moduleLetter": "Y",
+      "note": "用 ArkDPS 显示的两个 DPH 分支，按 Y3 天赋的 25% 概率 ×170% 与本项目主击期望核对；容忍页面整数取整。",
+      "observations": [
+        {
+          "enemy": {
+            "defense": 0,
+            "resistance": 0
+          },
+          "arkDpsDph": "2118丨1246 (物理)",
+          "branches": [
+            2118,
+            1246
+          ],
+          "comparison": "weightedExpectation",
+          "chance": 0.25
+        },
+        {
+          "enemy": {
+            "defense": 800,
+            "resistance": 30
+          },
+          "arkDpsDph": "1318丨446 (物理)",
+          "branches": [
+            1318,
+            446
+          ],
+          "comparison": "weightedExpectation",
+          "chance": 0.25
+        },
+        {
+          "enemy": {
+            "defense": 1200,
+            "resistance": 50
+          },
+          "arkDpsDph": "918丨62 (物理)",
+          "branches": [
+            918,
+            62
+          ],
+          "comparison": "weightedExpectation",
+          "chance": 0.25
+        }
+      ]
+    },
+    {
+      "id": "arkdps-mountain-s3",
+      "source": "arkdps",
+      "operatorId": "char_264_f12yin",
+      "skillId": "sk3",
+      "label": "山 · 震地碎岩击",
+      "level": 10,
+      "potential": 1,
+      "moduleId": "mod2",
+      "moduleStage": 3,
+      "moduleLetter": "Y",
+      "note": "用 ArkDPS 显示的两个 DPH 分支，按本项目技能规则的 75% 概率加权，核对期望主击；容忍页面整数取整。",
+      "observations": [
+        {
+          "enemy": {
+            "defense": 0,
+            "resistance": 0
+          },
+          "arkDpsDph": "2353丨1384 (物理)",
+          "branches": [
+            2353,
+            1384
+          ],
+          "comparison": "weightedExpectation",
+          "chance": 0.75
+        },
+        {
+          "enemy": {
+            "defense": 800,
+            "resistance": 30
+          },
+          "arkDpsDph": "1553丨584 (物理)",
+          "branches": [
+            1553,
+            584
+          ],
+          "comparison": "weightedExpectation",
+          "chance": 0.75
+        },
+        {
+          "enemy": {
+            "defense": 1200,
+            "resistance": 50
+          },
+          "arkDpsDph": "1153丨184 (物理)",
+          "branches": [
+            1153,
+            184
+          ],
+          "comparison": "weightedExpectation",
+          "chance": 0.75
+        }
+      ]
+    },
+    {
+      "id": "arkdps-bagpipe-s3",
+      "source": "arkdps",
+      "operatorId": "char_222_bpipe",
+      "skillId": "sk3",
+      "label": "风笛 · 闭膛连发",
+      "level": 10,
+      "potential": 1,
+      "moduleId": "mod2",
+      "moduleStage": 3,
+      "moduleLetter": "Y",
+      "note": "用 ArkDPS 显示的两个 DPH 分支，按本项目技能规则的 33% 概率加权，核对期望主击；容忍页面整数取整。",
+      "observations": [
+        {
+          "enemy": {
+            "defense": 0,
+            "resistance": 0
+          },
+          "arkDpsDph": "2328丨1663 (物理)",
+          "branches": [
+            2328,
+            1663
+          ],
+          "comparison": "weightedExpectation",
+          "chance": 0.33
+        },
+        {
+          "enemy": {
+            "defense": 800,
+            "resistance": 30
+          },
+          "arkDpsDph": "1528丨863 (物理)",
+          "branches": [
+            1528,
+            863
+          ],
+          "comparison": "weightedExpectation",
+          "chance": 0.33
+        },
+        {
+          "enemy": {
+            "defense": 1200,
+            "resistance": 50
+          },
+          "arkDpsDph": "1128丨463 (物理)",
+          "branches": [
+            1128,
+            463
+          ],
+          "comparison": "weightedExpectation",
+          "chance": 0.33
+        }
+      ]
+    },
+    {
+      "id": "arkdps-exusiai-s3-zero-def",
+      "source": "arkdps",
+      "operatorId": "char_103_angel",
+      "skillId": "sk3",
+      "label": "能天使 · 过载模式（0防）",
+      "level": 10,
+      "potential": 1,
+      "moduleId": "mod2",
+      "moduleStage": 3,
+      "moduleLetter": "Y",
+      "note": "仅取 0 防的木桩，此时 ArkDPS 的满层无视防御条件不改变 DPH；800/30 与 1200/50 因条件不同不纳入此检查。",
+      "observations": [
+        {
+          "enemy": {
+            "defense": 0,
+            "resistance": 0
+          },
+          "arkDpsDph": "785 (物理)",
+          "branches": [
+            785
+          ],
+          "comparison": "single"
+        }
+      ]
+    },
+    {
+      "id": "arkdps-hoshiguma-s1-total-immediate",
+      "source": "arkdps",
+      "operatorId": "char_136_hsguma",
+      "skillId": "sk1",
+      "label": "星熊 · 战意（立即首击，30秒总计）",
+      "level": 10,
+      "potential": 1,
+      "moduleId": "mod2",
+      "moduleStage": 3,
+      "moduleLetter": "Y",
+      "metric": "totalDamage",
+      "firstHit": "immediate",
+      "note": "ArkDPS 的该行总伤相当于窗口内 25 次攻击；本项目在将首击设为立即命中后同样为 25 次。默认的保守首击 after 不在这个检查中。",
+      "observations": [
+        {
+          "enemy": {
+            "defense": 0,
+            "resistance": 0
+          },
+          "arkDpsTotal": "19600",
+          "branches": [
+            653
+          ],
+          "comparison": "single"
+        },
+        {
+          "enemy": {
+            "defense": 800,
+            "resistance": 30
+          },
+          "arkDpsTotal": "980",
+          "branches": [
+            33
+          ],
+          "comparison": "single"
+        },
+        {
+          "enemy": {
+            "defense": 1200,
+            "resistance": 50
+          },
+          "arkDpsTotal": "980",
+          "branches": [
+            33
+          ],
+          "comparison": "single"
+        }
+      ]
+    },
+    {
+      "id": "arkdps-silverash-s3",
+      "source": "arkdps",
+      "operatorId": "char_172_svrash",
+      "skillId": "sk3",
+      "label": "银灰 · 真银斩",
+      "level": 10,
+      "potential": 1,
+      "moduleId": "mod1",
+      "moduleStage": 3,
+      "moduleLetter": "X",
+      "metric": "roundDamage",
+      "tolerance": 1.01,
+      "note": "物理主击与 X 模组每轮附加法伤分别扣抗后求和；两分量页面值各自取整，合计允许 1.01 的显示误差。不比较轮数/总伤。",
+      "observations": [
+        {
+          "enemy": {
+            "defense": 0,
+            "resistance": 0
+          },
+          "arkDpsDph": "2707 (物理) + 271 (法术)",
+          "branches": [
+            2707,
+            271
+          ],
+          "comparison": "sumBranches"
+        },
+        {
+          "enemy": {
+            "defense": 800,
+            "resistance": 30
+          },
+          "arkDpsDph": "1907 (物理) + 190 (法术)",
+          "branches": [
+            1907,
+            190
+          ],
+          "comparison": "sumBranches"
+        },
+        {
+          "enemy": {
+            "defense": 1200,
+            "resistance": 50
+          },
+          "arkDpsDph": "1507 (物理) + 135 (法术)",
+          "branches": [
+            1507,
+            135
+          ],
+          "comparison": "sumBranches"
+        }
+      ]
+    },
+    {
+      "id": "arkdps-eyjafjalla-s3",
+      "source": "arkdps",
+      "operatorId": "char_180_amgoat",
+      "skillId": "sk3",
+      "label": "艾雅法拉 · 火山",
+      "level": 10,
+      "potential": 1,
+      "moduleId": "mod1",
+      "moduleStage": 3,
+      "moduleLetter": "X",
+      "note": "计入炎息与 X 模组法抗穿透，三档 DPH 按页面取整一致。",
+      "observations": [
+        {
+          "enemy": {
+            "defense": 0,
+            "resistance": 0
+          },
+          "arkDpsDph": "2016 (法术)",
+          "branches": [
+            2016
+          ],
+          "comparison": "single"
+        },
+        {
+          "enemy": {
+            "defense": 800,
+            "resistance": 30
+          },
+          "arkDpsDph": "1613 (法术)",
+          "branches": [
+            1613
+          ],
+          "comparison": "single"
+        },
+        {
+          "enemy": {
+            "defense": 1200,
+            "resistance": 50
+          },
+          "arkDpsDph": "1210 (法术)",
+          "branches": [
+            1210
+          ],
+          "comparison": "single"
+        }
+      ]
+    },
+    {
+      "id": "arkdps-poca-s2",
+      "source": "arkdps",
+      "operatorId": "char_197_poca",
+      "skillId": "sk2",
+      "label": "早露 · 分裂射击",
+      "level": 10,
+      "potential": 1,
+      "moduleId": "mod1",
+      "moduleStage": 3,
+      "moduleLetter": "X",
+      "note": "计入学生楷模自身加攻，三档 DPH 按页面取整一致；不假设重量穿防。",
+      "observations": [
+        {
+          "enemy": {
+            "defense": 0,
+            "resistance": 0
+          },
+          "arkDpsDph": "2439 (物理)",
+          "branches": [
+            2439
+          ],
+          "comparison": "single"
+        },
+        {
+          "enemy": {
+            "defense": 800,
+            "resistance": 30
+          },
+          "arkDpsDph": "1639 (物理)",
+          "branches": [
+            1639
+          ],
+          "comparison": "single"
+        },
+        {
+          "enemy": {
+            "defense": 1200,
+            "resistance": 50
+          },
+          "arkDpsDph": "1239 (物理)",
+          "branches": [
+            1239
+          ],
+          "comparison": "single"
+        }
+      ]
+    }
+  ],
+  "reviewed": [
+    {
+      "operatorId": "char_103_angel",
+      "skillId": "sk3",
+      "label": "能天使3过载模式",
+      "moduleLetter": "Y",
+      "moduleId": "mod2",
+      "moduleStage": 3,
+      "condition": "连续造成伤害至少25次，第二天赋快速弹匣无视防御力满层",
+      "readings": [
+        {
+          "enemy": {
+            "defense": 0,
+            "resistance": 0
+          },
+          "arkDps": "6016",
+          "arkTotal": "90243",
+          "arkDph": "785 (物理)",
+          "localDph": 784.718
+        },
+        {
+          "enemy": {
+            "defense": 800,
+            "resistance": 30
+          },
+          "arkDps": "1800",
+          "arkTotal": "26993",
+          "arkDph": "235 (物理)",
+          "localDph": 39.2359
+        },
+        {
+          "enemy": {
+            "defense": 1200,
+            "resistance": 50
+          },
+          "arkDps": "301",
+          "arkTotal": "4512",
+          "arkDph": "39 (物理)",
+          "localDph": 39.2359
+        }
+      ],
+      "disposition": "partial-match",
+      "summary": "0防DPH一致；800/30与1200/50 ArkDPS按快速弹匣满层条件计算，本地默认不假设叠层。"
+    },
+    {
+      "operatorId": "char_103_angel",
+      "skillId": "sk2",
+      "label": "能天使2扫射模式",
+      "moduleLetter": "Y",
+      "moduleId": "mod2",
+      "moduleStage": 3,
+      "condition": "连续造成伤害至少25次，第二天赋快速弹匣无视防御力满层",
+      "readings": [
+        {
+          "enemy": {
+            "defense": 0,
+            "resistance": 0
+          },
+          "arkDps": "4280",
+          "arkTotal": "64204",
+          "arkDph": "892 (物理)",
+          "localDph": 891.725
+        },
+        {
+          "enemy": {
+            "defense": 800,
+            "resistance": 30
+          },
+          "arkDps": "1640",
+          "arkTotal": "24604",
+          "arkDph": "342 (物理)",
+          "localDph": 91.725
+        },
+        {
+          "enemy": {
+            "defense": 1200,
+            "resistance": 50
+          },
+          "arkDps": "214",
+          "arkTotal": "3210",
+          "arkDph": "45 (物理)",
+          "localDph": 44.58625
+        }
+      ],
+      "disposition": "partial-match",
+      "summary": "0防DPH一致；800/30与1200/50 ArkDPS按快速弹匣满层条件计算，本地默认不假设叠层。"
+    },
+    {
+      "operatorId": "char_172_svrash",
+      "skillId": "sk3",
+      "label": "银灰3真银斩",
+      "moduleLetter": "X",
+      "moduleId": "mod1",
+      "moduleStage": 3,
+      "condition": "标准",
+      "readings": [
+        {
+          "enemy": {
+            "defense": 0,
+            "resistance": 0
+          },
+          "arkDps": "2283",
+          "arkTotal": "68493",
+          "arkDph": "2707 (物理)",
+          "localDph": 2707.25
+        },
+        {
+          "enemy": {
+            "defense": 800,
+            "resistance": 30
+          },
+          "arkDps": "1608",
+          "arkTotal": "48225",
+          "arkDph": "1907 (物理)",
+          "localDph": 1907.25
+        },
+        {
+          "enemy": {
+            "defense": 1200,
+            "resistance": 50
+          },
+          "arkDps": "1259",
+          "arkTotal": "37780",
+          "arkDph": "1507 (物理)",
+          "localDph": 1507.25
+        }
+      ],
+      "disposition": "match",
+      "summary": "计入领袖加攻与 X 模组附加法伤后，物理与法术两分量与页面整数一致；不比较轮数/总伤。"
+    },
+    {
+      "operatorId": "char_350_surtr",
+      "skillId": "sk2",
+      "label": "史尔特尔2熔核巨影",
+      "moduleLetter": "Y",
+      "moduleId": "mod2",
+      "moduleStage": 3,
+      "condition": "阻挡主目标",
+      "readings": [
+        {
+          "enemy": {
+            "defense": 0,
+            "resistance": 0
+          },
+          "arkDps": "2506",
+          "arkTotal": "45101",
+          "arkDph": "3222 (法术)",
+          "localDph": 2928.64
+        },
+        {
+          "enemy": {
+            "defense": 800,
+            "resistance": 30
+          },
+          "arkDps": "2255",
+          "arkTotal": "40591",
+          "arkDph": "2899 (法术)",
+          "localDph": 2635.776
+        },
+        {
+          "enemy": {
+            "defense": 1200,
+            "resistance": 50
+          },
+          "arkDps": "1754",
+          "arkTotal": "31571",
+          "arkDph": "2255 (法术)",
+          "localDph": 2050.048
+        }
+      ],
+      "disposition": "conditional-difference",
+      "summary": "ArkDPS条件为阻挡主目标，较本地约高10%；本地明确不假设阻挡。"
+    },
+    {
+      "operatorId": "char_350_surtr",
+      "skillId": "sk3",
+      "label": "史尔特尔3黄昏",
+      "moduleLetter": "Y",
+      "moduleId": "mod2",
+      "moduleStage": 3,
+      "condition": "阻挡主目标，未受到伤害，未被治疗",
+      "readings": [
+        {
+          "enemy": {
+            "defense": 0,
+            "resistance": 0
+          },
+          "arkDps": "3293",
+          "arkTotal": "110190",
+          "arkDph": "3935 (法术)",
+          "localDph": 3577.6
+        },
+        {
+          "enemy": {
+            "defense": 800,
+            "resistance": 30
+          },
+          "arkDps": "2963",
+          "arkTotal": "99171",
+          "arkDph": "3542 (法术)",
+          "localDph": 3219.84
+        },
+        {
+          "enemy": {
+            "defense": 1200,
+            "resistance": 50
+          },
+          "arkDps": "2305",
+          "arkTotal": "77133",
+          "arkDph": "2755 (法术)",
+          "localDph": 2504.32
+        }
+      ],
+      "disposition": "conditional-difference",
+      "summary": "ArkDPS条件为阻挡主目标且未受伤未治疗，较本地约高10%；本地明确不假设阻挡或免死。"
+    },
+    {
+      "operatorId": "char_180_amgoat",
+      "skillId": "sk3",
+      "label": "艾雅法拉3火山",
+      "moduleLetter": "X",
+      "moduleId": "mod1",
+      "moduleStage": 3,
+      "condition": "标准",
+      "readings": [
+        {
+          "enemy": {
+            "defense": 0,
+            "resistance": 0
+          },
+          "arkDps": "3763",
+          "arkTotal": "56448",
+          "arkDph": "2016 (法术)",
+          "localDph": 2016
+        },
+        {
+          "enemy": {
+            "defense": 800,
+            "resistance": 30
+          },
+          "arkDps": "3011",
+          "arkTotal": "45158",
+          "arkDph": "1613 (法术)",
+          "localDph": 1612.8
+        },
+        {
+          "enemy": {
+            "defense": 1200,
+            "resistance": 50
+          },
+          "arkDps": "2258",
+          "arkTotal": "33869",
+          "arkDph": "1210 (法术)",
+          "localDph": 1209.6
+        }
+      ],
+      "disposition": "match",
+      "summary": "计入炎息与 X 模组法抗穿透后三档一致（页面取整）；不比较轮数/总伤。"
+    },
+    {
+      "operatorId": "char_180_amgoat",
+      "skillId": "sk2",
+      "label": "艾雅法拉2点燃",
+      "moduleLetter": "X",
+      "moduleId": "mod1",
+      "moduleStage": 3,
+      "condition": "标准",
+      "readings": [
+        {
+          "enemy": {
+            "defense": 0,
+            "resistance": 0
+          },
+          "arkDps": "1020",
+          "arkTotal": "-",
+          "arkDph": "1806丨976 (法术)",
+          "localDph": 1805.6
+        },
+        {
+          "enemy": {
+            "defense": 800,
+            "resistance": 30
+          },
+          "arkDps": "893",
+          "arkTotal": "-",
+          "arkDph": "1580丨854 (法术)",
+          "localDph": 1579.9
+        },
+        {
+          "enemy": {
+            "defense": 1200,
+            "resistance": 50
+          },
+          "arkDps": "740",
+          "arkTotal": "-",
+          "arkDph": "1309丨708 (法术)",
+          "localDph": 1309.06
+        }
+      ],
+      "disposition": "partial-match",
+      "summary": "本地计入炎息与 X 模组法抗穿透后首段 1579.9 对齐页面首值 1580；只算选定主伤段，不外推周期 DPS 或第二分支。"
+    },
+    {
+      "operatorId": "char_136_hsguma",
+      "skillId": "sk1",
+      "label": "星熊1战意",
+      "moduleLetter": "Y",
+      "moduleId": "mod2",
+      "moduleStage": 3,
+      "condition": "未抵挡伤害",
+      "readings": [
+        {
+          "enemy": {
+            "defense": 0,
+            "resistance": 0
+          },
+          "arkDps": "653",
+          "arkTotal": "19600",
+          "arkDph": "784 (物理)",
+          "localDph": 784
+        },
+        {
+          "enemy": {
+            "defense": 800,
+            "resistance": 30
+          },
+          "arkDps": "33",
+          "arkTotal": "980",
+          "arkDph": "39 (物理)",
+          "localDph": 39.2
+        },
+        {
+          "enemy": {
+            "defense": 1200,
+            "resistance": 50
+          },
+          "arkDps": "33",
+          "arkTotal": "980",
+          "arkDph": "39 (物理)",
+          "localDph": 39.2
+        }
+      ],
+      "disposition": "match",
+      "summary": "三档DPH按页面整数精度一致；不比较轮数/总伤。"
+    },
+    {
+      "operatorId": "char_136_hsguma",
+      "skillId": "sk3",
+      "label": "星熊3力之锯",
+      "moduleLetter": "Y",
+      "moduleId": "mod2",
+      "moduleStage": 3,
+      "condition": "未抵挡伤害",
+      "readings": [
+        {
+          "enemy": {
+            "defense": 0,
+            "resistance": 0
+          },
+          "arkDps": "1344",
+          "arkTotal": "33600",
+          "arkDph": "1344 (物理)",
+          "localDph": 1344
+        },
+        {
+          "enemy": {
+            "defense": 800,
+            "resistance": 30
+          },
+          "arkDps": "544",
+          "arkTotal": "13600",
+          "arkDph": "544 (物理)",
+          "localDph": 544
+        },
+        {
+          "enemy": {
+            "defense": 1200,
+            "resistance": 50
+          },
+          "arkDps": "144",
+          "arkTotal": "3600",
+          "arkDph": "144 (物理)",
+          "localDph": 144
+        }
+      ],
+      "disposition": "match",
+      "summary": "三档DPH完全一致；不比较轮数/总伤。"
+    },
+    {
+      "operatorId": "char_112_siege",
+      "skillId": "sk2",
+      "label": "推进之王2跃空锤",
+      "moduleLetter": "X",
+      "moduleId": "mod1",
+      "moduleStage": 3,
+      "condition": "阻挡敌人，周围四格无敌人倒下",
+      "readings": [
+        {
+          "enemy": {
+            "defense": 0,
+            "resistance": 0
+          },
+          "arkDps": "930",
+          "arkTotal": "-",
+          "arkDph": "2740丨806 (物理)",
+          "localDph": 2563.6
+        },
+        {
+          "enemy": {
+            "defense": 800,
+            "resistance": 30
+          },
+          "arkDps": "209",
+          "arkTotal": "-",
+          "arkDph": "1940丨40 (物理)",
+          "localDph": 1763.6
+        },
+        {
+          "enemy": {
+            "defense": 1200,
+            "resistance": 50
+          },
+          "arkDps": "173",
+          "arkTotal": "-",
+          "arkDph": "1540丨40 (物理)",
+          "localDph": 1363.6
+        }
+      ],
+      "disposition": "disclosed-gap",
+      "summary": "已计万兽之王自身加攻；ArkDPS 还按 SOL-X 阻挡条件加攻，本地不假设阻挡，故不直接对账。"
+    },
+    {
+      "operatorId": "char_264_f12yin",
+      "skillId": "sk2",
+      "label": "山2横扫架势",
+      "moduleLetter": "Y",
+      "moduleId": "mod2",
+      "moduleStage": 3,
+      "condition": "开启状态，生命值高于50%",
+      "readings": [
+        {
+          "enemy": {
+            "defense": 0,
+            "resistance": 0
+          },
+          "arkDps": "2091",
+          "arkTotal": "-",
+          "arkDph": "2118丨1246 (物理)",
+          "localDph": 1463.58
+        },
+        {
+          "enemy": {
+            "defense": 800,
+            "resistance": 30
+          },
+          "arkDps": "948",
+          "arkTotal": "-",
+          "arkDph": "1318丨446 (物理)",
+          "localDph": 663.58
+        },
+        {
+          "enemy": {
+            "defense": 1200,
+            "resistance": 50
+          },
+          "arkDps": "394",
+          "arkTotal": "-",
+          "arkDph": "918丨62 (物理)",
+          "localDph": 276.09
+        }
+      ],
+      "disposition": "expected-match",
+      "summary": "本地按 Y3 天赋 25% 概率 ×170% 取期望，与 ArkDPS 两分支的加权值一致（允许显示取整）。"
+    },
+    {
+      "operatorId": "char_264_f12yin",
+      "skillId": "sk3",
+      "label": "山3震地碎岩击",
+      "moduleLetter": "Y",
+      "moduleId": "mod2",
+      "moduleStage": 3,
+      "condition": "生命值高于50%",
+      "readings": [
+        {
+          "enemy": {
+            "defense": 0,
+            "resistance": 0
+          },
+          "arkDps": "3518",
+          "arkTotal": "105530",
+          "arkDph": "2353丨1384 (物理)",
+          "localDph": 2110.6
+        },
+        {
+          "enemy": {
+            "defense": 800,
+            "resistance": 30
+          },
+          "arkDps": "2184",
+          "arkTotal": "65530",
+          "arkDph": "1553丨584 (物理)",
+          "localDph": 1310.6
+        },
+        {
+          "enemy": {
+            "defense": 1200,
+            "resistance": 50
+          },
+          "arkDps": "1518",
+          "arkTotal": "45530",
+          "arkDph": "1153丨184 (物理)",
+          "localDph": 910.6
+        }
+      ],
+      "disposition": "expected-match",
+      "summary": "本地按75%概率×170%的期望单段伤害，与ArkDPS两分支的加权值一致（允许显示取整）。"
+    },
+    {
+      "operatorId": "char_340_shwaz",
+      "skillId": "sk3",
+      "label": "黑3战术的终结",
+      "moduleLetter": "Y",
+      "moduleId": "mod2",
+      "moduleStage": 3,
+      "condition": "场上存在其他狙击干员",
+      "readings": [
+        {
+          "enemy": {
+            "defense": 0,
+            "resistance": 0
+          },
+          "arkDps": "2834",
+          "arkTotal": "70840",
+          "arkDph": "5449 (物理)",
+          "localDph": 5045.6
+        },
+        {
+          "enemy": {
+            "defense": 800,
+            "resistance": 30
+          },
+          "arkDps": "2522",
+          "arkTotal": "63040",
+          "arkDph": "4849 (物理)",
+          "localDph": 4245.6
+        },
+        {
+          "enemy": {
+            "defense": 1200,
+            "resistance": 50
+          },
+          "arkDps": "2366",
+          "arkTotal": "59140",
+          "arkDph": "4549 (物理)",
+          "localDph": 3845.6
+        }
+      ],
+      "disposition": "disclosed-gap",
+      "summary": "已按必触发天赋与 Y3 倍率取期望；ArkDPS 另假设存在另一名狙击的交叉火力，本地不默认。"
+    },
+    {
+      "operatorId": "char_222_bpipe",
+      "skillId": "sk3",
+      "label": "风笛3闭膛连发",
+      "moduleLetter": "Y",
+      "moduleId": "mod2",
+      "moduleStage": 3,
+      "condition": "目标敌人生命值高于40%",
+      "readings": [
+        {
+          "enemy": {
+            "defense": 0,
+            "resistance": 0
+          },
+          "arkDps": "3389",
+          "arkTotal": "67779",
+          "arkDph": "2328丨1663 (物理)",
+          "localDph": 1882.7424
+        },
+        {
+          "enemy": {
+            "defense": 800,
+            "resistance": 30
+          },
+          "arkDps": "1949",
+          "arkTotal": "38979",
+          "arkDph": "1528丨863 (物理)",
+          "localDph": 1082.7424
+        },
+        {
+          "enemy": {
+            "defense": 1200,
+            "resistance": 50
+          },
+          "arkDps": "1229",
+          "arkTotal": "24579",
+          "arkDph": "1128丨463 (物理)",
+          "localDph": 682.7424
+        }
+      ],
+      "disposition": "expected-match",
+      "summary": "本地按33%概率×140%的期望单段伤害，与ArkDPS两分支的加权值一致（允许显示取整）。"
+    },
+    {
+      "operatorId": "char_197_poca",
+      "skillId": "sk2",
+      "label": "早露2分裂射击",
+      "moduleLetter": "X",
+      "moduleId": "mod1",
+      "moduleStage": 3,
+      "condition": "标准",
+      "readings": [
+        {
+          "enemy": {
+            "defense": 0,
+            "resistance": 0
+          },
+          "arkDps": "1016",
+          "arkTotal": "60984",
+          "arkDph": "2439 (物理)",
+          "localDph": 2439.36
+        },
+        {
+          "enemy": {
+            "defense": 800,
+            "resistance": 30
+          },
+          "arkDps": "683",
+          "arkTotal": "40984",
+          "arkDph": "1639 (物理)",
+          "localDph": 1639.36
+        },
+        {
+          "enemy": {
+            "defense": 1200,
+            "resistance": 50
+          },
+          "arkDps": "516",
+          "arkTotal": "30984",
+          "arkDph": "1239 (物理)",
+          "localDph": 1239.36
+        }
+      ],
+      "disposition": "match",
+      "summary": "计入学生楷模后三档一致（页面取整）；不比较轮数/总伤。"
+    },
+    {
+      "operatorId": "char_291_aglina",
+      "skillId": "sk3",
+      "label": "安洁莉娜3秘杖反重力模式",
+      "moduleLetter": "X",
+      "moduleId": "mod1",
+      "moduleStage": 3,
+      "condition": "标准",
+      "readings": [
+        {
+          "enemy": {
+            "defense": 0,
+            "resistance": 0
+          },
+          "arkDps": "1019",
+          "arkTotal": "25480",
+          "arkDph": "1593 (法术)",
+          "localDph": 1592.5
+        },
+        {
+          "enemy": {
+            "defense": 800,
+            "resistance": 30
+          },
+          "arkDps": "713",
+          "arkTotal": "17836",
+          "arkDph": "1115 (法术)",
+          "localDph": 1114.75
+        },
+        {
+          "enemy": {
+            "defense": 1200,
+            "resistance": 50
+          },
+          "arkDps": "510",
+          "arkTotal": "12740",
+          "arkDph": "796 (法术)",
+          "localDph": 796.25
+        }
+      ],
+      "disposition": "match",
+      "summary": "三档 DPH 按页面整数精度一致；本地只计全场基础 +7攻速，不把范围额外攻速套给自身，不比较轮数/总伤。"
+    },
+    {
+      "operatorId": "char_2013_cerber",
+      "skillId": "sk3",
+      "label": "刻俄柏3很重的枪",
+      "moduleLetter": "X",
+      "moduleId": "mod1",
+      "moduleStage": 3,
+      "condition": "周围四格无友方单位，开启技能前连续攻击目标至少5次，技能期间不切换目标",
+      "readings": [
+        {
+          "enemy": {
+            "defense": 0,
+            "resistance": 0
+          },
+          "arkDps": "1786",
+          "arkTotal": "107172",
+          "arkDph": "2614 (物理)",
+          "localDph": 2548.2
+        },
+        {
+          "enemy": {
+            "defense": 800,
+            "resistance": 30
+          },
+          "arkDps": "1568",
+          "arkTotal": "94052",
+          "arkDph": "1814 (物理)",
+          "localDph": 1748.2
+        },
+        {
+          "enemy": {
+            "defense": 1200,
+            "resistance": 50
+          },
+          "arkDps": "1335",
+          "arkTotal": "80112",
+          "arkDph": "1414 (物理)",
+          "localDph": 1348.2
+        }
+      ],
+      "disposition": "disclosed-gap",
+      "summary": "ArkDPS计入孤立、剥壳等；本地仅物理主击并明确未计额外法伤与孤立。"
+    },
+    {
+      "operatorId": "char_1013_chen2",
+      "skillId": "sk3",
+      "label": "假日威龙陈3假日风暴",
+      "moduleLetter": "Y",
+      "moduleId": "mod2",
+      "moduleStage": 3,
+      "condition": "标准",
+      "readings": [
+        {
+          "enemy": {
+            "defense": 0,
+            "resistance": 0
+          },
+          "arkDps": "3369",
+          "arkTotal": "125156",
+          "arkDph": "3259 (物理)",
+          "localDph": 3259.26
+        },
+        {
+          "enemy": {
+            "defense": 800,
+            "resistance": 30
+          },
+          "arkDps": "2769",
+          "arkTotal": "102884",
+          "arkDph": "2679 (物理)",
+          "localDph": 2459.26
+        },
+        {
+          "enemy": {
+            "defense": 1200,
+            "resistance": 50
+          },
+          "arkDps": "2356",
+          "arkTotal": "87524",
+          "arkDph": "2279 (物理)",
+          "localDph": 2059.26
+        }
+      ],
+      "disposition": "disclosed-gap",
+      "summary": "已计假日余韵 Y3 技能期加攻/攻速；本地仍只取单发两段，未乘整次弹药或其他目标。"
+    },
+    {
+      "operatorId": "char_377_gdglow",
+      "skillId": "sk3",
+      "label": "澄闪3澄净闪耀",
+      "moduleLetter": "Y",
+      "moduleId": "mod2",
+      "moduleStage": 3,
+      "condition": "技能开启时首次对主目标造成伤害，技能期间不切换目标",
+      "readings": [
+        {
+          "enemy": {
+            "defense": 0,
+            "resistance": 0
+          },
+          "arkDps": "2436",
+          "arkTotal": "73069",
+          "arkDph": "157 – 2354 (法术, 共9种)",
+          "localDph": 156.96
+        },
+        {
+          "enemy": {
+            "defense": 800,
+            "resistance": 30
+          },
+          "arkDps": "2192",
+          "arkTotal": "65762",
+          "arkDph": "141 – 2119 (法术, 共9种)",
+          "localDph": 141.264
+        },
+        {
+          "enemy": {
+            "defense": 1200,
+            "resistance": 50
+          },
+          "arkDps": "1705",
+          "arkTotal": "51148",
+          "arkDph": "110 – 1648 (法术, 共9种)",
+          "localDph": 109.872
+        }
+      ],
+      "disposition": "range-endpoint",
+      "summary": "ArkDPS给出多分支DPH范围；本地的单单元未自爆首击与范围低端一致（显示取整）。"
+    },
+    {
+      "operatorId": "char_4064_mlynar",
+      "skillId": "sk3",
+      "label": "玛恩纳3未照耀的荣光",
+      "moduleLetter": "X",
+      "moduleId": "mod1",
+      "moduleStage": 3,
+      "condition": "未击倒敌人，目标位于周围八格内、未受到其他卡西米尔干员攻击，卡西米尔干员未受到攻击",
+      "readings": [
+        {
+          "enemy": {
+            "defense": 0,
+            "resistance": 0
+          },
+          "arkDps": "4275",
+          "arkTotal": "119700",
+          "arkDph": "4536 (物理)",
+          "localDph": 4536
+        },
+        {
+          "enemy": {
+            "defense": 800,
+            "resistance": 30
+          },
+          "arkDps": "3561",
+          "arkTotal": "99700",
+          "arkDph": "3736 (物理)",
+          "localDph": 3736
+        },
+        {
+          "enemy": {
+            "defense": 1200,
+            "resistance": 50
+          },
+          "arkDps": "3204",
+          "arkTotal": "89700",
+          "arkDph": "3336 (物理)",
+          "localDph": 3336
+        }
+      ],
+      "disposition": "disclosed-gap",
+      "summary": "保守条件下 LIB-X 三级游侠基础倍率为 120%，满蓄力物理主击 2100 × 1.8 × 1.2 = 4536，三档扣防均与 ArkDPS 相符。附加真伤单列，窗口首击与总轮数仍有区别。"
+    }
+  ]
+}

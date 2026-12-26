@@ -1,0 +1,4408 @@
+{
+  "reviewedAt": "2026-12-19",
+  "method": "先按职业分区自动辅助筛查；独立复算快照统计、抽查原文，并统一跨组类型与分类口径。",
+  "branches": {
+    "不屈者": {
+      "classification": "damage_irrelevant",
+      "scope": "non_damage",
+      "conditions": [],
+      "summary": "无法被友方角色治疗。",
+      "applicability": "禁疗限制影响生存与治疗分配，不进入自身输出伤害；若模型计算承伤/生命续航需单列。",
+      "risks": [
+        "“无法被友方角色治疗”是禁疗，不是不掉血；不影响自身伤害式。",
+        "部分干员依赖护盾/自回血等非友方治疗，需另核技能与天赋。"
+      ],
+      "operatorIds": [
+        "char_163_hpsts",
+        "char_311_mudrok",
+        "char_4065_judge",
+        "char_4130_luton",
+        "char_4207_branch"
+      ]
+    },
+    "中坚术师": {
+      "classification": "direct_calculation",
+      "scope": "self_all_damage",
+      "conditions": [],
+      "summary": "攻击造成法术伤害；GALLUS² 另带不受部署数量限制、再部署时间极长。仅伤害类型声明。",
+      "applicability": "可将自身普通攻击及未另行改写伤害类型的技能主伤直接设为法术伤害；特性本身无倍率、穿透或触发条件。GALLUS² 的部署变体另核。",
+      "risks": [
+        "“造成法术伤害”是伤害类型声明，不是可直接套用的数值乘区。",
+        "GALLUS² 的部署数量豁免/再部署惩罚属非伤害机制。",
+        "是否所有技能伤害都沿用特性伤害类型需逐技能核对（技能可改写伤害类型）。"
+      ],
+      "operatorIds": [
+        "char_002_amiya",
+        "char_141_nights",
+        "char_164_nightm",
+        "char_180_amgoat",
+        "char_2013_cerber",
+        "char_210_stward",
+        "char_4027_heyak",
+        "char_405_absin",
+        "char_411_tomimi",
+        "char_4133_logos",
+        "char_4227_gallus",
+        "char_466_qanik",
+        "char_501_durin"
+      ]
+    },
+    "伏击客": {
+      "classification": "special_review",
+      "scope": "mixed",
+      "conditions": [
+        "进行普通攻击时",
+        "敌人位于攻击范围内",
+        "受到物理或法术攻击时（50%闪避）"
+      ],
+      "summary": "对攻击范围内所有敌人造成伤害；拥有50%的物理和法术闪避且不容易成为攻击目标。",
+      "applicability": "普通攻击对攻击范围内所有敌人造成伤害（多目标），无伤害倍率；同时拥有50%物法闪避与低仇恨，属防御/生存。多目标与防御混合，当前单目标自身伤害模型只能记录，不能完整计算。",
+      "risks": [
+        "群体攻击无目标数上限/倍率；当前单目标模型不适用。",
+        "50%闪避是承伤概率，属防御而非输出；需单独建模。",
+        "不易成为攻击目标是索敌权重，不等于隐形/无敌。",
+        "“对攻击范围内所有敌人造成伤害”是否也适用于技能，需查技能说明。"
+      ],
+      "operatorIds": [
+        "char_215_mantic",
+        "char_355_ethan",
+        "char_4132_ascln",
+        "char_4186_tmoris",
+        "char_4246_dminon",
+        "char_437_mizuki",
+        "char_478_kirara"
+      ]
+    },
+    "佣兵": {
+      "classification": "special_review",
+      "scope": "mixed",
+      "conditions": [
+        "消耗部署费用时"
+      ],
+      "summary": "可消耗部署费用来强化作战能力。",
+      "applicability": "这是资源换取强化的规则，但未说明强化属性、数值、持续时间或上限；当前模型无法安全量化，需逐模组/天赋人工建模。",
+      "risks": [
+        "“作战能力”范围未知，不能直接当作攻击力倍率。",
+        "须逐干员核对其消耗额、触发时机、层数、持续时间与是否影响伤害。"
+      ],
+      "operatorIds": [
+        "char_1049_catap2",
+        "char_394_hadiya"
+      ]
+    },
+    "傀儡师": {
+      "classification": "special_review",
+      "scope": "mixed",
+      "conditions": [
+        "受到致命伤时",
+        "持续20s/20秒后再次替换"
+      ],
+      "summary": "受到致命伤时不撤退，切换为替身（阻挡数为0），持续20秒后再次替换。",
+      "applicability": "致命伤时切换替身，替身阻挡0、持续20秒（三人写作20s）后再次替换；替身攻击力、技能与可治疗性未在特性中给出，需单独状态机，不能把本体与替身视为同一面板。",
+      "risks": [
+        "替身攻击力/技能/是否可治疗未在本特性给出，需另查；不能把本体与替身视为同一面板。",
+        "“受到致命伤时不撤退→切换→20秒后再次替换”是状态机，需记录死亡触发、替换与时长。",
+        "“20s”与“20秒”仅为写法差异，语义相同。"
+      ],
+      "operatorIds": [
+        "char_1023_ghost2",
+        "char_369_bena",
+        "char_4016_kazema",
+        "char_4107_vrdant",
+        "char_4124_iana",
+        "char_4183_mortis",
+        "char_4217_makoto"
+      ]
+    },
+    "冲锋手": {
+      "classification": "damage_irrelevant",
+      "scope": "non_damage",
+      "conditions": [
+        "击杀敌人后",
+        "撤退时（返还初始部署费用）"
+      ],
+      "summary": "击杀敌人后获得 1 点部署费用，撤退时返还初始部署费用。",
+      "applicability": "属于费用循环，应放入出击/击杀/撤退时序模型，不能写入自身伤害乘区；当前单目标伤害窗口不含该项。",
+      "risks": [
+        "击杀与撤退返费依赖出怪、撤退和再部署节奏，不能当作伤害增益。",
+        "“返还初始部署费用”不是返还本次实际费用，涉及费用变化的计算需另核。"
+      ],
+      "operatorIds": [
+        "char_1036_fang2",
+        "char_192_falco",
+        "char_220_grani",
+        "char_222_bpipe",
+        "char_261_sddrag",
+        "char_290_vigna",
+        "char_496_wildmn"
+      ]
+    },
+    "决战者": {
+      "classification": "damage_irrelevant",
+      "scope": "non_damage",
+      "conditions": [
+        "阻挡敌人时（仅此时可回复技力）"
+      ],
+      "summary": "只有阻挡敌人时才能够回复技力。",
+      "applicability": "只限制技力回复条件（仅阻挡敌人时），不进入伤害式；影响技能窗口启动/周转，当前模型无SP状态机。",
+      "risks": [
+        "阻挡时回费不等于阻挡时伤害提升；无任何伤害倍率。",
+        "回转变化可能间接影响技能覆盖率，需整体时序模型。"
+      ],
+      "operatorIds": [
+        "char_416_zumama",
+        "char_422_aurora",
+        "char_464_cement"
+      ]
+    },
+    "凝滞师": {
+      "classification": "description_only",
+      "scope": "mixed",
+      "conditions": [],
+      "summary": "攻击造成法术伤害，并对敌人造成短暂的停顿。",
+      "applicability": "可确定自身伤害类型为法术；停顿只是控制，不进入单段伤害公式。若扩展铃兰“停顿→等时长脆弱”或溯光星源“造成停顿时叠攻速”等天赋联动，需另建天赋模型。",
+      "risks": [
+        "“短暂的停顿”未给秒数；DEC-Y 的更新文本给出 1.2s，但不能据此反推基础时长或直接套用。",
+        "停顿可作为某些天赋的触发/持续时间来源（如铃兰画地为牢、溯光星源数据建模），但这些是天赋效果，不在本特性文本内。",
+        "法术伤害只是伤害类型，不是倍率或增伤。"
+      ],
+      "operatorIds": [
+        "char_1047_halo2",
+        "char_183_skgoat",
+        "char_195_glassb",
+        "char_258_podego",
+        "char_278_orchid",
+        "char_291_aglina",
+        "char_326_glacus",
+        "char_358_lisa",
+        "char_4032_provs",
+        "char_4122_grabds"
+      ]
+    },
+    "削弱者": {
+      "classification": "direct_calculation",
+      "scope": "self_all_damage",
+      "conditions": [],
+      "summary": "攻击造成法术伤害。",
+      "applicability": "可将自身普通攻击及未另行改写伤害类型的技能主伤直接设为法术伤害；未给出任何伤害倍率、削弱数值或触发条件，相关效果须来自天赋或技能。",
+      "risks": [
+        "“削弱者”分支名不代表特性自带减防/脆弱；基础特性文本只有“攻击造成法术伤害”。",
+        "UMD-X 的“虚弱”是降低目标攻击力，不等于“脆弱”（受伤增加），不要移入伤害计算。",
+        "若干干员天赋会在攻击时附加寒冷/脆弱/减攻等，需按天赋条目另读。"
+      ],
+      "operatorIds": [
+        "char_174_slbell",
+        "char_206_gnosis",
+        "char_254_vodfox",
+        "char_393_toledo",
+        "char_4079_haini"
+      ]
+    },
+    "剑豪": {
+      "classification": "direct_calculation",
+      "scope": "self_normal_attack",
+      "conditions": [],
+      "summary": "普通攻击连续造成两次伤害；虎狼丸不受部署数量限制，但再部署时间极长。",
+      "applicability": "自身单次普通攻击应按两段命中建模，当前单段模型会少算一段；技能若替换普通攻击，段数须依据技能原文另核。",
+      "risks": [
+        "“连续造成两次伤害”应作为两段命中处理，不能直接写成单段 200%；防御、闪避和受击触发通常逐段结算。",
+        "虎狼丸的部署限制不改变双段规则。"
+      ],
+      "operatorIds": [
+        "char_010_chen",
+        "char_252_bibeak",
+        "char_301_cutter",
+        "char_4009_irene",
+        "char_4116_blkkgt",
+        "char_4220_kormr",
+        "char_459_tachak"
+      ]
+    },
+    "医师": {
+      "classification": "damage_irrelevant",
+      "scope": "ally",
+      "conditions": [],
+      "summary": "恢复友方单位生命；Lancet-2 另注明不受部署数量限制、但再部署时间极长。",
+      "applicability": "只定义治疗职责，不含任何自身伤害规则；当前单目标/单段/技能窗口伤害模型不纳入。若模型要算治疗量或把治疗当作维持队友触发条件的资源，需另建治疗模块。",
+      "risks": [
+        "Lancet-2 为特殊部署单位，不受部署数量限制且再部署极长，不能套普通干员的编队/再部署假设。",
+        "凯尔希等干员可由天赋/技能召唤物或技能造成伤害，但那是天赋/技能规则，不在本条基础特性内。",
+        "“恢复友方单位生命”是治疗，不是伤害；不要因存在友方目标而计入自身输出。"
+      ],
+      "operatorIds": [
+        "char_003_kalts",
+        "char_108_silent",
+        "char_117_myrrh",
+        "char_120_hibisc",
+        "char_147_shining",
+        "char_171_bldsk",
+        "char_187_ccheal",
+        "char_212_ansel",
+        "char_285_medic2",
+        "char_298_susuro",
+        "char_345_folnic",
+        "char_402_tuye",
+        "char_4196_reckpr"
+      ]
+    },
+    "召唤师": {
+      "classification": "special_review",
+      "scope": "mixed",
+      "conditions": [],
+      "summary": "攻击造成法术伤害 可以使用召唤物协助作战。",
+      "applicability": "普攻法伤可进入自身伤害模型；召唤物是独立单位，其伤害、部署位、费用、再部署与存活需单独建模，不能把召唤物伤害并入干员主攻。原文两句间只有空格，本条目按原样保留。",
+      "risks": [
+        "原文“攻击造成法术伤害 可以使用召唤物协助作战”在“伤害”与“可以”之间只有空格、无标点；引用/摘要不可擅自补逗号。",
+        "召唤物的数值和效果在本特性中均未给出，必须读对应天赋、技能和召唤物实体；不同召唤师差异大。",
+        "“可以使用召唤物”本身不是伤害倍率；不要当作自身伤害加成。"
+      ],
+      "operatorIds": [
+        "char_110_deepcl",
+        "char_2023_ling",
+        "char_242_otter",
+        "char_248_mgllan",
+        "char_336_folivo",
+        "char_4140_lasher",
+        "char_4195_radian"
+      ]
+    },
+    "吟游者": {
+      "classification": "damage_irrelevant",
+      "scope": "ally",
+      "conditions": [],
+      "summary": "不攻击，持续恢复范围内所有友军生命（每秒相当于自身攻击力10%的生命），自身不受鼓舞影响；U-Official 另不受部署数量限制、再部署极长。",
+      "applicability": "自身不进行普攻，特性只提供基于自身攻击力的持续治疗，不能作为自身普攻伤害规则。技能中的法伤/真伤/鼓舞由技能模块处理；攻击力+8% 等模组只先作用于其攻击力→治疗/鼓舞基数，需另建鼓舞模型。",
+      "risks": [
+        "“不攻击”只否定普攻：部分吟游者技能可造成法术/真实伤害或通过“微尘”等造成伤害，必须按技能/天赋处理，不能因特性说“不攻击”就判整个干员无伤害。",
+        "治疗量10%和“自身不受鼓舞影响”不是伤害规则；攻击力变化会先改变治疗/鼓舞基数。",
+        "U-Official 的特殊部署限制与常规 5 人不同，不能套普通编队假设。"
+      ],
+      "operatorIds": [
+        "char_1012_skadi2",
+        "char_101_sora",
+        "char_4045_heidi",
+        "char_4091_ulika",
+        "char_4134_cetsyr",
+        "char_4184_dolris"
+      ]
+    },
+    "咒愈师": {
+      "classification": "description_only",
+      "scope": "mixed",
+      "conditions": [],
+      "summary": "攻击造成法术伤害，攻击敌人时为攻击范围内一名友方干员治疗相当于50%伤害的生命值。",
+      "applicability": "可确定自身攻击伤害类型为法术；“50%伤害”是给友方干员的治疗转化率，不改变自身伤害。当前单段模型可只取 damageType=arts；治疗需在伤害结算后另算，不进入伤害公式。",
+      "risks": [
+        "“相当于50%伤害的生命值”是治疗量，不是伤害倍率或增伤；不可把50%乘进伤害。",
+        "治疗基数是“伤害”：是最终生命伤害、含溢出的伤害还是未打折伤害须核；并需确认是否含技能额外伤害/元素损伤。",
+        "攻击敌人时为攻击范围内一名友方干员治疗：目标选择、触发频率、是否每次攻击/每段伤害一次需核。"
+      ],
+      "operatorIds": [
+        "char_1020_reed2",
+        "char_1024_hbisc2",
+        "char_1037_amiya3",
+        "char_4056_titi",
+        "char_4241_renatu",
+        "char_494_vendla"
+      ]
+    },
+    "哨戒铁卫": {
+      "classification": "description_only",
+      "scope": "mixed",
+      "conditions": [],
+      "summary": "能够阻挡三个敌人，可以进行远程攻击。",
+      "applicability": "只说明阻挡与远程攻击方式，没有射程、伤害类型或倍率，不能直接进入自身伤害公式；远程攻击的范围/目标需按干员与技能另查。",
+      "risks": [
+        "“可以进行远程攻击”未说明攻击距离、伤害倍率或是否只对空；不可套领主的80%规则。",
+        "阻挡三个敌人属防御/阻挡，与伤害无关。",
+        "部分技能可能改变攻击范围或类型，需以技能文本为准。"
+      ],
+      "operatorIds": [
+        "char_1034_jesca2",
+        "char_107_liskam",
+        "char_4137_udflow",
+        "char_4194_rmixer",
+        "char_4230_mcnist",
+        "char_457_blitz"
+      ]
+    },
+    "回环射手": {
+      "classification": "special_review",
+      "scope": "self_all_damage",
+      "conditions": [
+        "持有回旋投射物时才能攻击",
+        "投射物需要时间回收"
+      ],
+      "summary": "必须持有回旋投射物才能攻击，投射物回收需要时间；无具体数值。",
+      "applicability": "攻击受投射物飞行/回收时间限制，实际间隔与DPS需轨迹模型；当前固定间隔/单段模型不适用。",
+      "risks": [
+        "回收时间、飞行路径、是否可穿透多个目标均无文本数值。",
+        "LPS-X/LPS-Y 可修改条件/回收收益，需与基础文本合并建模。",
+        "实际攻击间隔可能取面板间隔与回收时间的较大值，待核。"
+      ],
+      "operatorIds": [
+        "char_4100_caper",
+        "char_4138_narant",
+        "char_4177_brigid"
+      ]
+    },
+    "塑灵术师": {
+      "classification": "special_review",
+      "scope": "mixed",
+      "conditions": [
+        "攻击造成法术伤害",
+        "击倒敌人时可生成召唤物",
+        "可攻击自身召唤物阻挡的敌人"
+      ],
+      "summary": "造成法伤；击倒敌人可生成召唤物，且可攻击被自身召唤物阻挡的敌人。",
+      "applicability": "涉及召唤物生成、阻挡与可攻击目标集合；当前自身单目标模型未含召唤物，需另建。",
+      "risks": [
+        "召唤物属性、数量上限、持续时间、攻击行为原文未给出，不得编造。",
+        "“可攻击到自身召唤物阻挡的敌人”改变可攻击目标，不是伤害倍率。",
+        "SOC-X 的115%攻击力提升与本基础文本不同，需按模组更新处理。"
+      ],
+      "operatorIds": [
+        "char_4152_morphs",
+        "char_4164_tecno",
+        "char_450_necras"
+      ]
+    },
+    "处决者": {
+      "classification": "special_review",
+      "scope": "mixed",
+      "conditions": [],
+      "summary": "再部署时间大幅度减少；THRM-EX 不进行攻击，不受部署数量限制，但再部署时间极长。",
+      "applicability": "8人的再部署缩短只影响周转；THRM-EX 明示不进行攻击，不能套普通攻击模板。其天赋“延迟引爆”在部署3秒后对周围8格所有敌人造成300%–400%攻击力物理伤害并施加脆弱，需按天赋另算，不能据本特性判为无伤害。",
+      "risks": [
+        "THRM-EX 明示不进行攻击，普通攻击模板不可用；其天赋“延迟引爆”才是伤害来源（周围8格群体物理+脆弱）。",
+        "其余8人仅“再部署时间大幅度减少”，无伤害数值，属周转类。",
+        "THRM-EX 不受部署数量限制且再部署极长，与处决者常规再部署假设相反，不能混用。",
+        "不进行攻击不等于不造成伤害；若忽略天赋会漏算爆炸与脆弱，必须另核。"
+      ],
+      "operatorIds": [
+        "char_1028_texas2",
+        "char_1029_yato2",
+        "char_144_red",
+        "char_1502_crosly",
+        "char_214_kafka",
+        "char_237_gravel",
+        "char_243_waaifu",
+        "char_250_phatom",
+        "char_376_therex"
+      ]
+    },
+    "守护者": {
+      "classification": "damage_irrelevant",
+      "scope": "non_damage",
+      "conditions": [
+        "使用技能治疗友方单位时"
+      ],
+      "summary": "技能可以治疗友方单位。",
+      "applicability": "仅说明技能可治疗友方单位，治疗量/次数未给，不进入自身伤害公式；不能据此推断所有技能均为治疗或量化治疗量。",
+      "risks": [
+        "“技能可以治疗友方单位”是分支资格描述，具体治疗量需查技能文本。",
+        "塞雷娅、瑕光等人的伤害能力来自技能/天赋，不由本特性给出。",
+        "治疗目标、范围与可治疗技能未限定，不能套统一治疗公式。"
+      ],
+      "operatorIds": [
+        "char_148_nearl",
+        "char_196_sunbr",
+        "char_2025_shu",
+        "char_202_demkni",
+        "char_226_hmau",
+        "char_284_spot",
+        "char_4109_baslin",
+        "char_4143_sensi",
+        "char_423_blemsh"
+      ]
+    },
+    "守望者": {
+      "classification": "damage_irrelevant",
+      "scope": "mixed",
+      "conditions": [],
+      "summary": "恢复友方单位生命，并且可以起飞。",
+      "applicability": "特性只涉及友方治疗与“起飞”状态；飞行是位置/受击/可治疗对象等机制，不含自身伤害数值。当前伤害模型不计入；守望者技能中的治疗/法术/真实伤害须按具体技能处理。",
+      "risks": [
+        "“可以起飞”改变的是站位/被攻击/可治疗对象等，不等于伤害或射程倍率；具体飞行规则需读游戏内说明。",
+        "风絮技能文本以治疗为主；凯尔希·思衡托的“保护性拒止”技能可造成真实伤害并有弹药，属技能规则，不在本特性内。",
+        "不要把“恢复生命”当作伤害回复或反伤。"
+      ],
+      "operatorIds": [
+        "char_1052_kalts2",
+        "char_4222_taraxa"
+      ]
+    },
+    "尖兵": {
+      "classification": "damage_irrelevant",
+      "scope": "non_damage",
+      "conditions": [],
+      "summary": "通常能够阻挡两个敌人；CONFESS-47 不受部署数量限制，但再部署时间极长。",
+      "applicability": "阻挡数为非伤害基础规则，当前自身伤害单目标模型不直接使用；特殊部署变体须排除在常规编队假设外。",
+      "risks": [
+        "阻挡数变化可能间接改变受击或条件天赋，但本句没有输出伤害规则。",
+        "CONFESS-47 的追加部署限制不能漏掉。"
+      ],
+      "operatorIds": [
+        "char_102_texas",
+        "char_112_siege",
+        "char_115_headbr",
+        "char_123_fang",
+        "char_149_scave",
+        "char_198_blackd",
+        "char_240_wyvern",
+        "char_349_chiave",
+        "char_362_saga",
+        "char_4023_rfalcn",
+        "char_4026_vulpis",
+        "char_4188_confes",
+        "char_420_flamtl",
+        "char_488_buildr",
+        "char_502_nblade"
+      ]
+    },
+    "巡空者": {
+      "classification": "damage_irrelevant",
+      "scope": "non_damage",
+      "conditions": [
+        "起飞后",
+        "目标为飞行敌人"
+      ],
+      "summary": "起飞后能够阻挡2个飞行敌人。",
+      "applicability": "只改阻挡对象为2名飞行敌人（且仅起飞后），不进入自身伤害式；影响对空拦截与阻挡状态。",
+      "risks": [
+        "仅阻挡飞行敌人，不阻挡地面敌人；阻挡相关天赋联动需另核。",
+        "“起飞后”是状态条件，未起飞时是否仍阻挡地面/飞行需查。",
+        "无伤害数值，不可当作对空伤害加成。"
+      ],
+      "operatorIds": [
+        "char_1015_aglna2",
+        "char_4165_ctrail",
+        "char_4191_tippi"
+      ]
+    },
+    "工匠": {
+      "classification": "special_review",
+      "scope": "mixed",
+      "conditions": [],
+      "summary": "能够阻挡两个敌人，使用 协助作战（trait.text 此处主语缺失）。",
+      "applicability": "“阻挡两个敌人”是阻挡/承伤能力，不增加自身伤害；“使用〔主语缺失〕协助作战”涉及的支援装置是独立对象，其伤害/防护/费用/再部署必须按装置实体另算。当前单目标自身伤害模型不能直接套用本条。",
+      "risks": [
+        "trait.text 原文为“能够阻挡两个敌人，使用 协助作战”，“使用”后主语被清掉；本地 pages-cache 的原始 wikitext 为“能够阻挡两个敌人，使用<支援装置>协助作战”，清洗器把尖括号术语当作标签剥离。本盘点不补写主语。",
+        "装置的所有效果（上限、费用、伤害、再部署）不在基础特性文本中，须读天赋/技能/装置数据。",
+        "阻挡数本身不是伤害；不要把“阻挡两个敌人”换算成对两个目标的伤害。"
+      ],
+      "operatorIds": [
+        "char_4072_ironmn",
+        "char_4162_cathy",
+        "char_4178_alanna",
+        "char_4212_nasti",
+        "char_433_windft",
+        "char_484_robrta"
+      ]
+    },
+    "巫役": {
+      "classification": "special_review",
+      "scope": "self_all_damage",
+      "conditions": [],
+      "summary": "攻击造成法术伤害，可以造成元素损伤；PhonoR-0 另注明不受部署数量限制、但再部署时间极长。",
+      "applicability": "自身普攻为法术伤害，并可施加元素损伤；元素损伤是累积条，达到阈值后触发元素爆发/效果，需单独建模，不能按普攻法伤乘区直接结算。本特性没有给出损伤类型、数值或元素伤害数值。",
+      "risks": [
+        "“可以造成元素损伤”没有说明元素损伤类型（凋亡/灼燃/神经/侵蚀等）、数值、积累效率或爆发效果；不能当作对敌元素伤害或固定倍率。",
+        "PhonoR-0 只有部署限制/再部署差异，没有新增伤害机制；不能因变体改写伤害模型。",
+        "法术伤害是伤害类型描述；不要把“元素损伤”误写成“元素伤害”。"
+      ],
+      "operatorIds": [
+        "char_1042_phatm2",
+        "char_245_cello",
+        "char_4102_threye",
+        "char_4136_phonor",
+        "char_4223_botany",
+        "char_487_bobb"
+      ]
+    },
+    "强攻手": {
+      "classification": "special_review",
+      "scope": "self_all_damage",
+      "conditions": [
+        "自身阻挡敌人时，攻击目标为全部被自身阻挡的敌人"
+      ],
+      "summary": "同时攻击自身阻挡的所有敌人。",
+      "applicability": "当前单目标模板只能保留其中一名目标；仅当恰好阻挡 1 名敌人时可退化使用，多目标命中数、总伤与附带效果必须单独建模。",
+      "risks": [
+        "目标数等于被自身阻挡的敌人数，不得默认总是 1。",
+        "多目标命中可能影响攻击计数、受击触发和技能附加效果。"
+      ],
+      "operatorIds": [
+        "char_017_huang",
+        "char_1026_gvial2",
+        "char_127_estell",
+        "char_143_ghost",
+        "char_230_savage",
+        "char_281_popka",
+        "char_356_broca",
+        "char_4126_fuze",
+        "char_4166_varkis"
+      ]
+    },
+    "怪杰": {
+      "classification": "damage_irrelevant",
+      "scope": "non_damage",
+      "conditions": [
+        "在场时（持续流失生命）"
+      ],
+      "summary": "自身生命会不断流失。",
+      "applicability": "只描述自身持续流失生命，不进入自身伤害式；影响存活、技能生命消耗与受击阈值，需另建生命状态。",
+      "risks": [
+        "失去生命不是受到伤害，不触发常规受击逻辑，需区分。",
+        "部分技能以生命为代价强化，生命消耗/阈值可能间接影响输出，需查技能。",
+        "具体流失速率未给（由天赋/技能补足），严禁补造。"
+      ],
+      "operatorIds": [
+        "char_1041_angel2",
+        "char_225_haak",
+        "char_4015_spuria"
+      ]
+    },
+    "情报官": {
+      "classification": "description_only",
+      "scope": "mixed",
+      "conditions": [],
+      "summary": "再部署时间减少，并可进行远程攻击。",
+      "applicability": "仅描述更快的再部署节奏与远程攻击方式，没有可直接入式的攻击倍率；当前单目标模型可记录射程，但无法量化再部署缩短。",
+      "risks": [
+        "“再部署时间减少”未给数值，不能杜撰百分比；它会改变技能循环。",
+        "“可使用远程攻击”未说明伤害类型或距离，不应自行套用领主的 80% 规则。"
+      ],
+      "operatorIds": [
+        "char_4017_puzzle",
+        "char_4052_surfer",
+        "char_4087_ines",
+        "char_4144_chilc",
+        "char_4208_wintim",
+        "char_497_ctable"
+      ]
+    },
+    "战术家": {
+      "classification": "special_review",
+      "scope": "mixed",
+      "conditions": [
+        "已选择战术点并召唤援军",
+        "自身攻击援军阻挡的敌人"
+      ],
+      "summary": "可召唤援军；自身攻击援军阻挡的敌人时攻击力提升至 150%；罗德岛隐秘队另有部署限制。",
+      "applicability": "单目标自身伤害模型不能表示召援与援军阻挡。只有外部已确认目标被援军阻挡时才可套用 150% 攻击倍率，当前模板不得自动满足。",
+      "risks": [
+        "召唤物生成、战术点选择与阻挡状态须单独建模。",
+        "罗德岛隐秘队追加特殊部署限制，不能与其余 6 人完全合并。",
+        "援军阻挡数量与目标切换会影响可命中敌人。"
+      ],
+      "operatorIds": [
+        "char_249_mlyss",
+        "char_4147_mitm",
+        "char_4215_buddy",
+        "char_4228_closur",
+        "char_427_vigil",
+        "char_452_bstalk",
+        "char_476_blkngt"
+      ]
+    },
+    "执旗手": {
+      "classification": "damage_irrelevant",
+      "scope": "non_damage",
+      "conditions": [
+        "技能发动期间"
+      ],
+      "summary": "技能发动期间阻挡数变为 0。",
+      "applicability": "这是技能期间的阻挡数变化，无自身输出伤害规则；可用于阻挡/受击时序，但不进入伤害公式。",
+      "risks": [
+        "技能期间阻挡为 0 会改变漏怪与生存，也可影响以阻挡为前提的其它效果。",
+        "不得把阻挡 0 解读成不能造成伤害或不能攻击。"
+      ],
+      "operatorIds": [
+        "char_151_myrtle",
+        "char_401_elysm",
+        "char_4119_wanqin",
+        "char_4237_jcinta",
+        "char_479_sleach"
+      ]
+    },
+    "扩散术师": {
+      "classification": "description_only",
+      "scope": "self_all_damage",
+      "conditions": [],
+      "summary": "攻击造成群体法术伤害；仅声明法术伤害与群体攻击方式，无数值规则。",
+      "applicability": "单目标模型只用其法术伤害类型；群体/溅射目标数、范围与衰减均未建模。",
+      "risks": [
+        "群体伤害的目标集合、溅射半径与伤害衰减需另建。",
+        "法术伤害类型为特性声明，不是从特性可生成的数值效果。"
+      ],
+      "operatorIds": [
+        "char_009_12fce",
+        "char_1011_lava2",
+        "char_109_fmout",
+        "char_121_lava",
+        "char_166_skfire",
+        "char_2015_dusk",
+        "char_213_mostma",
+        "char_253_greyy",
+        "char_341_sntlla",
+        "char_373_lionhd",
+        "char_4031_liesel",
+        "char_4141_marcil"
+      ]
+    },
+    "投掷手": {
+      "classification": "special_review",
+      "scope": "self_all_damage",
+      "conditions": [
+        "目标为小范围地面敌人",
+        "每次攻击造成两次物理伤害：主击 + 第二次余震",
+        "第二次余震伤害降低至攻击力的一半"
+      ],
+      "summary": "对小范围地面敌人造成两次物理伤害；第二次为余震，伤害降至攻击力的50%。",
+      "applicability": "仅地面目标、小范围群体、两段伤害；当前单目标单段模型只能识别主击，余震50%与第二目标需另建。",
+      "risks": [
+        "“余震”可能适用特殊伤害规则（是否吃攻击力加成/暴击/减伤、是否可被闪避），原文未说明。",
+        "“小范围”格数、是否只打地面、每段独立结算需实测。",
+        "第一段是否就是100%攻击力的主击，原文用“两次物理伤害”表述，需与天赋/技能核对。"
+      ],
+      "operatorIds": [
+        "char_1027_greyy2",
+        "char_1035_wisdel",
+        "char_391_rosmon",
+        "char_4077_palico"
+      ]
+    },
+    "护佑者": {
+      "classification": "description_only",
+      "scope": "mixed",
+      "conditions": [
+        "技能开启后（攻击改为治疗友方单位，治疗量相当于攻击力75%）"
+      ],
+      "summary": "攻击造成法术伤害，技能开启后改为治疗友方单位（治疗量相当于75%攻击力）。",
+      "applicability": "技能未开启时，特性规定的攻击造成法术伤害；技能开启后改为治疗，特性本身在该窗口不再提供攻击伤害（技能若另有伤害/效果需按技能文本）。属条件模式切换，默认不得把技能窗口仍按普攻法伤计算。",
+      "risks": [
+        "“技能开启后改为治疗”说明特性攻击在技能期间不再造成伤害；但部分护佑者技能本身可能含伤害/效果，需按技能文本确认，不可一概认为技能全面无伤害。",
+        "75%是治疗量基数，不是伤害倍率；不能乘进伤害。",
+        "技能开启/结束的时点、是否覆盖全部技能（含弹药/被动技能）需核。"
+      ],
+      "operatorIds": [
+        "char_1022_flwr2",
+        "char_1031_slent2",
+        "char_343_tknogi",
+        "char_4019_ncdeer",
+        "char_4172_xingzh",
+        "char_4202_haruka",
+        "char_492_quercu"
+      ]
+    },
+    "推击手": {
+      "classification": "special_review",
+      "scope": "self_all_damage",
+      "conditions": [
+        "进行普通攻击时",
+        "目标为自身阻挡的敌人"
+      ],
+      "summary": "同时攻击阻挡的所有敌人，可以放置于远程位。",
+      "applicability": "基础特性说明普通攻击同时命中自身阻挡的所有敌人（多目标），并允许远程位部署；无伤害倍率。当前单目标/单段模型不能表达同时攻击全部阻挡敌人，需按多目标另行建模；远程位部署只改站位。",
+      "risks": [
+        "“同时攻击阻挡的所有敌人”是多目标，未给目标数上限或总伤分摊规则。",
+        "没有攻击力/伤害倍率；不能据此推断群体倍率。",
+        "“可以放置于远程位”是部署资格，不是攻击范围+1或伤害提升。",
+        "部分技能可能改变攻击/阻挡状态，需以技能文本为准。"
+      ],
+      "operatorIds": [
+        "char_241_panda",
+        "char_277_sqrrel",
+        "char_400_weedy",
+        "char_4036_forcer"
+      ]
+    },
+    "撼地者": {
+      "classification": "special_review",
+      "scope": "self_all_damage",
+      "conditions": [
+        "攻击命中主目标且其周围存在其他敌人"
+      ],
+      "summary": "攻击使目标周围的其他敌人受到相当于攻击力 50% 的群体物理伤害。",
+      "applicability": "主目标之外的敌人可受到 50% 攻击力群体物理伤害；单目标自身模型可忽略额外命中，但多目标/溅射必须单独建模，且不要把该 50% 重复加到主目标。",
+      "risks": [
+        "原文明确为“其他敌人”，不是主目标的额外 50%。",
+        "溅射范围、实际命中数、是否沿用技能倍率及防御结算须核对。"
+      ],
+      "operatorIds": [
+        "char_1051_headb2",
+        "char_4058_pepe",
+        "char_4131_odda",
+        "char_4185_amoris"
+      ]
+    },
+    "收割者": {
+      "classification": "special_review",
+      "scope": "mixed",
+      "conditions": [
+        "攻击命中敌人时回复生命，最多生效数等于阻挡数"
+      ],
+      "summary": "无法被友方角色治疗，攻击造成群体伤害，每攻击到一个敌人回复自身 50 生命，最大生效数等于阻挡数。",
+      "applicability": "攻击是群体伤害，不能压成单目标单体；当前自身单目标模型仅保留一名目标，回血则须追踪命中数并受阻挡数封顶，需单独建模。",
+      "risks": [
+        "群体伤害、禁疗与按命中数回血是不同规则，回血不是伤害。",
+        "多目标命中数及阻挡数会同时影响生存和技能循环。"
+      ],
+      "operatorIds": [
+        "char_1032_excu2",
+        "char_4010_etlchi",
+        "char_4066_highmo",
+        "char_421_crow",
+        "char_491_humus"
+      ]
+    },
+    "攻城手": {
+      "classification": "description_only",
+      "scope": "target_enemy",
+      "conditions": [],
+      "summary": "优先攻击重量最重的敌人；仅索敌规则，无数值伤害规则。",
+      "applicability": "多目标时决定目标；单目标模型无效果。需目标重量数据。",
+      "risks": [
+        "重量数据与平局规则需另取。",
+        "不改变伤害数值。"
+      ],
+      "operatorIds": [
+        "char_197_poca",
+        "char_2012_typhon",
+        "char_363_toddi",
+        "char_4043_erato",
+        "char_4062_totter",
+        "char_4221_ju"
+      ]
+    },
+    "教官": {
+      "classification": "conditional_calculation",
+      "scope": "self_all_damage",
+      "conditions": [
+        "攻击自身未阻挡的敌人"
+      ],
+      "summary": "可攻击到较远敌人；攻击自身未阻挡的敌人时，攻击力提升至 120%。",
+      "applicability": "目标满足“未被该干员自身阻挡”时，可对自身单段或技能窗口套用 120% 攻击力倍率；当前单目标模型不因“较远”自动扩展射程。",
+      "risks": [
+        "“自身未阻挡”限定的是干员自身，不可改写成目标未被任何干员阻挡。",
+        "射程描述本身不提供数值；技能伤害是否沿用此攻击倍率需逐技能核对。"
+      ],
+      "operatorIds": [
+        "char_130_doberm",
+        "char_265_sophia",
+        "char_308_swire",
+        "char_4106_bryota",
+        "char_4125_rdoc",
+        "char_4245_alga",
+        "char_485_pallas"
+      ]
+    },
+    "散射手": {
+      "classification": "special_review",
+      "scope": "self_all_damage",
+      "conditions": [
+        "攻击命中攻击范围内所有敌人（群体）",
+        "目标位于自身前方一横排时攻击力提升至150%"
+      ],
+      "summary": "攻击范围内所有敌人；对前方一横排敌人攻击力提升至150%。群体与条件倍率复合。",
+      "applicability": "单目标若要套用150%，须确认目标在自身前方一横排，且不能忽略原文的群体攻击方式；当前单目标模型只覆盖该条件倍率的一半场景。",
+      "risks": [
+        "“前方一横排”的格定义、朝向与目标判定需实测/图示确认。",
+        "群体攻击与前方倍率是两套机制，不能只按普通单体模板处理。",
+        "150% 是攻击力倍率，与其他攻击力百分比加算顺序待核。"
+      ],
+      "operatorIds": [
+        "char_1013_chen2",
+        "char_279_excu",
+        "char_346_aosta",
+        "char_4203_kichi",
+        "char_440_pinecn"
+      ]
+    },
+    "斗士": {
+      "classification": "damage_irrelevant",
+      "scope": "non_damage",
+      "conditions": [],
+      "summary": "能够阻挡一个敌人。",
+      "applicability": "仅提供阻挡数，与当前自身伤害公式无直接对应项；若其他天赋依赖阻挡，应另行读取该天赋。",
+      "risks": [
+        "阻挡数可能影响其它条件规则与生存，但本特性无伤害数值。"
+      ],
+      "operatorIds": [
+        "char_137_brownb",
+        "char_155_tiger",
+        "char_157_dagda",
+        "char_2024_chyue",
+        "char_264_f12yin",
+        "char_347_jaksel",
+        "char_4037_demetr",
+        "char_415_flint"
+      ]
+    },
+    "无畏者": {
+      "classification": "damage_irrelevant",
+      "scope": "non_damage",
+      "conditions": [],
+      "summary": "通常能够阻挡一个敌人；Castle-3 不受部署数量限制，但再部署时间极长。",
+      "applicability": "仅给出阻挡数与部署限制，不能直接进入单目标自身伤害公式；Castle-3 的特殊部署差异不应混入普通干员假设。",
+      "risks": [
+        "阻挡数可影响依赖阻挡的条件天赋，但本特性本身不含攻击倍率。",
+        "Castle-3 为特殊部署单位，不能套用普通干员的编队与再部署假设。"
+      ],
+      "operatorIds": [
+        "char_1014_nearl2",
+        "char_106_franka",
+        "char_131_flameb",
+        "char_154_morgan",
+        "char_159_peacok",
+        "char_208_melan",
+        "char_263_skadi",
+        "char_286_cast3",
+        "char_289_gyuki",
+        "char_4011_lessng",
+        "char_4142_laios"
+      ]
+    },
+    "本源术师": {
+      "classification": "description_only",
+      "scope": "self_all_damage",
+      "conditions": [],
+      "summary": "攻击造成法术伤害，且可以造成元素伤害；仅声明伤害类型，未给出数值或触发。",
+      "applicability": "单目标只用法术伤害类型；“可造成元素伤害”无具体元素、数值、触发，须由技能/天赋/模组另行建模。",
+      "risks": [
+        "元素伤害分灼燃/凋亡等多种，需目标元素抗性与损伤爆发模型，特性本身不提供。",
+        "不要把“可以造成元素伤害”自动换算成附加伤害。"
+      ],
+      "operatorIds": [
+        "char_1040_blaze2",
+        "char_4081_warmy",
+        "char_4146_nymph",
+        "char_4198_christ",
+        "char_4204_mantra",
+        "char_499_kaitou"
+      ]
+    },
+    "本源近卫": {
+      "classification": "special_review",
+      "scope": "mixed",
+      "conditions": [],
+      "summary": "能够阻挡两个敌人，可以造成元素伤害。",
+      "applicability": "阻挡是普通基础规则；元素伤害只有能力描述，未给元素种类、数值或触发方式，当前单目标公式无法量化，应交给元素模型逐技能核查。",
+      "risks": [
+        "不能凭“可以造成元素伤害”推断存在固定附加伤害或具体元素类型。",
+        "需核对其技能与天赋中实际造成元素伤害的来源和倍率。"
+      ],
+      "operatorIds": [
+        "char_4187_graceb",
+        "char_4231_clemnt",
+        "char_4247_oxi"
+      ]
+    },
+    "本源铁卫": {
+      "classification": "special_review",
+      "scope": "mixed",
+      "conditions": [],
+      "summary": "能够阻挡三个敌人，可以造成元素损伤。",
+      "applicability": "只说明能够阻挡三个敌人且可造成元素损伤，未给元素种类、系数或触发；当前引擎虽支持元素伤害公式，但元素损伤累计/爆发未接入，不能直接量化或当作普通物理/法术伤害。",
+      "risks": [
+        "“元素损伤”与“元素伤害”不同：损伤累计到阈值才可能触发爆发，需单独模型。",
+        "未说明损伤类型（灼燃/凋亡/神经/侵蚀）、数值与触发方式，严禁补造。",
+        "阻挡数值与伤害无关；与PRP-X模组联动时还需按阻挡条件读取。"
+      ],
+      "operatorIds": [
+        "char_2026_yu",
+        "char_4148_philae",
+        "char_4169_caledo",
+        "char_4214_cairn",
+        "char_4225_tanya",
+        "char_4235_thumpy"
+      ]
+    },
+    "术战者": {
+      "classification": "direct_calculation",
+      "scope": "self_all_damage",
+      "conditions": [],
+      "summary": "攻击造成法术伤害。",
+      "applicability": "可将自身攻击的伤害类型直接确定为法术，单目标或技能窗口按目标法术抗性计算；仍需逐技能确认是否有其他伤害类型。",
+      "risks": [
+        "仅说明伤害类型，不提供倍率；技能明确写为物理、真实或元素伤害时应按更高优先级文本处理。",
+        "附加的元素/真实伤害不能自动视为本法术伤害。"
+      ],
+      "operatorIds": [
+        "char_1001_amiya2",
+        "char_1019_siege2",
+        "char_1050_chen3",
+        "char_185_frncat",
+        "char_274_astesi",
+        "char_333_sidero",
+        "char_350_surtr",
+        "char_4098_vvana"
+      ]
+    },
+    "武者": {
+      "classification": "damage_irrelevant",
+      "scope": "non_damage",
+      "conditions": [
+        "攻击到敌人后（回复自身生命）"
+      ],
+      "summary": "不成为其他角色的治疗目标，每次攻击到敌人后回复自身 30 生命（原文注明精英 1 后更新）。",
+      "applicability": "是禁疗与命中回血，不增加自身对敌伤害；可用于生存/技能循环，当前自身伤害公式不应加入回血项。",
+      "risks": [
+        "原文带“精英1后更新”，实际回复量须按练度与版本核对，不能无条件覆盖为固定 30。",
+        "禁疗与回血会间接影响存活和技能持续时间，但不是直接伤害规则。"
+      ],
+      "operatorIds": [
+        "char_1030_noirc2",
+        "char_188_helage",
+        "char_337_utage",
+        "char_4121_zuole",
+        "char_475_akafyu"
+      ]
+    },
+    "游击手": {
+      "classification": "special_review",
+      "scope": "mixed",
+      "conditions": [],
+      "summary": "可以使用触发型效果协助作战。",
+      "applicability": "特性没有说明触发型效果的载体、施加对象、触发时点或数值。实际实现依赖技能/天赋（如对友方施加后，在受击/开技能/受到法术伤害时触发），其中部分可转成自身伤害、治疗或队友增伤；当前单目标/单段模型无法仅凭本条计算。",
+      "risks": [
+        "“触发型效果”在特性文本内没有任何数值或定义；必须逐干员读技能/天赋，不能凭特性名推断。",
+        "部分触发效果可转伤害（如佩德洛的标记在目标受法术伤害时追加其220%攻击力法伤；冻河天赋在触发后追加法伤/持续法伤）；若忽略这些会漏算，若直接套到所有游击手会多算。",
+        "触发型效果可施加给友方干员并改变其受击/技能行为；队友是否满足条件需外部状态，不得默认常驻。"
+      ],
+      "operatorIds": [
+        "char_4219_yukari",
+        "char_4234_pedro",
+        "char_4244_tocka"
+      ]
+    },
+    "炮手": {
+      "classification": "description_only",
+      "scope": "self_all_damage",
+      "conditions": [],
+      "summary": "攻击造成群体物理伤害；仅声明物理伤害与群体攻击方式，无数值规则。",
+      "applicability": "单目标模型只用其物理伤害类型；群体/溅射目标集合、范围与衰减未建模。",
+      "risks": [
+        "群体物理伤害的目标集合、溅射范围与伤害衰减（若有）需另核。",
+        "伤害类型为声明，不是数值模板。"
+      ],
+      "operatorIds": [
+        "char_113_cqbw",
+        "char_118_yuki",
+        "char_219_meteo",
+        "char_282_catap",
+        "char_300_phenxi",
+        "char_379_sesa",
+        "char_4078_bdhkgt"
+      ]
+    },
+    "炼金师": {
+      "classification": "special_review",
+      "scope": "mixed",
+      "conditions": [
+        "投掷炼金单元时"
+      ],
+      "summary": "可以投掷炼金单元协助作战。",
+      "applicability": "只说明可投掷炼金单元，未给伤害、数量或冷却；炼金单元作为独立实体/弹道，其伤害与缓存攻击需单独建模，当前自身模型不能直接套用。",
+      "risks": [
+        "炼金单元伤害不自动等于本体攻击；需逐技能/天赋查缓存与倍率。",
+        "特性未给伤害类型、数值或数量，严禁补造。",
+        "与ALC-X/ALC-Y联动需按场上/投掷时点结算。"
+      ],
+      "operatorIds": [
+        "char_1039_thorn2",
+        "char_4151_tinman",
+        "char_4232_hbound"
+      ]
+    },
+    "猎手": {
+      "classification": "special_review",
+      "scope": "self_all_damage",
+      "conditions": [
+        "攻击时持有子弹（攻击消耗子弹）",
+        "攻击力提升至120%",
+        "不攻击时装填子弹，最多4发"
+      ],
+      "summary": "攻击消耗子弹且攻击力提升至120%；不攻击时缓慢装填，最多4发（精英1后更新）。",
+      "applicability": "弹药资源与装填时间未建模；当前模型可在“有弹”假设下用120%攻击倍率，但持续输出与技能期弹药流需另建。",
+      "risks": [
+        "装填速度只写“缓慢”，无每秒/每发时间，不得编造。",
+        "“（精英1后更新）”提示精英1前后文本/数值可能变化，数据仅存一份文本。",
+        "技能是否消耗子弹、技能期是否仍为120%、无弹时能否攻击需逐技能核对。",
+        "HUN-Y 可将上限提至8发、倍率提至133%，不可与本基础文本混用。"
+      ],
+      "operatorIds": [
+        "char_4104_coldst",
+        "char_4117_ray",
+        "char_4211_snhunt"
+      ]
+    },
+    "疗养师": {
+      "classification": "damage_irrelevant",
+      "scope": "ally",
+      "conditions": [
+        "治疗较远目标时"
+      ],
+      "summary": "拥有较大治疗范围，但在治疗较远目标时治疗量变为80%。",
+      "applicability": "仅描述治疗范围与远距离治疗量衰减；与自身伤害无关。若扩展治疗模型，可在“治疗较远目标”条件下按80%治疗量处理；当前伤害模型不计入。",
+      "risks": [
+        "80%是治疗量衰减，不是伤害降低或增伤；WAH-Y 移除该衰减也仍与伤害无关。",
+        "“较远目标”的具体格距/范围边界原文未给，治疗范围的具体格子需另取数据。"
+      ],
+      "operatorIds": [
+        "char_348_ceylon",
+        "char_385_finlpp",
+        "char_4042_lumen",
+        "char_4173_nowell",
+        "char_436_whispr"
+      ]
+    },
+    "神射手": {
+      "classification": "description_only",
+      "scope": "target_enemy",
+      "conditions": [],
+      "summary": "优先攻击攻击范围内防御力最低的敌方单位；仅索敌规则，无数值伤害规则。",
+      "applicability": "多目标时决定目标选择；单目标模型无效果。需要目标防御力数据。",
+      "risks": [
+        "需要敌人实时防御力；防御力相同、范围边界等平局规则原文未说明。",
+        "不改变伤害数值。"
+      ],
+      "operatorIds": [
+        "char_158_milu",
+        "char_218_cuttle",
+        "char_302_glaze",
+        "char_4014_lunacu",
+        "char_4193_lemuen",
+        "char_430_fartth"
+      ]
+    },
+    "秘术师": {
+      "classification": "special_review",
+      "scope": "self_all_damage",
+      "conditions": [
+        "找不到攻击目标时储存攻击能量",
+        "储存上限3个",
+        "之后一齐发射"
+      ],
+      "summary": "造成法伤；无目标时可储存攻击能量，最多3个，之后一齐发射。",
+      "applicability": "需要能量获取/储存/齐射的目标与时机模型；当前单段模型无法直接套用；齐射每发是否独立结算需另核。",
+      "risks": [
+        "储存能量的获得节奏、齐射时每发倍率与是否可分散给不同目标原文未说明。",
+        "“最多3个”是基础值，MSC-X 更新为4个，不可混用。",
+        "无目标时的判定与攻击间隔/阻回需另核。"
+      ],
+      "operatorIds": [
+        "char_297_hamoni",
+        "char_338_iris",
+        "char_4046_ebnhlz",
+        "char_4110_delphn",
+        "char_4226_veen",
+        "char_469_indigo"
+      ]
+    },
+    "策士": {
+      "classification": "damage_irrelevant",
+      "scope": "non_damage",
+      "conditions": [],
+      "summary": "能够阻挡两个敌人，可以支援待部署区的我方单位。",
+      "applicability": "只提供阻挡与待部署区支援，没有自身输出伤害项；支援的具体效果与数值不在本句，当前伤害公式不纳入。",
+      "risks": [
+        "“支援待部署区”未给效果与数值，不能擅自换算成伤害或费用收益。",
+        "阻挡数变化可能影响受击与依赖阻挡的其它规则。"
+      ],
+      "operatorIds": [
+        "char_1045_svash2",
+        "char_4199_makiri"
+      ]
+    },
+    "群愈师": {
+      "classification": "damage_irrelevant",
+      "scope": "ally",
+      "conditions": [],
+      "summary": "同时恢复三个友方单位的生命。",
+      "applicability": "仅规定同时治疗三个目标，与自身伤害无关；当前伤害模型不计入。其治疗目标数也不是伤害段数。",
+      "risks": [
+        "“同时恢复三个友方单位”是治疗数量，不是多目标伤害或弹射伤害。",
+        "若治疗维持队友血线从而触发队友/自身条件天赋，属间接配合，不能在伤害公式中直接量化。"
+      ],
+      "operatorIds": [
+        "char_128_plosis",
+        "char_179_cgbird",
+        "char_181_flower",
+        "char_275_breeze",
+        "char_4163_rosesa"
+      ]
+    },
+    "行医": {
+      "classification": "damage_irrelevant",
+      "scope": "ally",
+      "conditions": [],
+      "summary": "恢复友方单位生命，并回复相当于攻击力50%的元素损伤（可以回复未受伤友方单位的元素损伤）。",
+      "applicability": "只涉及友方治疗和友方元素损伤值回复，没有自身伤害规则；当前单目标/单段伤害模型不计入。其“50%”是友方元素损伤回复量，不能当作对敌元素伤害倍率。",
+      "risks": [
+        "提取 tags 会把 50% 命中为 attack.scale/damage.attackScale，但原文对象是“回复……友方单位的元素损伤”，不是伤害；不得按攻击倍率结算。",
+        "“元素损伤”在这里是友方元素损伤条/损伤值，不是对敌元素损伤积累或元素爆发伤害。",
+        "可以回复未受伤友方单位的元素损伤，目标选择与回复上限/是否溢出未在文本中说明。"
+      ],
+      "operatorIds": [
+        "char_1016_agoat2",
+        "char_4041_chnut",
+        "char_4114_harold",
+        "char_449_glider",
+        "char_473_mberry"
+      ]
+    },
+    "行商": {
+      "classification": "damage_irrelevant",
+      "scope": "non_damage",
+      "conditions": [
+        "在场时",
+        "每3秒"
+      ],
+      "summary": "再部署时间减少，撤退时不返还部署费用，在场时每3秒消耗3点部署费用（不足时自动撤退）。",
+      "applicability": "再部署、撤退返费与在场每3秒扣费均属费用与部署周转，不进入伤害式；但费用消耗是MER-Y叠攻、琳琅诗怀雅天赋等效果的触发源，需在装备相应模组/天赋时另行接线，本特性自身无伤害数值。",
+      "risks": [
+        "“在场时每3秒消耗3点部署费用（不足时自动撤退）”只给费用节奏，不是伤害。",
+        "撤退不返还部署费用；MER-X会改为每3秒2点并仍明确不返费。",
+        "费用消耗事件与MER-Y/天赋的联动需单独建模，不能自动假定触发。",
+        "“再部署时间减少”未给百分比或秒数。"
+      ],
+      "operatorIds": [
+        "char_1033_swire2",
+        "char_272_strong",
+        "char_322_lmlee",
+        "char_4155_talr",
+        "char_455_nothin"
+      ]
+    },
+    "裂空炮手": {
+      "classification": "special_review",
+      "scope": "self_all_damage",
+      "conditions": [
+        "部署后起飞",
+        "起飞时只攻击空中敌人",
+        "技能开启时降落",
+        "降落时攻击造成群体物理伤害"
+      ],
+      "summary": "部署后起飞且只攻击空中敌人；技能开启时降落，攻击造成群体物理伤害。形态随技能切换。",
+      "applicability": "需按“起飞/降落”两态与技能时点建模；当前单段模型无法统一结算。起飞态不能攻击地面，降落时群体物伤。",
+      "risks": [
+        "起飞/降落的时点、技能结束后是否复飞、降落间隔与持续时间需逐技能核对。",
+        "对空/对地目标集合限制会改变可输出对象。",
+        "BRK-X 另加对地面敌人110%与异常标记文本，需单独处理。"
+      ],
+      "operatorIds": [
+        "char_4213_skybx",
+        "char_4218_aigis"
+      ]
+    },
+    "要塞": {
+      "classification": "special_review",
+      "scope": "self_all_damage",
+      "conditions": [
+        "不阻挡敌人时",
+        "进行普通攻击时"
+      ],
+      "summary": "不阻挡敌人时，优先进行远程群体物理攻击。",
+      "applicability": "只描述不阻挡时优先远程群体物理攻击，无倍率、范围数值；当前单目标/单段/技能窗口模型无法表达群体多目标与索敌优先级，且阻挡状态会改变攻击方式，需人工建模。",
+      "risks": [
+        "“群体物理攻击”未给目标数/伤害系数，不能自行套倍率。",
+        "“优先”指目标或攻击形式的选择，不等于伤害提升；具体索敌规则需查证。",
+        "不阻挡/阻挡切换会改变攻击方式，不能默认按不阻挡处理。",
+        "阻挡状态与攻击范围内敌人数需外部输入。"
+      ],
+      "operatorIds": [
+        "char_4039_horn",
+        "char_431_ashlok",
+        "char_493_firwhl"
+      ]
+    },
+    "解放者": {
+      "classification": "special_review",
+      "scope": "mixed",
+      "conditions": [
+        "通常状态：不攻击且阻挡数为 0",
+        "技能未开启时，在 40 秒内逐渐提升攻击力",
+        "技能结束时重置攻击力"
+      ],
+      "summary": "通常不攻击且阻挡数为 0；技能未开启时 40 秒内攻击力逐渐升至最高 +200%，技能结束重置。",
+      "applicability": "需要按时间轴建模未开技能期间的 40 秒成长、开技能瞬间取值与技能结束清零；静态单段公式不足，且通常不攻击时不能假定常驻输出。",
+      "risks": [
+        "须核对成长起算点、线性或分段曲线以及技能开启瞬间的锁值。",
+        "技能结束会重置攻击力，不能默认开局满层或全程 +200%。",
+        "通常不攻击与阻挡 0 会影响输出窗口、生存及条件规则。"
+      ],
+      "operatorIds": [
+        "char_1043_leizi2",
+        "char_4064_mlynar",
+        "char_445_wscoot",
+        "char_486_takila"
+      ]
+    },
+    "调度者": {
+      "classification": "special_review",
+      "scope": "self_skill",
+      "conditions": [
+        "开启技能后"
+      ],
+      "summary": "开启技能后可以造成超远距离的群体物理伤害。",
+      "applicability": "只描述技能开启后可造成超远距离群体物理伤害，无倍率/范围数值；当前单目标、单段/技能窗口模型不能表达群体多目标与超远距离，需结合技能数据人工建模。",
+      "risks": [
+        "“超远距离”“群体”未给具体数值，不能自行设范围或目标数。",
+        "只在技能开启后生效，关闭时不能假定。",
+        "仅1名干员，不可外推为调度者通用模板。"
+      ],
+      "operatorIds": [
+        "char_4170_hdbell"
+      ]
+    },
+    "轰击术师": {
+      "classification": "description_only",
+      "scope": "self_all_damage",
+      "conditions": [],
+      "summary": "攻击造成超远距离的群体法术伤害；仅描述攻击距离、群体方式与法伤类型。",
+      "applicability": "单目标只用法术类型；超远距离与群体范围未建模。",
+      "risks": [
+        "“超远距离”无格数，实际范围以干员/技能面板为准。",
+        "群体目标集合与溅射规则需另核。"
+      ],
+      "operatorIds": [
+        "char_134_ifrit",
+        "char_4051_akkord",
+        "char_4229_aphris",
+        "char_446_aroma",
+        "char_489_serum"
+      ]
+    },
+    "速射手": {
+      "classification": "description_only",
+      "scope": "target_enemy",
+      "conditions": [],
+      "summary": "优先攻击空中单位；正义骑士号另带不受部署数量限制、再部署时间极长。仅索敌描述。",
+      "applicability": "仅决定多目标时的选敌优先级；当前单目标模型无可套用数值。部署变体属非伤害，需另建部署规则。",
+      "risks": [
+        "索敌优先级仅影响多目标场景，不改变单次伤害数值。",
+        "正义骑士号的部署数量豁免/再部署惩罚不属伤害，不能套用到其他速射手。",
+        "优先攻击空中不等于攻击力加成；对空伤害条件见 MAR-X。"
+      ],
+      "operatorIds": [
+        "char_1021_kroos2",
+        "char_103_angel",
+        "char_124_kroos",
+        "char_126_shotst",
+        "char_129_bluep",
+        "char_133_mm",
+        "char_190_clour",
+        "char_204_platnm",
+        "char_211_adnach",
+        "char_235_jesica",
+        "char_332_archet",
+        "char_365_aprl",
+        "char_367_swllow",
+        "char_4000_jnight",
+        "char_456_ash",
+        "char_498_inside",
+        "char_503_rang"
+      ]
+    },
+    "重剑手": {
+      "classification": "special_review",
+      "scope": "self_all_damage",
+      "conditions": [
+        "自身阻挡敌人时，攻击目标为全部被自身阻挡的敌人"
+      ],
+      "summary": "同时攻击自身阻挡的所有敌人。",
+      "applicability": "与多目标强攻手相同，单目标模型只可保留 1 名被阻挡敌人；多目标同时命中需要单独建模并核对每目标伤害。",
+      "risks": [
+        "目标数随自身阻挡数变化，不得默认固定为 1。",
+        "多目标命中与技能附加效果、防御结算及回血触发可能相互影响。"
+      ],
+      "operatorIds": [
+        "char_4063_quartz",
+        "char_4083_chimes",
+        "char_4088_hodrer",
+        "char_4145_ulpia"
+      ]
+    },
+    "重射手": {
+      "classification": "description_only",
+      "scope": "self_normal_attack",
+      "conditions": [],
+      "summary": "高精度的近距离射击；仅描述攻击风格，未给出精度或距离的数值定义。",
+      "applicability": "当前模型无可套用数值；不可据此自动提高命中、伤害或附加穿甲。",
+      "risks": [
+        "“高精度”“近距离”为描述性用语，不得推导命中率、索敌或伤害倍率。",
+        "实际攻击范围、优先目标以干员面板和技能为准。"
+      ],
+      "operatorIds": [
+        "char_1048_orchd2",
+        "char_145_prove",
+        "char_340_shwaz",
+        "char_366_acdrop",
+        "char_4006_melnte",
+        "char_4055_bgsnow"
+      ]
+    },
+    "钩索师": {
+      "classification": "damage_irrelevant",
+      "scope": "non_damage",
+      "conditions": [
+        "使用技能使敌人产生位移时"
+      ],
+      "summary": "技能可以使敌人产生位移，可以放置于远程位。",
+      "applicability": "位移与远程位部署只改变敌人位置/我方站位，无伤害数值；HOK-X 会把拖拽距离转成法术伤害，但那是模组新增规则，需按HOK-X单独建模，不能从本特性直接推出。",
+      "risks": [
+        "位移本身无伤害；若拖入坑/地形等环境效果，不属于本特性伤害式。",
+        "“可以放置于远程位”只改可部署地形，不等于攻击范围或伤害。",
+        "位移方向/力度由技能与敌人重量决定，需查技能数据；HOK-X 的距离伤害另核。"
+      ],
+      "operatorIds": [
+        "char_173_slchan",
+        "char_236_rope",
+        "char_383_snsant",
+        "char_4105_almond",
+        "char_474_glady"
+      ]
+    },
+    "铁卫": {
+      "classification": "damage_irrelevant",
+      "scope": "non_damage",
+      "conditions": [],
+      "summary": "能够阻挡三个敌人；Friston-3 另有无部署数量限制，但再部署时间极长。",
+      "applicability": "仅给出阻挡数与部署限制，不进入单目标自身伤害公式；Friston-3 的特殊部署差异不应混入其他干员的常规假设。",
+      "risks": [
+        "阻挡数可能影响依赖阻挡的天赋或模组条件，但本特性本身不含攻击倍率。",
+        "Friston-3 无部署数量限制、再部署极长，不能与其余11人按同一部署周转假设处理。",
+        "阻挡数不进伤害式；若上层用阻挡状态触发其他效果，应只把它作为条件输入。"
+      ],
+      "operatorIds": [
+        "char_122_beagle",
+        "char_136_hsguma",
+        "char_150_snakek",
+        "char_199_yak",
+        "char_2014_nian",
+        "char_201_moeshd",
+        "char_209_ardign",
+        "char_304_zebra",
+        "char_325_bison",
+        "char_381_bubble",
+        "char_4093_frston",
+        "char_500_noirc"
+      ]
+    },
+    "链愈师": {
+      "classification": "damage_irrelevant",
+      "scope": "ally",
+      "conditions": [],
+      "summary": "恢复友方单位生命，且会在3个友方单位间跳跃，每次跳跃治疗量降低25%。",
+      "applicability": "只定义友方治疗与跳跃衰减，无自身伤害规则；当前伤害模型不计入。跳跃数和衰减率是治疗参数，不是伤害弹射段数。",
+      "risks": [
+        "“跳跃”是治疗在友方单位间跳跃，不是伤害在敌人间弹射；不能套用群攻/弹射伤害模型。",
+        "若治疗维持队友条件血线，属间接配合，需另建治疗/队友模型。"
+      ],
+      "operatorIds": [
+        "char_4071_peper",
+        "char_4139_papyrs",
+        "char_4179_monstr",
+        "char_4224_turdus"
+      ]
+    },
+    "链术师": {
+      "classification": "special_review",
+      "scope": "self_all_damage",
+      "conditions": [
+        "攻击造成法术伤害并在敌人间跳跃（基础文本：3个敌人）",
+        "每次跳跃伤害降低15%",
+        "每次跳跃造成短暂停顿；一组写(0.5s)（精英2后更新），另一组只写（精英2后更新）"
+      ],
+      "summary": "造成法伤并在3个敌人间跳跃，每次跳跃伤害降低15%并短暂停顿（0.5s仅一组有）。",
+      "applicability": "需多目标链式跳跃模型（跳跃目标顺序、每次递减、停顿控制）；当前单目标/单段模型不适用。两版停顿时长信息不一致，不能统一结算。",
+      "risks": [
+        "“会在3个敌人间跳跃”是含主目标共3个，还是主目标之外再跳3次，需实测确认。",
+        "“每次跳跃伤害降低15%”是相对上一跳乘算还是相对首跳固定比例，原文未明确。",
+        "“（精英2后更新）”提示精英2前后文本/数值可能变化，数据只存一份文本；停顿时长0.5s只在两组之一出现。",
+        "停顿对同一敌人多次命中的叠加/抗性、是否影响停顿免疫，需另核。"
+      ],
+      "operatorIds": [
+        "char_135_halo",
+        "char_306_leizi",
+        "char_4004_pudd",
+        "char_472_pasngr"
+      ]
+    },
+    "阵地射手": {
+      "classification": "special_review",
+      "scope": "mixed",
+      "conditions": [
+        "可在自身周围部署射击机关",
+        "转向射击机关并以射击机关的攻击范围进行攻击"
+      ],
+      "summary": "可在自身周围部署射击机关，并转向机关、以机关的攻击范围进行攻击。",
+      "applicability": "攻击来源/范围由可部署机关决定，涉及召唤/装置与转向；当前单目标自身模型无法直接套用。",
+      "risks": [
+        "射击机关的数量、属性、部署限制、攻击间隔、索敌与伤害归属原文未给出。",
+        "“转向”是否切换本体攻击范围/朝向需实测。",
+        "罗兰无模组；不要与其它分支装置模板混用。"
+      ],
+      "operatorIds": [
+        "char_4240_roland"
+      ]
+    },
+    "阵法术师": {
+      "classification": "special_review",
+      "scope": "mixed",
+      "conditions": [
+        "通常时（未注明具体状态名）不攻击且防御力、法术抗性大幅提升",
+        "技能开启时攻击造成群体法术伤害"
+      ],
+      "summary": "通常时不攻击且防御力、法术抗性大幅提升；技能开启时攻击造成群体法术伤害。",
+      "applicability": "当前自身伤害模型只覆盖技能开启态的群体法伤；通常态不攻击，防御/法抗提升属非伤害，且基础文本无数值。",
+      "risks": [
+        "“大幅提升”无具体数值；PLX-X 才给出数值，不能混用。",
+        "通常态/技能态的切换边界、技能结束后的恢复时机需另核。",
+        "技能开启时攻击为群体法伤，群体目标与法抗减免需建模。"
+      ],
+      "operatorIds": [
+        "char_1046_sbell2",
+        "char_344_beewax",
+        "char_388_mint",
+        "char_4080_lin",
+        "char_426_billro"
+      ]
+    },
+    "陷阱师": {
+      "classification": "special_review",
+      "scope": "mixed",
+      "conditions": [
+        "使用陷阱时",
+        "陷阱放置位置无敌人"
+      ],
+      "summary": "可以使用陷阱来协助作战，但陷阱无法放置于敌人已在的格子中。",
+      "applicability": "只说明可以使用陷阱且不能放在敌人所在格，未给陷阱伤害/范围/数量；陷阱是独立实体，需单独建模布置、触发与伤害，当前模型不含陷阱。",
+      "risks": [
+        "陷阱伤害、冷却、数量等未在本特性给出，需查技能/天赋。",
+        "“无法放置于敌人已在的格子中”是放置限制，不是地形伤害规则。",
+        "陷阱来源可能来自天赋或技能（多萝西、艾拉、望等），需逐人核对归属。"
+      ],
+      "operatorIds": [
+        "char_2027_wang",
+        "char_4048_doroth",
+        "char_4123_ela",
+        "char_4171_wulfen",
+        "char_451_robin",
+        "char_458_rfrost"
+      ]
+    },
+    "领主": {
+      "classification": "conditional_calculation",
+      "scope": "self_all_damage",
+      "conditions": [
+        "进行远程攻击时"
+      ],
+      "summary": "可进行远程攻击，但进行远程攻击时攻击力降低至 80%。",
+      "applicability": "近战/远程状态已知时，对自身远程攻击套用 80% 攻击力倍率；单目标模型需先确定攻击格及技能切换后的攻击方式。",
+      "risks": [
+        "远程判定、攻击距离及技能期间近远程状态须核对。",
+        "这是攻击力倍率，不应直接当作最终伤害乘区。"
+      ],
+      "operatorIds": [
+        "char_140_whitew",
+        "char_172_svrash",
+        "char_193_frostl",
+        "char_194_leto",
+        "char_271_spikes",
+        "char_283_midn",
+        "char_293_thorns",
+        "char_294_ayer",
+        "char_4067_lolxh",
+        "char_4082_qiubai",
+        "char_4182_oblvns"
+      ]
+    },
+    "驭械术师": {
+      "classification": "special_review",
+      "scope": "self_all_damage",
+      "conditions": [
+        "操作浮游单元攻击",
+        "单元连续攻击同一敌人时伤害提升",
+        "最高造成干员110%攻击力的伤害"
+      ],
+      "summary": "操作浮游单元造成法伤；单元攻击同一敌人伤害提升，最高为干员110%攻击力。",
+      "applicability": "需要浮游单元独立索敌、攻击间隔与同目标递增模型；当前单目标/单段模型只能参考110%上限，不能还原递增过程。",
+      "risks": [
+        "单元初始伤害、每次提升幅度与达到上限所需次数原文未给出，不得编造。",
+        "“最高造成干员110%攻击力”是伤害上限，不是直接攻击力+110%。",
+        "单元数量、索敌、技能期行为需另核。"
+      ],
+      "operatorIds": [
+        "char_1038_whitw2",
+        "char_328_cammou",
+        "char_377_gdglow",
+        "char_4013_kjera",
+        "char_4040_rockr",
+        "char_4054_malist",
+        "char_4236_tmslot"
+      ]
+    },
+    "驭法铁卫": {
+      "classification": "conditional_calculation",
+      "scope": "self_normal_attack",
+      "conditions": [
+        "技能开启时",
+        "进行普通攻击时"
+      ],
+      "summary": "技能开启时，普通攻击会造成法术伤害。",
+      "applicability": "技能开启/持续期间进行普通攻击时，将该普攻按法术结算（用目标法抗而非防御）；缺口：只改普通攻击，不覆盖技能伤害和附加伤害，技能期状态需外部输入。",
+      "risks": [
+        "“技能开启时”是否指技能持续期间、是否含技能结束边界，需按技能时序确认。",
+        "只把普通攻击转为法术伤害；技能伤害/天赋附加伤害的类型不由本特性决定。",
+        "物伤加成、无视防御等不适用于转法伤后的结算，需改用相应法抗/法穿规则。",
+        "tags 只作线索，不能替代机制判断。"
+      ],
+      "operatorIds": [
+        "char_1044_hsgma2",
+        "char_260_durnar",
+        "char_378_asbest",
+        "char_4025_aprot2",
+        "char_4047_pianst"
+      ]
+    }
+  },
+  "moduleTypes": {
+    "AFT-X": {
+      "classification": "conditional_calculation",
+      "scope": "self_all_damage",
+      "conditions": [
+        "自身未阻挡敌人时"
+      ],
+      "summary": "未阻挡敌人时攻击速度+8。",
+      "applicability": "自身未阻挡时，将攻速+8纳入攻速项并作用于普攻及按攻速结算的技能循环；须显式传入阻挡状态，默认不得自动假定未阻挡。",
+      "risks": [
+        "条件是自身未阻挡敌人，不是未攻击或未接敌。",
+        "攻速+8与技能攻速、其它加成的加算顺序及攻速下限需核。",
+        "阻挡状态下不生效，不能当常驻。"
+      ],
+      "operatorIds": [
+        "char_1001_amiya2",
+        "char_1019_siege2",
+        "char_1050_chen3",
+        "char_185_frncat",
+        "char_350_surtr"
+      ]
+    },
+    "AFT-Y": {
+      "classification": "special_review",
+      "scope": "target_enemy",
+      "conditions": [
+        "星极/铸铁/史尔特尔/薇薇安娜：敌人由自身阻挡，且对其造成法术伤害",
+        "维娜·维多利亚：敌人由自身或自身召唤物阻挡，且对其造成任意类型伤害"
+      ],
+      "summary": "前4人使自身阻挡的敌人受10%法术脆弱；维娜使自身及召唤物阻挡的敌人受10%通用脆弱。",
+      "applicability": "是给目标施加易伤，不是自身攻击力+10%。前4人只放大法术伤害；维娜为通用脆弱且阻挡来源扩至自身召唤物。须先确定目标阻挡归属、伤害来源与类型，单目标自身模型不得默认触发。",
+      "risks": [
+        "“法术脆弱”只放大法术伤害；维娜为“脆弱”且去掉法术限定，不能合并成同一规则。",
+        "前4人限自身阻挡；维娜扩至自身和召唤物阻挡。",
+        "脆弱作用于目标承受伤害，可能放大队友/召唤物；多源叠加与覆盖率需核。",
+        "10%的乘区、同类易伤加算/叠加上限原文未给。"
+      ],
+      "operatorIds": [
+        "char_1019_siege2",
+        "char_274_astesi",
+        "char_333_sidero",
+        "char_350_surtr",
+        "char_4098_vvana"
+      ]
+    },
+    "AFT-Δ": {
+      "classification": "conditional_calculation",
+      "scope": "self_all_damage",
+      "conditions": [
+        "攻击处于灼燃损伤爆发期间的目标",
+        "由任意非本模组特性的伤害输出触发（注释）"
+      ],
+      "summary": "攻击处于灼燃损伤爆发期间的目标时，额外造成攻击力15%元素伤害；注释称由任意非本模组特性伤害输出触发。",
+      "applicability": "目标处于灼燃损伤爆发期间且伤害实例符合注释时，可追加攻击力15%元素伤害；需先有爆发状态并排除模组自身递归触发，不能当常驻附加伤害。",
+      "risks": [
+        "条件是目标灼燃损伤爆发期间，不是仅有灼燃损伤条；未爆发不触发。",
+        "注释限定由任意非本模组特性的伤害输出触发，须防止本附加伤害递归触发自身，并核对每次/每段的触发上限。",
+        "追加伤害为攻击力15%的元素伤害，具体元素类别、抗性结算与其它附加伤害叠加需核。"
+      ],
+      "operatorIds": [
+        "char_4098_vvana"
+      ]
+    },
+    "AGE-X": {
+      "classification": "description_only",
+      "scope": "non_damage",
+      "conditions": [],
+      "summary": "不容易受到敌方攻击。",
+      "applicability": "是降低敌方选择自身为目标的倾向（仇恨/索敌描述），无量化数值也无自身输出规则；当前伤害公式不纳入，仅可在生存/受击模型中记录。",
+      "risks": [
+        "原文无具体概率或仇恨优先级，不能杜撰数值。",
+        "只影响敌方索敌倾向，不等于隐匿、无敌或免伤。"
+      ],
+      "operatorIds": [
+        "char_4017_puzzle",
+        "char_4052_surfer",
+        "char_4144_chilc",
+        "char_4208_wintim"
+      ]
+    },
+    "AGE-Y": {
+      "classification": "special_review",
+      "scope": "non_damage",
+      "conditions": [
+        "晓歌：首次撤退时",
+        "伊内丝携带3技能：第二次部署的撤退时触发"
+      ],
+      "summary": "首次撤退时再部署时间额外减少35%；伊内丝携带3技能时改为第二次部署的撤退时触发。",
+      "applicability": "仅调整再部署时间，无自身伤害。晓歌按首次撤退；伊内丝携3技能时改按第二次部署的撤退触发，计时点不同，不能合并为统一初撤效果。",
+      "risks": [
+        "伊内丝的例外是“第二次部署的撤退”，不是第二次撤退，不可误读。",
+        "只减少再部署时间，不增加伤害；35%的基数与叠加需核。",
+        "晓歌文本无3技能例外，不能自行套用。"
+      ],
+      "operatorIds": [
+        "char_4087_ines",
+        "char_497_ctable"
+      ]
+    },
+    "ALC-X": {
+      "classification": "conditional_calculation",
+      "scope": "self_skill",
+      "conditions": [
+        "场上存在炼金单元时（任意来源、任意炼金单元弹道）"
+      ],
+      "summary": "场上存在炼金单元时，技力自然恢复速度+0.1/秒；※任意来源的炼金单元弹道均可触发。",
+      "applicability": "场上存在任意来源炼金单元（任意弹道）时，技力自然回复+0.1/秒，属回费；不进伤害式。",
+      "risks": [
+        "“任何来源的任何炼金单元弹道均可触发”意味着不要求自己的单元；但需场上存在/弹道条件。",
+        "是技力自然恢复速度，不是攻击速度/伤害；影响技能周转。",
+        "仅3名炼金师；ALC-X与ALC-Y互斥（引星棘刺两者都有）。"
+      ],
+      "operatorIds": [
+        "char_1039_thorn2",
+        "char_4151_tinman",
+        "char_4232_hbound"
+      ]
+    },
+    "ALC-Y": {
+      "classification": "special_review",
+      "scope": "mixed",
+      "conditions": [
+        "每次投掷炼金单元的瞬间"
+      ],
+      "summary": "每次投掷炼金单元的瞬间，攻击力提升至115%；※实为提升所投炼金单元缓存的攻击力。",
+      "applicability": "投掷炼金单元瞬间攻击力提升至115%（×1.15），※明确是提升“丢出的炼金单元记录的缓存攻击力”，不是本体普攻/技能伤害；需炼金单元实体与快照时点建模，当前不能直接接入。",
+      "risks": [
+        "不是本体面板常驻+15%；只影响该次投掷的炼金单元缓存攻击力，作用范围/持续需查。",
+        "乘区是“提升至115%”（×1.15）而非+115%，与其他攻击力加成的先后需核。",
+        "缓存攻击力的快照时点（投掷瞬间？命中时？）需实测。",
+        "仅引星棘刺1人；ALC-Y与ALC-X互斥。"
+      ],
+      "operatorIds": [
+        "char_1039_thorn2"
+      ]
+    },
+    "AMB-X": {
+      "classification": "damage_irrelevant",
+      "scope": "target_enemy",
+      "conditions": [
+        "敌人在攻击范围内时"
+      ],
+      "summary": "攻击范围内所有敌人移动速度-20%；※多个伏击客X模组之间的减速效果可叠加。",
+      "applicability": "范围内敌人移速-20%属控制/减速，不进入自身伤害公式；国度版本少叠层注记，需按版本处理。",
+      "risks": [
+        "减速不是伤害；不要当易伤或增伤。",
+        "5人带“※多个伏击客X模组之间的减速效果可叠加”，国度无此注；仅注释差异但影响叠层规则，需按版本。",
+        "范围“攻击范围内”与敌人移速是状态条件，需外部输入。"
+      ],
+      "operatorIds": [
+        "char_215_mantic",
+        "char_355_ethan",
+        "char_4132_ascln",
+        "char_4246_dminon",
+        "char_437_mizuki",
+        "char_478_kirara"
+      ]
+    },
+    "AMB-Y": {
+      "classification": "damage_irrelevant",
+      "scope": "non_damage",
+      "conditions": [
+        "受到物理或法术攻击时（65%概率闪避）"
+      ],
+      "summary": "对攻击范围内所有敌人造成伤害；拥有65%的物理和法术闪避且不容易成为攻击目标。",
+      "applicability": "该update把闪避从50%改到65%，属承伤；“对攻击范围内所有敌人造成伤害”是基础攻击方式描述，不含倍率；不进入伤害式。",
+      "risks": [
+        "65%物理和法术闪避是防御概率，不是造成伤害概率。",
+        "“对攻击范围内所有敌人造成伤害”是多目标基础描述，本模组未新增伤害数值；当前单目标模型不适用。",
+        "“不容易成为敌人的攻击目标”是索敌权重，不是隐匿/无敌。",
+        "仅水月、阿斯卡纶、八幡海铃3人；其他伏击客无此类型。"
+      ],
+      "operatorIds": [
+        "char_4132_ascln",
+        "char_4186_tmoris",
+        "char_437_mizuki"
+      ]
+    },
+    "ARC-X": {
+      "classification": "damage_irrelevant",
+      "scope": "non_damage",
+      "conditions": [],
+      "summary": "再部署时间减少；原文注明已计入基础数值。涉及5名重射手，与自身伤害无关。",
+      "applicability": "不进入伤害计算。属再部署时间修正；trait 的※称已计入基础数值，当前 stages[] 也载负的 redeployTime，勿重复叠加。",
+      "risks": [
+        "5人的 stages[] 均载 redeployTime=-25（三阶段相同）；若按※“已计入基础数值”再应用一次，会双重计入。",
+        "再部署时间不改变单次伤害，仅影响再上场节奏（可能影响总输出窗口，属排轴层面）。"
+      ],
+      "operatorIds": [
+        "char_1048_orchd2",
+        "char_145_prove",
+        "char_340_shwaz",
+        "char_366_acdrop",
+        "char_4055_bgsnow"
+      ]
+    },
+    "ARC-Y": {
+      "classification": "conditional_calculation",
+      "scope": "self_all_damage",
+      "conditions": [
+        "目标位于攻击者正前方"
+      ],
+      "summary": "攻击正前方的敌人时攻击力提升至105%，且无视其物理闪避。3名重射手文本一致。",
+      "applicability": "单目标且可判定“正前方”时套用105%攻击倍率并无视该目标的物理闪避；侧后方不生效。闪避无视仅在物理命中判定中有意义。",
+      "risks": [
+        "“正前方”的几何定义（同排/同列/朝向扇区、格子边界）原文未定义，需按游戏格位确认。",
+        "105%为攻击力提升至，不是伤害倍率；与其它攻击力百分比的加算顺序待核。",
+        "“无视其物理闪避”是否覆盖技能/余震/附加伤害，以及目标物理闪避来源，需逐技能核对。",
+        "仅黑、鸿雪、玫拉有 ARC-Y；普罗旺斯、酸糖、焰狐龙梓兰没有（她们只有 ARC-X）。"
+      ],
+      "operatorIds": [
+        "char_340_shwaz",
+        "char_4006_melnte",
+        "char_4055_bgsnow"
+      ]
+    },
+    "ART-X": {
+      "classification": "conditional_calculation",
+      "scope": "self_all_damage",
+      "conditions": [
+        "目标处于被阻挡状态；※注：阻挡有敌人的单位亦能触发（不要求由炮手自身阻挡）",
+        "W 额外：D12的炸弹在计算/缓存攻击力弹道伤害时同样检查此条件；“此面向敌”的爆炸伤害也享受加成（仅 W 的※注）"
+      ],
+      "summary": "攻击被阻挡的敌人时攻击力提升至110%；※注明每次计算伤害/缓存弹道时检查，阻挡者有我方即可。",
+      "applicability": "已知目标被阻挡时对相应伤害套用110%攻击力倍率；未被阻挡目标不生效。W 的 D12 炸弹/“此面向敌”爆炸可按其专属※注纳入；其他炮手不得沿用 W 的扩展。",
+      "risks": [
+        "“被阻挡/阻挡”的判定时点（命中时还是发射时）与阻挡者死亡/撤退后的缓存弹道归属，需按 W 的※注逐来源核对。",
+        "110%为攻击力倍率，原文※明确“提升效果为攻击力倍率提升”，不要当最终伤害×110%。",
+        "W 的 D12 炸弹与“此面向敌”爆炸属额外伤害来源，是否吃其它攻击力/伤害加成需另核；其他炮手（慑砂、菲亚梅塔）不得自动扩展。",
+        "对未被阻挡目标、或“被阻挡”条件不成立时不触发；默认不得假定。"
+      ],
+      "operatorIds": [
+        "char_113_cqbw",
+        "char_300_phenxi",
+        "char_379_sesa"
+      ]
+    },
+    "ART-Y": {
+      "classification": "direct_calculation",
+      "scope": "self_all_damage",
+      "conditions": [],
+      "summary": "攻击时无视敌人100点防御力。5名炮手原文逐字一致（含W），无※注。",
+      "applicability": "自身固定无视防御 100，候选 defPen.flat，不是目标减防。技能及独立来源适用范围核实前不自动计入。",
+      "risks": [
+        "是否只作用于普通攻击，还是也作用于技能/溅射/余震/炸弹，原文只写“攻击时”且无 W 式※注，不得自动扩展到 D12 炸弹或“此面向敌”爆炸。",
+        "与其它百分比无视防御/减防的先后顺序按游戏规则核对；项目公式当前是先 flatReduce 再 pctReduce。",
+        "目标防御低于100时削减后不应为负；最终伤害仍有最低伤害/保底规则，需按引擎处理。",
+        "100点是固定值；数据仅存一份 trait.text，模组等级/潜能是否变化需核。"
+      ],
+      "operatorIds": [
+        "char_113_cqbw",
+        "char_118_yuki",
+        "char_219_meteo",
+        "char_300_phenxi",
+        "char_4078_bdhkgt"
+      ]
+    },
+    "AST-X": {
+      "classification": "special_review",
+      "scope": "mixed",
+      "conditions": [
+        "技能开启时（普通攻击转法术伤害）",
+        "自身攻击时或受到攻击时（额外伤害）",
+        "斩业星熊另受※注三条件限制"
+      ],
+      "summary": "技能开启时普通攻击会造成法术伤害，且攻击和受到攻击时对目标额外造成10％攻击力的法术伤害。",
+      "applicability": "技能开启时普攻转法伤；新增“攻击和受到攻击时额外10%攻击力法术伤害”需按触发事件逐次结算。斩业星熊的※注把额外伤害触发扩展到普通攻击及普攻附带伤害、限定仅对敌方反弹且伤害为法术普通伤害，需事件级建模；其余4人无此注。当前不能只靠单段伤害式直接套用。",
+      "risks": [
+        "正文含模板残留“蓝且”（蓝为蓝色增量注记参数），不能当游戏文本；清洗时不可误删其后的规则文字。",
+        "“攻击和受到攻击时”是两种触发：自身攻击命中与自身受到攻击；需分清来源与频率。",
+        "额外伤害为“10％攻击力的法术伤害”（全角％），是附加法术伤害还是攻击倍率待核；默认不假定已触发。",
+        "斩业星熊备注仅对敌方单位反弹伤害、伤害为法术普通伤害，且排除本模组特性伤害；其余4人不同，不能合并。",
+        "基础“技能开启时普攻转法伤”与新增伤害是两条规则；技能窗口/持续时间需事件状态。"
+      ],
+      "operatorIds": [
+        "char_1044_hsgma2",
+        "char_260_durnar",
+        "char_378_asbest",
+        "char_4025_aprot2",
+        "char_4047_pianst"
+      ]
+    },
+    "BAR-X": {
+      "classification": "conditional_calculation",
+      "scope": "mixed",
+      "conditions": [
+        "攻击范围内存在2名及以上其他干员时"
+      ],
+      "summary": "攻击范围内存在2名及以上其他干员时，攻击力+8%（不受技能影响）。",
+      "applicability": "条件成立时自身攻击力+8%。但吟游者不攻击，+8%不会直接变成自身普攻伤害；它先提高其攻击力，从而影响治疗量（每秒10%攻击力）和技能/天赋中以自身攻击力为基数的鼓舞等，是否转成伤害取决于所选技能与队友。当前自身单段伤害模型无法直接产生收益；若建鼓舞/队友模型，需按对应技能公式另算。",
+      "risks": [
+        "吟游者“不攻击”，自身没有普攻伤害；不能把+8%攻击力直接当自身伤害+8%。它可放大治疗与以攻击力为基数的鼓舞（队友伤害），属于间接转换，需单独建模。",
+        "※注记称此额外效果实际上是隐藏天赋，不受“特性加倍/变化/失效”影响；不要套用普通特性倍率或魔王“特性效果提升至X倍”等倍率。",
+        "“不受技能影响”的乘区/结算顺序未定；不要用技能攻击力加成后的值再乘8%。",
+        "“2名及以上其他干员”不含自身，且为范围内计数，需外部站位/人数状态；默认不得假设满足。"
+      ],
+      "operatorIds": [
+        "char_1012_skadi2",
+        "char_101_sora",
+        "char_4045_heidi",
+        "char_4134_cetsyr",
+        "char_4184_dolris"
+      ]
+    },
+    "BAR-Y": {
+      "classification": "damage_irrelevant",
+      "scope": "ally",
+      "conditions": [
+        "自身技能期间"
+      ],
+      "summary": "自身技能期间，攻击范围内的友军获得30点物理与法术伤害减免。",
+      "applicability": "给攻击范围内友军提供30点物理与法术伤害减免，属于承伤/生存效果，不增加自身或友军输出；当前伤害模型不计入。",
+      "risks": [
+        "“伤害减免”是受到伤害时减少，不是造成伤害提升；且只作用于友军，不含自身伤害。",
+        "30点是物理与法术各自的固定减免；与百分比减伤/庇护的叠算顺序原文未说明。",
+        "只触发于“自身技能期间”，需技能状态；※称追加效果实为隐藏天赋，不受特性加倍/变化/失效影响。",
+        "仅浊心斯卡蒂 1 人，mode=append。"
+      ],
+      "operatorIds": [
+        "char_1012_skadi2"
+      ]
+    },
+    "BEA-X": {
+      "classification": "damage_irrelevant",
+      "scope": "non_damage",
+      "conditions": [
+        "自身技能发动期间",
+        "身前一名干员存在"
+      ],
+      "summary": "技能发动期间阻挡数变为0，但使身前一名干员阻挡数+1。",
+      "applicability": "只改自身与身前一名干员的阻挡数，不增加自身输出；可在阻挡/承伤模型登记，当前自身伤害公式不直接使用。",
+      "risks": [
+        "身前干员阻挡+1会改变其承伤与阻挡条件，但不是伤害提升。",
+        "身前位置判定、是否可叠加、取对象顺序及技能结束恢复需核。",
+        "mode=update，覆盖基础特性。"
+      ],
+      "operatorIds": [
+        "char_151_myrtle",
+        "char_401_elysm",
+        "char_4119_wanqin",
+        "char_4237_jcinta",
+        "char_479_sleach"
+      ]
+    },
+    "BEA-Y": {
+      "classification": "damage_irrelevant",
+      "scope": "non_damage",
+      "conditions": [
+        "技能发动期间"
+      ],
+      "summary": "技能发动期间阻挡数变为0，但获得迷彩。",
+      "applicability": "是技能期间阻挡数归零并获迷彩的生存/隐匿规则，无自身输出项；当前伤害公式不计，可在受击与索敌模型登记。",
+      "risks": [
+        "“迷彩”不等于攻击加成；其具体敌对索敌/受击规则需查游戏内说明。",
+        "mode=update，覆盖基础特性。"
+      ],
+      "operatorIds": [
+        "char_479_sleach"
+      ]
+    },
+    "BLA-X": {
+      "classification": "conditional_calculation",
+      "scope": "self_all_damage",
+      "conditions": [
+        "按目标与自身的距离计算",
+        "※注：距离0格或以上即应用加成，按距离线性提升，4格或以上达到最大值110%"
+      ],
+      "summary": "距离越远伤害越高，最高达到110%；※注：目标距离0格起按距离线性提升，4格及以上达最大。",
+      "applicability": "已知目标距离时可套用线性距离增伤（最高×1.10），仅对可造成伤害的攻击/技能窗口；单目标模型需输入距离。距离0格处增伤比例原文未直写，不得直接写死。",
+      "risks": [
+        "“伤害越高”是伤害倍率/最终增伤区间，不是攻击力倍率；需与其它伤害加成核对乘区。",
+        "距离的格度量（欧氏/切比雪夫/最短步数）与“0格”是否含自身格、伊芙利特直线溅射目标的逐格距离，需实测。",
+        "0格处是否正好100%（无加成）原文未写数值，只写“按距离线性提升”；1–3格的每格步进未明示。",
+        "模组仅存一份 trait.text，1/2/3级数值是否相同待核。"
+      ],
+      "operatorIds": [
+        "char_134_ifrit",
+        "char_4051_akkord",
+        "char_446_aroma",
+        "char_489_serum"
+      ]
+    },
+    "BLA-Y": {
+      "classification": "damage_irrelevant",
+      "scope": "non_damage",
+      "conditions": [],
+      "summary": "部署费用减少，※已计入基础数值；仅1名干员（谬因），与自身伤害无关。",
+      "applicability": "不进入伤害计算；属部署费用修正，stages[] 已载 deployCost=-8（三阶段相同），※称已计入基础数值。",
+      "risks": [
+        "※已计入基础数值，且 stages[] 已载 deployCost 负值，避免重复扣费。",
+        "部署费用不改变伤害数值。"
+      ],
+      "operatorIds": [
+        "char_4229_aphris"
+      ]
+    },
+    "BLA-Δ": {
+      "classification": "special_review",
+      "scope": "self_all_damage",
+      "conditions": [],
+      "summary": "造成法术伤害时附带相当于8%伤害的灼燃损伤；仅伊芙利特，Δ为希腊字母Delta。",
+      "applicability": "对每次法术伤害的8%折算为灼燃损伤值，可用于损伤条累积；损伤值≠直接生命伤害，爆发后的元素伤害需另建。无额外触发条件。",
+      "risks": [
+        "8%的基数是“伤害”而不是攻击力；是否按最终法伤（含脆弱/减伤后）计算、每段伤害分别折算还是合并、取整方式待核。",
+        "灼燃损伤与生命值伤害分轨；损伤爆发阈值与元素伤害需另建模型，不能把8%直接当HP伤害。",
+        "是否所有法术伤害来源（普攻/技能/附加法伤/装置）都附带，原文未逐项列举。"
+      ],
+      "operatorIds": [
+        "char_134_ifrit"
+      ]
+    },
+    "BLS-X": {
+      "classification": "damage_irrelevant",
+      "scope": "ally",
+      "conditions": [
+        "技能开启后（治疗量部分；攻击→治疗模式相对基础未变）"
+      ],
+      "summary": "攻击造成法术伤害，技能开启后改为治疗友方单位（治疗量相当于100%攻击力）。",
+      "applicability": "mode=update 仅把技能开启后的治疗量由基础 75% 更新为 100%；未开技能时的攻击仍造成法术伤害、开技能后改为治疗，这些模式切换与基础相同。按本模组的变化部分，只提高治疗量，不改变自身伤害；若按完整 trait.text 评估伤害，仍按基础护佑者规则处理技能内外。",
+      "risks": [
+        "update 相对基础只改 75%→100%（治疗量），不要把 100% 当作伤害倍率或新增攻击段数。",
+        "若按完整 trait.text 建模，不要遗漏“技能开启后改为治疗”的模式切换；该切换本身不含伤害，技能自带伤害另读技能。",
+        "5 人 mode=update 且文本逐字相同；不得把基础 75% 与本模组 100% 叠加。"
+      ],
+      "operatorIds": [
+        "char_1031_slent2",
+        "char_343_tknogi",
+        "char_4019_ncdeer",
+        "char_4172_xingzh",
+        "char_492_quercu"
+      ]
+    },
+    "BLS-Y": {
+      "classification": "special_review",
+      "scope": "mixed",
+      "conditions": [
+        "技能开启后（改为治疗2个友方单位，治疗量相当于75%攻击力）"
+      ],
+      "summary": "攻击对2个目标造成法术伤害，技能开启后改为治疗2个友方单位（治疗量相当于75%攻击力）。",
+      "applicability": "mode=update 在基础的“攻击/治疗1个目标、技能治疗75%攻击力”上，把攻击目标数与治疗目标数都改为 2。技能未开启时对 2 个目标造成法术伤害，属于多目标；技能开启后改为治疗 2 个友方。当前单目标模型不能直接按单段结算，需按多目标/双目标分别建模。",
+      "risks": [
+        "“2个目标”涉及索敌/目标数：范围不足2个敌人/友方时的行为、是否可重复选中同一目标、攻击与技能治疗的2目标是否共享选择逻辑，原文未说明。",
+        "技能开启后是“改为治疗2个友方单位”，特性攻击是否完全停止造成伤害、技能自身是否另有伤害，需按技能文本确认。",
+        "update 覆盖基础（基础攻击/治疗1目标、75%）；不要与基础叠加。",
+        "3 人 mode=update 且文本逐字相同。"
+      ],
+      "operatorIds": [
+        "char_1022_flwr2",
+        "char_1031_slent2",
+        "char_4202_haruka"
+      ]
+    },
+    "BOM-X": {
+      "classification": "special_review",
+      "scope": "self_all_damage",
+      "conditions": [
+        "目标为小范围地面敌人（仅地面）",
+        "每次攻击造成三次物理伤害",
+        "后两次为余震，伤害降低至攻击力的50%"
+      ],
+      "summary": "更新为对小范围地面敌人造成三次物理伤害；后两次为余震，伤害降低至攻击力的50%。承曦格雷伊用全角％。",
+      "applicability": "需三段落点（主击+2次余震）、地面限定与小范围群体模型；当前单目标单段模型无法整体套用。单目标也需确认同一目标是否吃满两段余震及其规则。",
+      "risks": [
+        "“后两次为余震，伤害降低至攻击力的50%”是否两段各50%攻击力（合计主击+余震共250%）需按原文/实测确认。",
+        "余震是否可暴击/吃攻击力加成与伤害加成、是否可被闪避格挡，需另核。",
+        "“小范围”半径与“只打地面”需按游戏格位确认；3次伤害是否都命中同一目标需实测。",
+        "update 替换基础“两次物理伤害（第二次余震50%）”，不能追加为基础2次+更新3次；泰拉大陆调查团没有 BOM-X。"
+      ],
+      "operatorIds": [
+        "char_1027_greyy2",
+        "char_1035_wisdel",
+        "char_391_rosmon"
+      ]
+    },
+    "BRK-X": {
+      "classification": "special_review",
+      "scope": "self_all_damage",
+      "conditions": [
+        "部署后起飞",
+        "起飞后只攻击空中敌人",
+        "技能开启时降落，攻击造成群体物理伤害",
+        "攻击地面敌人时攻击力提升至110%"
+      ],
+      "summary": "更新为起飞/降落两态；降落时攻击造成群体物理伤害，对地面敌人攻击力提升至110%。文本含plus-circle与全角％。",
+      "applicability": "需起飞/降落状态与技能时点模型，且群体物理/对地条件倍率均需另建；当前单目标单段模型不适用。110%仅在攻击地面敌人时生效。",
+      "risks": [
+        "原文为“攻击造成群体物理伤害plus-circle且攻击地面敌人时攻击力提升至110％”；“plus-circle”是异常图标/模板串，需回源确认，不能当机制词。",
+        "“110％”为全角百分号；统一全半角后可与普通%对齐，但原文应保留。",
+        "起飞/降落时点、技能结束是否复飞、对空/对地目标集合与“攻击地面敌人时”限定需逐技能核对。",
+        "update 整体替换基础特性（新增降落时攻击与对地110%）；埃癸斯是唯一 BRK-X 干员，不能外推到没有模组的天空盒。"
+      ],
+      "operatorIds": [
+        "char_4218_aigis"
+      ]
+    },
+    "CCR-X": {
+      "classification": "direct_calculation",
+      "scope": "self_all_damage",
+      "conditions": [],
+      "summary": "无视目标10点法术抗性。5名中坚术师原文一致，无额外触发条件。",
+      "applicability": "自身固定无视法抗 10，候选 resPen.flat，不是目标减抗。独立附伤适用范围核实前不自动计入。",
+      "risks": [
+        "法抗固定削减与百分比无视/减抗的先后顺序需核对；项目 effect-schema 当前 flatReduce 先于 pctReduce。",
+        "“无视目标10点”是否仅限于自身法术伤害、是否作用于附加法伤/元素伤害需按来源核对。",
+        "目标法抗0–100钳制：削减后不低于0且最终按0–100区间结算，具体下限按引擎规则。",
+        "10点为固定值；数据仅存一份 trait.text，模组等级/潜能是否变化需核。"
+      ],
+      "operatorIds": [
+        "char_141_nights",
+        "char_180_amgoat",
+        "char_2013_cerber",
+        "char_4027_heyak",
+        "char_405_absin"
+      ]
+    },
+    "CCR-Y": {
+      "classification": "conditional_calculation",
+      "scope": "self_skill",
+      "conditions": [
+        "普通攻击（不含技能）",
+        "命中精英或领袖敌人"
+      ],
+      "summary": "普通攻击命中精英或领袖敌人时获得1点技力。8名中坚术师一致；触发后+1 SP。",
+      "applicability": "只影响技力回复/技能回转，不直接改变伤害；当前单段伤害模型需外接SP计数，且仅在普攻命中精英/领袖时+1。",
+      "risks": [
+        "“精英或领袖”的敌人等级判定需敌人数据；召唤物/装置/领袖标签如何认定待核。",
+        "是否每次普攻命中都+1、对多目标如何计数（中坚术师普攻通常单体），以及是否受技力回复倍率影响，需核对。",
+        "只写“普通攻击”，技能攻击不触发；默认不得自动假定。"
+      ],
+      "operatorIds": [
+        "char_002_amiya",
+        "char_164_nightm",
+        "char_180_amgoat",
+        "char_2013_cerber",
+        "char_4027_heyak",
+        "char_411_tomimi",
+        "char_4133_logos",
+        "char_466_qanik"
+      ]
+    },
+    "CCR-Δ": {
+      "classification": "special_review",
+      "scope": "self_all_damage",
+      "conditions": [],
+      "summary": "造成法术伤害时附带相当于8%伤害的凋亡损伤；仅逻各斯，Δ为希腊字母Delta。",
+      "applicability": "对每次法术伤害的8%折算为凋亡损伤值，可用于损伤条累积；不是直接HP伤害；损伤爆发/元素伤害需另建。无额外触发条件。",
+      "risks": [
+        "基数为最终法伤，具体是否含脆弱/减伤/暴击及取整规则待核。",
+        "凋亡损伤与灼燃（BLA-Δ）是不同元素损伤，不可套用同一元素抗性/爆发效果。",
+        "是否所有法伤来源（含天赋额外法伤）都附带，原文未逐项列举。"
+      ],
+      "operatorIds": [
+        "char_4133_logos"
+      ]
+    },
+    "CEN-X": {
+      "classification": "conditional_calculation",
+      "scope": "self_all_damage",
+      "conditions": [
+        "攻击被阻挡的敌人",
+        "目标处于阻挡/被阻挡状态（注释含阻挡有敌人的单位）"
+      ],
+      "summary": "攻击被阻挡的敌人攻击力提升至110%（原文无“时”）；注释逐次检查，提升为攻击力倍率。",
+      "applicability": "目标阻挡关系已知时，对每次自身命中套用110%攻击力倍率；当前单目标模型须外部提供状态，不能默认已阻挡。",
+      "risks": [
+        "主干原文是“攻击被阻挡的敌人攻击力提升至110%”，不要擅自补“时”。",
+        "暴行在“110%”与“※”之间无空格，其余4人有空格，属空白差异。",
+        "逐次检查与攻击力倍率按注释，但“阻挡有敌人的单位”关系须核。"
+      ],
+      "operatorIds": [
+        "char_017_huang",
+        "char_1026_gvial2",
+        "char_143_ghost",
+        "char_230_savage",
+        "char_356_broca"
+      ]
+    },
+    "CEN-Y": {
+      "classification": "damage_irrelevant",
+      "scope": "non_damage",
+      "conditions": [
+        "自身生命值高于50%时",
+        "受到物理伤害时"
+      ],
+      "summary": "生命值高于50%时受到的物理伤害降低20%。",
+      "applicability": "是承伤减免，不增加自身输出；可用于生存模型，但不写入自身伤害公式，也不能把数值转成增伤。",
+      "risks": [
+        "原文是“受到的物理伤害降低”，不是造成伤害提升。",
+        "严格高于50%及按何时的当前生命判定需核；与其它减伤的叠算未给出。"
+      ],
+      "operatorIds": [
+        "char_017_huang",
+        "char_1026_gvial2",
+        "char_127_estell",
+        "char_4126_fuze",
+        "char_4166_varkis"
+      ]
+    },
+    "CHA-X": {
+      "classification": "special_review",
+      "scope": "self_all_damage",
+      "conditions": [
+        "攻击造成法术伤害并在敌人间跳跃",
+        "最多4个敌人（替换基础文本的3个）",
+        "每次跳跃伤害降低10%（基础为15%）",
+        "每次跳跃造成一定时间停顿：原文写“一定时间（0.8s）停顿”"
+      ],
+      "summary": "更新为法伤在4个敌人间跳跃、每次跳跃伤害降低10%，造成0.8s停顿；跳数/衰减/停顿复合。",
+      "applicability": "需多目标链式跳跃模型（链式目标顺序、每次伤害递减、停顿控制）；当前单目标/单段不适用。仅惊蛰、异客两人。",
+      "risks": [
+        "“会在4个敌人间跳跃”是含主目标共4个还是额外跳4次，需实测确认。",
+        "每次降低10%是相对上一跳乘算还是相对首跳固定比例，原文未明确。",
+        "0.8s停顿与基础文本“短暂停顿”不同；该类型为 update，完全替换基础“3敌人/15%”文本，不能追加。",
+        "停顿对同一敌人多次命中的叠加/抗性需另核；异客同时有 CHA-X、CHA-Y、RA-α 三个模组，不能同装或合并。"
+      ],
+      "operatorIds": [
+        "char_306_leizi",
+        "char_472_pasngr"
+      ]
+    },
+    "CHA-Y": {
+      "classification": "special_review",
+      "scope": "self_all_damage",
+      "conditions": [
+        "攻击造成法术伤害并在4个敌人间跳跃",
+        "每次跳跃伤害不再降低",
+        "造成短暂的停顿（未写秒数）"
+      ],
+      "summary": "更新为法伤在4个敌人间跳跃、每次跳跃伤害不再降低并短暂停顿。3名链术师文本一致。",
+      "applicability": "需多目标链式跳跃模型（4敌人、无衰减、停顿）；当前单目标/单段不适用。仅异客、布丁、星源三人。",
+      "risks": [
+        "“4个敌人”是否含主目标、是否每跳均100%需实测确认。",
+        "“短暂的停顿”未写秒数，不能自动沿用基础0.5s或 CHA-X 的0.8s。",
+        "update 替换基础“3敌人/每次-15%”，不能叠加。",
+        "异客同时有 CHA-X/CHA-Y/RA-α；三者互斥，勿合并效果。"
+      ],
+      "operatorIds": [
+        "char_135_halo",
+        "char_4004_pudd",
+        "char_472_pasngr"
+      ]
+    },
+    "CHG-X": {
+      "classification": "special_review",
+      "scope": "non_damage",
+      "conditions": [
+        "击杀敌人后",
+        "撤退时（返还该次部署费用）"
+      ],
+      "summary": "击杀敌人后获得2点部署费用，撤退时返还该次部署费用；注释结尾“将不再考虑”残缺。",
+      "applicability": "属于击杀/撤退费用规则，无自身伤害项；注释残缺使例外或否定对象无法确定，费用建模前须人工补全，不可靠猜测套用。",
+      "risks": [
+        "注释止于“不再考虑”，缺宾语/条件，不能推断具体返费限制。",
+        "“返还该次部署费用”与基础“返初始部署费用”不同。",
+        "主干数值可确认，mode=update；异常仅在注释，不应把整句丢掉。"
+      ],
+      "operatorIds": [
+        "char_1036_fang2",
+        "char_220_grani",
+        "char_222_bpipe",
+        "char_496_wildmn"
+      ]
+    },
+    "CHG-Y": {
+      "classification": "conditional_calculation",
+      "scope": "self_all_damage",
+      "conditions": [
+        "攻击时目标生命值低于40%"
+      ],
+      "summary": "攻击生命值低于40%的敌人时攻击力提升至115%。",
+      "applicability": "目标当前生命比例已知且严格低于40%时，对本次自身攻击套用115%攻击力倍率；默认不得假定目标已进入低血线。",
+      "risks": [
+        "条件是严格“低于40%”，不是≤40%，也不是自身生命值。",
+        "攻击力提升至115%是攻击力倍率，不是最终伤害×1.15。",
+        "阈值按命中时当前生命还是其它时点判定需核。"
+      ],
+      "operatorIds": [
+        "char_222_bpipe",
+        "char_261_sddrag",
+        "char_290_vigna"
+      ]
+    },
+    "CRA-X": {
+      "classification": "special_review",
+      "scope": "non_damage",
+      "conditions": [],
+      "summary": "的持有上限+1且部署费用减少；※按装置名称给出具体减费（trait.text 主语缺失）。",
+      "applicability": "只影响支援装置的持有上限与部署费用；装置（可能为独立输出/防护/费用单位）需另建模型。当前单目标自身伤害模型不适用。trait.text 缺主语，不能直接判断“的”指什么；原始缓存显示指“<支援装置>”，但本条目仍按 trait.text 原样保留异常。",
+      "risks": [
+        "6 条 trait.text 均以“的持有上限+1且部署费用减少”开头，主语缺失；本地 pages-cache 原始 wikitext 为“<支援装置>的持有上限+1且部署费用减少”，是清洗器把尖括号术语当标签剥离。不要据此补词，也不要当作数据原本如此。",
+        "基础句只写“部署费用减少”未给数额；实际数额在※中且逐装置不同（如白铁 -1/-4、娜斯提 -2/-3）。保留※；不能统一成固定减费。",
+        "只涉及装置持有上限/部署费用，不是干员自身伤害；装置是否/如何造成伤害需读对应天赋/技能并单独建模。",
+        "6 人 mode=append；主干逐字相同，差异全在 ※ 的装置名与减费数值。"
+      ],
+      "operatorIds": [
+        "char_4072_ironmn",
+        "char_4162_cathy",
+        "char_4178_alanna",
+        "char_4212_nasti",
+        "char_433_windft",
+        "char_484_robrta"
+      ]
+    },
+    "CRA-Y": {
+      "classification": "special_review",
+      "scope": "non_damage",
+      "conditions": [],
+      "summary": "的再部署时间减少；※白铁™多功能平台：再部署时间-5s；铁钳号·原型机：再部署时间-10s（trait.text 主语缺失）。",
+      "applicability": "只影响支援装置的再部署时间，不改变干员自身或装置的伤害；装置需按独立实体建模。当前单目标自身伤害模型不适用。trait.text 缺主语（原始缓存显示为“<支援装置>”），不能直接补写。",
+      "risks": [
+        "trait.text 以“的再部署时间减少”开头，主语缺失；原始 wikitext 为“<支援装置>的再部署时间减少”，清洗剥离了尖括号术语。本条目保留异常，不补主语。",
+        "是装置的再部署时间，不是白铁自身的再部署时间；-5s/-10s 按装置名不同，不能合并。",
+        "只有白铁 1 人，mode=append；不改变伤害数值。"
+      ],
+      "operatorIds": [
+        "char_4072_ironmn"
+      ]
+    },
+    "CRU-X": {
+      "classification": "damage_irrelevant",
+      "scope": "non_damage",
+      "conditions": [
+        "受到治疗效果时"
+      ],
+      "summary": "受到的治疗效果提升20%。",
+      "applicability": "提升自身受到的治疗量，不增加伤害；用于治疗/承伤与技能循环模型，当前自身伤害公式不纳入。",
+      "risks": [
+        "仅提高受到的治疗效果，不等于造成治疗+20%或攻击提升。",
+        "与禁疗、自回血或其它治疗加成的适用关系需核。"
+      ],
+      "operatorIds": [
+        "char_4063_quartz",
+        "char_4083_chimes",
+        "char_4088_hodrer",
+        "char_4145_ulpia"
+      ]
+    },
+    "CRU-Y": {
+      "classification": "conditional_calculation",
+      "scope": "self_all_damage",
+      "conditions": [
+        "攻击目标处于被阻挡状态时"
+      ],
+      "summary": "对被阻挡的敌人伤害提升至110%。",
+      "applicability": "目标被阻挡时，自身对其造成的伤害按110%处理。原文用“伤害”而非“攻击力”，更像最终伤害倍率，不能与DRE-X/CEN-X的攻击力倍率放同一乘区。",
+      "risks": [
+        "原文是“伤害提升至110%”而非“攻击力提升”，乘区须核。",
+        "目标被阻挡的归属/阻挡者需明确；未阻挡不触发。",
+        "是否作用于技能、多段及溅射的全部伤害实例需核。"
+      ],
+      "operatorIds": [
+        "char_4088_hodrer",
+        "char_4145_ulpia"
+      ]
+    },
+    "CSR-X": {
+      "classification": "damage_irrelevant",
+      "scope": "ally",
+      "conditions": [
+        "首次部署时",
+        "待部署区最左侧存在干员"
+      ],
+      "summary": "首次部署时，待部署区最左侧的干员部署费用-4。",
+      "applicability": "降低另一名待部署区最左干员的部署费用，无自身伤害；只在首次部署与待部署区位置模型中使用。",
+      "risks": [
+        "目标是待部署区最左侧干员，不是自身，也不是任意友方。",
+        "仅首次部署触发；费用减少可改变出战顺序但不是直接伤害。",
+        "待部署区为空、最左位置变化时的规则需核。"
+      ],
+      "operatorIds": [
+        "char_1045_svash2",
+        "char_4199_makiri"
+      ]
+    },
+    "DEA-X": {
+      "classification": "special_review",
+      "scope": "self_all_damage",
+      "conditions": [
+        "按目标与自身距离计算",
+        "安比尔/安哲拉/远牙：※注 距离1格或以上应用加成，按距离线性提升，4格或以上达到最大值（最高提升15%）",
+        "蕾缪安：文本无该※注，只写“攻击越远的敌人造成的伤害越高（最高提升15%）”"
+      ],
+      "summary": "距离越远伤害越高，最高提升15%；3人有1→4格线性※注，蕾缪安无距离分档说明。",
+      "applicability": "已知距离时可套用距离增伤（最高×1.15），但蕾缪安缺分档注记，无法仅凭原文确定1/2/3/4格的精确值；单目标模型需距离输入且逐人处理。",
+      "risks": [
+        "“造成的伤害”距离增伤与 BLA-X 同用距离，但这里是最高提升15%、BLA-X 最高达到110%；不同分支，勿混用数值/文本。",
+        "※注只给“1格或以上应用、4格或以上最大、线性提升”，1–3格的每格步进未明示；蕾缪安连此注都缺。",
+        "距离度量、是否含自身格、溅射/附加伤害是否吃距离加成待核。",
+        "“最高提升15%”是伤害提升区间，不是攻击力倍率。"
+      ],
+      "operatorIds": [
+        "char_218_cuttle",
+        "char_302_glaze",
+        "char_4193_lemuen",
+        "char_430_fartth"
+      ]
+    },
+    "DEA-Y": {
+      "classification": "conditional_calculation",
+      "scope": "self_skill",
+      "conditions": [
+        "攻击的敌人未被击倒（攻击后仍存活）"
+      ],
+      "summary": "攻击的敌人未被击倒时自身额外获得1点技力。4名神射手文本一致；+1 SP。",
+      "applicability": "只影响SP/技能回转，不直接改变伤害；需在每次攻击结算后检查目标是否存活，再+1 SP。",
+      "risks": [
+        "“攻击的敌人”对技能多段/多目标如何逐次计数，原文未说明；这些神射手普攻通常单体。",
+        "“额外获得1点技力”是否受技力回复倍率/上限影响待核。",
+        "攻击被闪避/护盾/未命中但敌人未倒时算不算“未被击倒”，需核对。"
+      ],
+      "operatorIds": [
+        "char_158_milu",
+        "char_4014_lunacu",
+        "char_4193_lemuen",
+        "char_430_fartth"
+      ]
+    },
+    "DEC-X": {
+      "classification": "conditional_calculation",
+      "scope": "self_skill",
+      "conditions": [
+        "攻击范围内存在敌人时"
+      ],
+      "summary": "攻击范围内存在敌人时技力自然恢复速度+0.2/s（部分干员写作+0.2/秒，单位写法不同）。",
+      "applicability": "条件成立时，自然技力回复速度+0.2/秒；不进入单段伤害乘区，只影响技能循环/覆盖率。当前“单个技能窗口内伤害”模型在窗口起点假定技能已开启时没有增益；若扩展多轮技能时序，可按条件加入SP时间线。",
+      "risks": [
+        "只加“自然恢复”速度，不含攻击回复/受击回复，也不改变单次技能消耗；需结合技能SP消耗、初始SP、持续/弹药与再部署构建时序。",
+        "“攻击范围内存在敌人时”是动态条件；无敌人时回到基础恢复，默认不得常驻。",
+        "+0.2/s 与其它技力光环/回复如何叠加（加算/取最高）原文未说明；“同类效果取最高”只出现在具体天赋，不得外推到本特性。",
+        "7 人 mode=append；文本仅有 /s 与 /秒 的写法差异。"
+      ],
+      "operatorIds": [
+        "char_1047_halo2",
+        "char_258_podego",
+        "char_291_aglina",
+        "char_326_glacus",
+        "char_358_lisa",
+        "char_4032_provs",
+        "char_4122_grabds"
+      ]
+    },
+    "DEC-Y": {
+      "classification": "special_review",
+      "scope": "mixed",
+      "conditions": [],
+      "summary": "攻击造成法术伤害，并对敌人造成较长（1.2s）的停顿。",
+      "applicability": "trait.text 只把停顿由基础“短暂”更新为“1.2s”，本身不进入伤害乘区。但特定干员天赋会引用停顿/停顿时长：铃兰的“画地为牢”使攻击范围内被停顿的敌人受到等时长的脆弱，停顿由短变长会延长该脆弱；地灵的天赋还会额外延长停顿。因此不能按普通控制直接忽略，需按干员天赋联算；默认不得假定铃兰在队。",
+      "risks": [
+        "铃兰（char_358_lisa）第二天赋“画地为牢”对攻击范围内被停顿的敌人施加“等长时间”的脆弱；DEC-Y 的停顿数值可能改变脆弱持续时间，实际可转伤害，须把特性与天赋联算。",
+        "地灵（char_183_skgoat）的第一天赋“地质勘探”及其 Y 模组升级会延长特性停顿（模组 2 级为 +0.2s）；trait 的 1.2s 是否已含天赋加成需核，勿直接叠加或重复计算。",
+        "溯光星源（char_1047_halo2）天赋“对敌人造成停顿效果时”叠攻速，停顿触发与持续是否受该模组影响需另核；本特性本身不提供伤害。",
+        "update 替换基础“短暂的停顿”，不要与基础时长叠加；5 人文本逐字相同，但天赋互动因干员而异。"
+      ],
+      "operatorIds": [
+        "char_1047_halo2",
+        "char_183_skgoat",
+        "char_195_glassb",
+        "char_291_aglina",
+        "char_358_lisa"
+      ]
+    },
+    "DRE-X": {
+      "classification": "conditional_calculation",
+      "scope": "self_all_damage",
+      "conditions": [
+        "攻击被阻挡的敌人时",
+        "目标处于阻挡/被阻挡状态（注释含阻挡有敌人的单位）"
+      ],
+      "summary": "攻击被阻挡的敌人时攻击力提升至115%；注释称每次计算伤害时检查，且为攻击力倍率提升。",
+      "applicability": "目标阻挡状态已知时，对每次命中的自身伤害套用115%攻击力倍率；当前单目标模型须由外部给出目标/阻挡者关系，不能见周围有敌人就触发。",
+      "risks": [
+        "注释强调每次计算伤害时检查目标状态，不是整场锁一次。",
+        "注释“阻挡有敌人的单位亦能触发”涉及阻挡者与被阻挡者，必须明确目标与关系。",
+        "提升属攻击力倍率，不应直接放入最终伤害乘区。"
+      ],
+      "operatorIds": [
+        "char_1014_nearl2",
+        "char_106_franka",
+        "char_154_morgan",
+        "char_159_peacok",
+        "char_263_skadi",
+        "char_4011_lessng"
+      ]
+    },
+    "DRE-Y": {
+      "classification": "special_review",
+      "scope": "mixed",
+      "conditions": [
+        "单次部署内首次被击倒时",
+        "效果触发后：生命上限-60%且攻击速度+30"
+      ],
+      "summary": "首次被击倒时不撤退并回复全部生命，之后生命上限-60%、攻击速度+30（单次部署仅1次）。",
+      "applicability": "需单独建模一次免死触发器、复活后生命上限-60%及后续攻速+30；攻速可进入自身伤害攻速项，但复活与减上限不能折算为伤害，也不能每次受击重复触发。",
+      "risks": [
+        "须按原文联读“回复所有生命”与“生命上限100%的生命复原”，核对先降上限再回满的结算顺序。",
+        "注释优先级有差异：斯卡蒂含“优先级-3000”，不可视为全员同一内部优先级。",
+        "攻速+30的持续时长、与其它百分比攻速的加算以及减上限持续期需核。"
+      ],
+      "operatorIds": [
+        "char_1014_nearl2",
+        "char_131_flameb",
+        "char_263_skadi",
+        "char_289_gyuki",
+        "char_4011_lessng",
+        "char_4142_laios"
+      ]
+    },
+    "EXE-X": {
+      "classification": "special_review",
+      "scope": "non_damage",
+      "conditions": [
+        "自身撤退时"
+      ],
+      "summary": "撤退时返还大量(80%)该次部署费用；※携带此模组的情况下，撤退返费将不再考虑。",
+      "applicability": "只涉及撤退返费（费用规则），不进入伤害公式；“※携带此模组的情况下，撤退返费将不再考虑”缺被否定/例外对象，不能推断具体返费限制，需复核完整文本。",
+      "risks": [
+        "※注止于“不再考虑”，缺宾语/条件，不能推断对哪些返费生效。",
+        "“返还大量(80%)该次部署费用”是费用，不是伤害；即便入模也只在费用/周转层。",
+        "不带模组的基础特性是再部署缩短，与本模组的返费不同，勿混。"
+      ],
+      "operatorIds": [
+        "char_1028_texas2",
+        "char_1029_yato2",
+        "char_1502_crosly",
+        "char_237_gravel",
+        "char_243_waaifu",
+        "char_250_phatom"
+      ]
+    },
+    "EXE-Y": {
+      "classification": "conditional_calculation",
+      "scope": "self_all_damage",
+      "conditions": [
+        "周围四格没有友方干员时"
+      ],
+      "summary": "周围四格没有友方干员时，攻击力+10%。",
+      "applicability": "若周围四格无友方干员，自身攻击力+10%可进入攻击力乘区；缺口：需格子邻接与友方状态（含召唤物/装置是否算“友方干员”要核），不能默认触发；对治疗/防御无影响。",
+      "risks": [
+        "“周围四格”是四邻格，不含斜角；需地图站位输入。",
+        "“友方干员”是否包括召唤物/装置需核；不能默认按无友军。",
+        "+10%攻击力是面板乘区，是否与技能/其他攻击力百分比加算、是否影响法术/真实伤害需确认。",
+        "条件不满足时该特性不提供任何伤害。"
+      ],
+      "operatorIds": [
+        "char_1028_texas2",
+        "char_1029_yato2",
+        "char_144_red",
+        "char_1502_crosly",
+        "char_214_kafka",
+        "char_250_phatom"
+      ]
+    },
+    "FGT-X": {
+      "classification": "damage_irrelevant",
+      "scope": "non_damage",
+      "conditions": [],
+      "summary": "拥有15%的物理闪避。",
+      "applicability": "仅自身物理闪避，不直接增加输出；可入生存或期望承伤模型。若其它天赋以成功闪避为触发，须另读并组合，不可把本句算成伤害。",
+      "risks": [
+        "15%为物理闪避，不是全伤害闪避、减伤或暴击。",
+        "概率仅影响承伤；与其他闪避的叠加及攻击类型判定需核。"
+      ],
+      "operatorIds": [
+        "char_2024_chyue",
+        "char_264_f12yin",
+        "char_347_jaksel"
+      ]
+    },
+    "FGT-Y": {
+      "classification": "conditional_calculation",
+      "scope": "self_all_damage",
+      "conditions": [
+        "自身生命值高于50%时"
+      ],
+      "summary": "生命值高于50%时攻击速度+10。",
+      "applicability": "自身当前生命严格高于50%时，把攻速+10纳入攻速项；低于或等于50%不生效。可用于单目标自身伤害，但必须外部提供当前生命比例。",
+      "risks": [
+        "阈值是严格“高于50%”，不可写成≥50%。",
+        "原文是攻击速度+10，不是普攻伤害+10%或最终伤害提升。",
+        "7人特性文本逐字一致；各人的模组天赋更新是独立字段，不能混入本特性。",
+        "攻速生效间隔、与其它攻速加算及生命跨阈值的即时开关需核。"
+      ],
+      "operatorIds": [
+        "char_137_brownb",
+        "char_155_tiger",
+        "char_157_dagda",
+        "char_2024_chyue",
+        "char_264_f12yin",
+        "char_4037_demetr",
+        "char_415_flint"
+      ]
+    },
+    "FOR-X": {
+      "classification": "conditional_calculation",
+      "scope": "self_all_damage",
+      "conditions": [
+        "攻击被阻挡的敌人时"
+      ],
+      "summary": "攻击被阻挡的敌人时攻击力提升至110%。",
+      "applicability": "攻击被阻挡的敌人时攻击力提升至110%，为条件攻击倍率；目标只需被阻挡，不要求自身阻挡。缺口：与技能倍率/其他攻击力加成的顺序、是否覆盖所有攻击来源待核，默认不得假定已触发。",
+      "risks": [
+        "攻击力“提升至110%”是乘1.10，不是+110%；与同类“提升至”/“+”叠加顺序需核。",
+        "条件“被阻挡的敌人”未限定由谁阻挡（自身/友方/召唤物），不能要求自身阻挡。",
+        "“攻击时”是否覆盖技能攻击、附加伤害需按实际伤害事件确认。",
+        "仅3名要塞；号角另有FOR-Y/ISW-A，互斥。"
+      ],
+      "operatorIds": [
+        "char_4039_horn",
+        "char_431_ashlok",
+        "char_493_firwhl"
+      ]
+    },
+    "FOR-Y": {
+      "classification": "direct_calculation",
+      "scope": "self_all_damage",
+      "conditions": [],
+      "summary": "攻击速度+10。",
+      "applicability": "攻击速度+10为无触发数值，可直接进入ASPD加算；换算攻击间隔需基础攻速/间隔与取整规则，不能保证DPS窗口，需按当前引擎口径。",
+      "risks": [
+        "是攻击速度+10（数值点），不是攻击速度+10%或伤害+10%。",
+        "攻速加算与攻击间隔取整/最低攻速/帧数需核实；不同技能的攻速处理可能不同。",
+        "仅号角1人（FOR-Y）；与FOR-X/ISW-A互斥。"
+      ],
+      "operatorIds": [
+        "char_4039_horn"
+      ]
+    },
+    "FUN-X": {
+      "classification": "special_review",
+      "scope": "self_all_damage",
+      "conditions": [
+        "操作浮游单元造成法术伤害",
+        "单元攻击同一敌人时伤害提升",
+        "原文异常串：单元初始伤害提高（35%）",
+        "最高造成干员110%攻击力的伤害"
+      ],
+      "summary": "更新浮游单元：初始伤害提高（35%），攻击同一敌人伤害提升，最高110%攻击力；含plus-circle异常串。",
+      "applicability": "浮游单元独立攻击/同目标递增需专门模型；单目标单段只能参考110%上限，无法还原因连续攻击而提升的过程；文本异常需回源复核。",
+      "risks": [
+        "原文为“操作浮游单元造成法术伤害 单元攻击同一敌人伤害提升（plus-circle单元初始伤害提高（35%），最高造成干员110%攻击力的伤害）”；“plus-circle”是未清洗的图标/模板串（4人文本都有），不是机制词。",
+        "“单元初始伤害提高（35%）”是相对基础初始伤害的提高还是变为35%未写明；最高110%与初始值/递增量关系待核。",
+        "update 完全替换基础“最高110%”文本；基础110%上限与更新文本的110%上限同名，但初始伤害规则新增，不能只按基础处理。",
+        "同目标判定（切换目标是否重置）、单元数量/攻速、技能期是否生效需另核；澄闪另有 FUN-Y，不能同装。"
+      ],
+      "operatorIds": [
+        "char_1038_whitw2",
+        "char_377_gdglow",
+        "char_4040_rockr",
+        "char_4236_tmslot"
+      ]
+    },
+    "FUN-Y": {
+      "classification": "special_review",
+      "scope": "self_all_damage",
+      "conditions": [
+        "操作浮游单元造成法术伤害",
+        "单元攻击同一敌人时伤害提升",
+        "最高造成干员120%攻击力的伤害"
+      ],
+      "summary": "更新浮游单元：攻击同一敌人伤害提升，最高造成干员120%攻击力。4名驭械术师文本一致。",
+      "applicability": "需浮游单元同目标递增模型；单目标/单段只能参考120%上限，不能还原递增过程。仅卡达、耶拉、澄闪、至简。",
+      "risks": [
+        "单元初始伤害、每次递增幅度与达到120%所需次数原文未给出。",
+        "“最高造成干员120%攻击力”是伤害上限，不是攻击力+120%。",
+        "update 替换基础110%上限；澄闪同时有 FUN-X 与 FUN-Y（两模组），不能同时装备/合并。",
+        "同目标判定、切换目标重置、技能期加成需另核。"
+      ],
+      "operatorIds": [
+        "char_328_cammou",
+        "char_377_gdglow",
+        "char_4013_kjera",
+        "char_4054_malist"
+      ]
+    },
+    "GEE-X": {
+      "classification": "conditional_calculation",
+      "scope": "self_skill",
+      "conditions": [
+        "生命值高于80%时"
+      ],
+      "summary": "生命值高于80%时，技力自然回复速度+0.25/秒。",
+      "applicability": "回费规则：生命高于80%时自然回费+0.25/秒，不进入自身伤害式；影响技能周转。",
+      "risks": [
+        "是技力自然回复速度，不是攻击速度或伤害。",
+        "需生命>80%条件；阈值由外部生命状态提供。",
+        "与怪杰基础流失生命叠加会改变条件持续时间，需时序模型。"
+      ],
+      "operatorIds": [
+        "char_1041_angel2",
+        "char_225_haak",
+        "char_4015_spuria"
+      ]
+    },
+    "GEE-Y": {
+      "classification": "damage_irrelevant",
+      "scope": "non_damage",
+      "conditions": [
+        "再部署时"
+      ],
+      "summary": "再部署时间减少；※已计入基础数值。",
+      "applicability": "再部署时间减少，属周转，不进伤害；※已计入基础数值，勿重复扣减。",
+      "risks": [
+        "“再部署时间减少”未给具体数值；且※称已计入基础数值，不能再次扣。",
+        "只对阿生效（唯一记录）；不应外推到怪杰全分支。"
+      ],
+      "operatorIds": [
+        "char_225_haak"
+      ]
+    },
+    "GUA-X": {
+      "classification": "damage_irrelevant",
+      "scope": "ally",
+      "conditions": [
+        "治疗生命值低于50%的友方单位时"
+      ],
+      "summary": "治疗生命值低于50%的友方单位时，治疗量提升15%。",
+      "applicability": "治疗目标生命低于50%时治疗量+15%，只作用于治疗，不进入自身输出伤害；当前模型无治疗量/受疗者生命。",
+      "risks": [
+        "是治疗量提升，不是伤害提升；不能套到攻击。",
+        "目标需为友方且生命<50%，阈值/百分比明确但需受疗者状态。",
+        "只影响治疗量，不改变治疗目标选择或范围（原文未提）。"
+      ],
+      "operatorIds": [
+        "char_148_nearl",
+        "char_196_sunbr",
+        "char_2025_shu",
+        "char_202_demkni",
+        "char_423_blemsh"
+      ]
+    },
+    "GUA-Y": {
+      "classification": "damage_irrelevant",
+      "scope": "non_damage",
+      "conditions": [
+        "受到伤害时"
+      ],
+      "summary": "受到的伤害减少15%。",
+      "applicability": "自身受到伤害-15%，属承伤，不进入自身输出伤害。",
+      "risks": [
+        "是承伤减免，不是自身造成伤害增加。",
+        "原文没有限定伤害类型，是否对物理/法术/真实/元素全适用需核。",
+        "与可叠加减伤/庇护的乘区顺序待核。"
+      ],
+      "operatorIds": [
+        "char_2025_shu",
+        "char_202_demkni",
+        "char_226_hmau",
+        "char_4109_baslin",
+        "char_4143_sensi",
+        "char_423_blemsh"
+      ]
+    },
+    "HAM-X": {
+      "classification": "conditional_calculation",
+      "scope": "self_all_damage",
+      "conditions": [
+        "溅射范围内有大于或等于3个敌人时"
+      ],
+      "summary": "溅射范围内有大于或等于3个敌人时，使当次攻击力提升至115%。",
+      "applicability": "仅当本次溅射范围内敌人数至少为3时，将当次攻击力提升至115%；单目标默认1敌不触发，须由范围计数驱动。",
+      "risks": [
+        "“大于或等于3个”含3；数的是溅射范围敌人，不是全场或主目标数。",
+        "“当次”指本次攻击，是否同时影响主目标与全部溅射、乘区为攻击力需核。",
+        "溅射范围及计数时点、动态变化需核。"
+      ],
+      "operatorIds": [
+        "char_1051_headb2",
+        "char_4058_pepe",
+        "char_4131_odda",
+        "char_4185_amoris"
+      ]
+    },
+    "HES-X": {
+      "classification": "conditional_calculation",
+      "scope": "self_skill",
+      "conditions": [
+        "阻挡敌人时",
+        "未阻挡敌人时（※回费速度倍率-0.8）"
+      ],
+      "summary": "缓慢回复技力，只有阻挡敌人时恢复技力回复速度；※将移除特性阻回限制，未阻挡时回复速度倍率-0.8。",
+      "applicability": "update把基础“只有阻挡敌人才回复技力”改为缓慢回复技力、阻挡时恢复回复速度；属SP规则，不进伤害式，但会改变技能覆盖率。",
+      "risks": [
+        "※将移除特性阻回限制，但未阻挡时回费速度倍率-0.8；负倍率如何实现/是否归零需核。",
+        "SP周转可能改变技能覆盖率，当前静态窗口模型不能直接表示。",
+        "仅3名决战者；森蚺另有HES-Y与RA-α，极光/洋灰仅HES-X，不能互串。"
+      ],
+      "operatorIds": [
+        "char_416_zumama",
+        "char_422_aurora",
+        "char_464_cement"
+      ]
+    },
+    "HES-Y": {
+      "classification": "conditional_calculation",
+      "scope": "self_all_damage",
+      "conditions": [
+        "阻挡敌人时",
+        "未阻挡敌人时（※回费速度倍率-0.999）"
+      ],
+      "summary": "不阻挡时无法自回技力；阻挡时恢复技力回复速度且攻击力+15%、防御力+15%；※未阻挡回费倍率-0.999。",
+      "applicability": "阻挡敌人时攻击力+15%可进入攻击力乘区（同条件防御+15%非伤害）；不阻挡时无法自回技力只影响周转；※未阻挡回费速度倍率-0.999需SP时序模型。",
+      "risks": [
+        "攻击力+15%仅在阻挡敌人时生效；默认不得假定已阻挡。",
+        "仍为百分比攻击力加成，是否与其它攻击力百分比加算、是否覆盖技能/法术伤害需核。",
+        "防御+15%不进自身伤害。",
+        "SP条款含“恢复技力回复速度”与※“移除阻回限制但未阻挡倍率-0.999”，负倍率语义/下限待核。",
+        "森蚺HES-Y与HES-X/RA-α为不同模组类型，互斥不能同装。"
+      ],
+      "operatorIds": [
+        "char_416_zumama"
+      ]
+    },
+    "HOK-X": {
+      "classification": "conditional_calculation",
+      "scope": "target_enemy",
+      "conditions": [
+        "仅自身令目标陷入失衡时触发",
+        "目标处于被自身拖拽期间",
+        "目标未提前脱离失衡（否则效果提前结束）"
+      ],
+      "summary": "拖拽期间敌人受到正比于距离的法术伤害（800/格）；仅自身令目标失衡时触发，脱离失衡提前结束。",
+      "applicability": "若自身拖拽的目标处于失衡状态且已知拖拽距离（格），可按800/格计算法术伤害；缺口：需拖拽轨迹/力度/重量与失衡状态机，且“移动创伤”与普通移动创伤不同名、提前结束条件与多目标需事件级建模，当前不能直接接入。",
+      "risks": [
+        "“正比于距离”的数值只在※注给800/格，正文无数值；需确认取整与距离测量口径。",
+        "仅自身使目标陷入失衡才触发；友方造成的失衡不触发，不能默认已触发。",
+        "目标脱离失衡会提前结束；拖拽结束即停止，需记录持续时间。",
+        "※称“与移动创伤不同名”，不可直接套现有移动创伤等效果。",
+        "HOK-X与HOK-Y为同干员互斥模组；选HOK-Y时无此伤害。"
+      ],
+      "operatorIds": [
+        "char_173_slchan",
+        "char_236_rope",
+        "char_383_snsant",
+        "char_4105_almond",
+        "char_474_glady"
+      ]
+    },
+    "HOK-Y": {
+      "classification": "damage_irrelevant",
+      "scope": "non_damage",
+      "conditions": [
+        "尝试拖拽距离自身大于2.5格的目标时"
+      ],
+      "summary": "向自身拖拽较远的敌人时力度提升一个等级；※距自身大于2.5格时本次拉动弹道力度+1。",
+      "applicability": "只提高拖拽力度等级（目标距离>2.5格时弹道力度+1），属位移控制，无伤害数值；同干员歌蕾蒂娅的HOK-X与HOK-Y为互斥模组，不能同装，故该力度不直接转化为HOK-X的距离伤害。",
+      "risks": [
+        "“力度提升一个等级”与※“弹道力度+1”是否同一量纲需核。",
+        "条件为“尝试拖拽距离自身大于2.5格的目标时”；实际距离/方位/重量需游戏规则。",
+        "HOK-X与HOK-Y互斥，不能把HOK-Y力度加成叠到HOK-X的800/格伤害上。",
+        "仅歌蕾蒂娅1人；其余钩索师无HOK-Y。"
+      ],
+      "operatorIds": [
+        "char_474_glady"
+      ]
+    },
+    "HUN-X": {
+      "classification": "special_review",
+      "scope": "self_all_damage",
+      "conditions": [
+        "子弹数量为空时",
+        "下次装填额外加装1发子弹"
+      ],
+      "summary": "子弹为空时下次装填额外加装1发子弹。3名猎手文本一致；属弹药循环，不直接加伤。",
+      "applicability": "弹药循环规则；不直接改变单发伤害。当前单段模型无弹药状态，需接入装填/耗弹模型后按“空仓→下次装填+1”处理。",
+      "risks": [
+        "“下次装填额外加装1发”是只触发一次还是每次空仓都触发，原文未明示，需实测。",
+        "与 HUN-Y 的“最多8发”关系：装填上限是否被提高到8仍需核对（莱伊可装 HUN-X 或 HUN-Y，但不能同装）。",
+        "触发时点（最后一发射出即空仓、攻击间隔中装填）及装填持续时间原文未给。",
+        "属弹药类，归 special_review；不能仅靠去空白当直接伤害规则。"
+      ],
+      "operatorIds": [
+        "char_4104_coldst",
+        "char_4117_ray",
+        "char_4211_snhunt"
+      ]
+    },
+    "HUN-Y": {
+      "classification": "special_review",
+      "scope": "self_all_damage",
+      "conditions": [
+        "攻击需要消耗子弹",
+        "攻击力提升至133%",
+        "不攻击时缓慢装填",
+        "最多8发"
+      ],
+      "summary": "更新猎手特性：攻击消耗子弹且攻击力提升至133%；不攻击时缓慢装填，最多8发。",
+      "applicability": "弹药资源+装填时间未建模；可在有弹假设下用133%攻击倍率，但持续输出/上限8发/装填速度需另建。仅莱伊。",
+      "risks": [
+        "“缓慢装填”无装填时间/速度，不得编造。",
+        "update 替换基础“120%/最多4发”，不能与基础文本叠加。",
+        "莱伊同时有 HUN-X 与 HUN-Y（两模组），不能同时装备；HUN-X 的“空仓额外+1发”是否作用于8发上限需另核。",
+        "技能是否消耗子弹、技能期是否仍133%需逐技能核对。"
+      ],
+      "operatorIds": [
+        "char_4117_ray"
+      ]
+    },
+    "INC-X": {
+      "classification": "damage_irrelevant",
+      "scope": "ally",
+      "conditions": [
+        "攻击敌人时（治疗触发的条件，相对基础未变）"
+      ],
+      "summary": "攻击造成法术伤害，攻击敌人时为攻击范围内一名友方干员治疗相当于60%伤害的生命值。",
+      "applicability": "mode=update 仅把咒愈师的治疗转化率由基础“相当于50%伤害”更新为“60%伤害”；攻击造成法术伤害的模式与治疗触发条件不变。按本模组的变化部分，不改变自身伤害；完整 trait.text 的伤害类型仍按基础描述处理。",
+      "risks": [
+        "“相当于60%伤害的生命值”是治疗转化率，不是伤害倍率/增伤；不要乘进伤害。",
+        "update 只改 50%→60%；不要与基础 50% 叠加。",
+        "治疗基数是“伤害”的哪种口径、是否含元素损伤/真实伤害/溢出，需核；技能若取消/改变攻击也需按技能处理。",
+        "6 人 mode=update 且文本逐字相同。"
+      ],
+      "operatorIds": [
+        "char_1020_reed2",
+        "char_1024_hbisc2",
+        "char_1037_amiya3",
+        "char_4056_titi",
+        "char_4241_renatu",
+        "char_494_vendla"
+      ]
+    },
+    "INC-Y": {
+      "classification": "special_review",
+      "scope": "self_all_damage",
+      "conditions": [
+        "攻击范围内存在已受伤的友方干员",
+        "加成由首个检测到符合条件的“提供者”提供；提供者退场/不再符合条件时立刻失效，即使还有其他符合条件者也需等其下一次检测（间隔0.2s）才能重新提供",
+        "检测施加给攻击范围内所有友方单位（无视孤立），不可叠加",
+        "加成于焰影苇草输出伤害时处理，可对任何来源于她的伤害生效"
+      ],
+      "summary": "攻击范围内存在已受伤的友方干员时，自身造成的伤害提升至110%；※实际生效依赖特殊的提供者检测逻辑。",
+      "applicability": "主规则是无额外随机数的条件增伤（伤害×110%），但※说明不能用“范围内有任何受伤友方”这一静态布尔条件直接判定：实际由首个检测到的“提供者”维持，检测间隔0.2s；提供者被治疗满或退场后加成立刻失效，要等其他候选下一次检测才可能恢复，存在短暂空窗。当前单段模型可在用户确认“加成当前生效”时按110%计算，但必须把提供者状态/时序作为条件，默认不得自动假定常驻；动态时序需单独建模。",
+      "risks": [
+        "按 PRTS 的※：即使范围内存在多个生命值不满的友方，也始终只有一个“参考对象”；参考对象回满后到其他候选下一次检测前加成会暂时失效（给出 A/B/C 三人例子）。不能简化为“只要有人受伤就+10%”。",
+        "检测间隔0.2s；提供者退场或不再符合条件时加成立刻失效；加成不可叠加。需按0.2s时间线/提供者状态建模。",
+        "※称该效果按“天赋生效判断”处理，且“可对任何来源于焰影苇草的伤害生效”；需确认是否覆盖普攻、技能、天赋/附加伤害等所有来源，不要把范围限成单段普攻。",
+        "trait.text 未包含灼痕文本；同模组的 talents 更新的是“灼痕”（造成伤害时30%概率施加），与本条110%是两套规则，不能把天赋更新混入本特性。",
+        "加成是否与其它增伤/脆弱加算、同为“伤害提升至110%”时的乘区需核；默认仅按用户确认的当前状态使用。"
+      ],
+      "operatorIds": [
+        "char_1020_reed2"
+      ]
+    },
+    "INS-X": {
+      "classification": "conditional_calculation",
+      "scope": "self_all_damage",
+      "conditions": [
+        "攻击自身未阻挡的敌人"
+      ],
+      "summary": "可以攻击到较远敌人，攻击自身未阻挡的敌人时攻击力提升至130%。",
+      "applicability": "mode=update 将基础特性中的120%更新为130%；目标未被自身阻挡时，可对自身攻击套用130%攻击力倍率。",
+      "risks": [
+        "update 覆盖基础120%，不可把120%与130%叠加。",
+        "“自身未阻挡”限定的是干员本人，不是目标未被任何干员阻挡。",
+        "技能内的范围与倍率适用须逐技能核。"
+      ],
+      "operatorIds": [
+        "char_265_sophia",
+        "char_308_swire",
+        "char_4106_bryota",
+        "char_4245_alga",
+        "char_485_pallas"
+      ]
+    },
+    "INS-Y": {
+      "classification": "special_review",
+      "scope": "non_damage",
+      "conditions": [
+        "携带进入战斗后"
+      ],
+      "summary": "可以额外部署在远程位；注释称携带进入战斗后“将自身部署类型改为”，但句尾缺失。",
+      "applicability": "仅涉及部署位置/类型，不进入自身伤害公式；断句不足以确定改为近战、远程或其它具体类型，当前模板不能据此重写射程或伤害。",
+      "risks": [
+        "注释在“改为”后截断，缺目标值，严禁补词。",
+        "“额外部署在远程位”不等于伤害或射程倍率，须查游戏内完整文本。",
+        "mode=append，仍应保留异常原文而不可靠推测清理。"
+      ],
+      "operatorIds": [
+        "char_130_doberm",
+        "char_4125_rdoc",
+        "char_485_pallas"
+      ]
+    },
+    "ISW-A": {
+      "classification": "description_only",
+      "scope": "mixed",
+      "conditions": [
+        "在集成战略模式中"
+      ],
+      "summary": "在集成战略中，可以部署在目标点且可以攻击隐匿敌人。",
+      "applicability": "仅集成战略：可部署在目标点并攻击隐匿敌人，是部署/索敌权限，无伤害数值；不进入伤害式，但影响可选目标集合。",
+      "risks": [
+        "仅集成战略模式生效，常规模式不适用。",
+        "“可以部署在目标点”是部署地点扩展，不是伤害或射程数值。",
+        "“可以攻击隐匿敌人”只解除隐匿目标限制，不等于破隐易伤/额外伤害。",
+        "ISW-A与ISW-α是不同类型/不同干员，不得合并；号角另有FOR-X/FOR-Y（互斥）。"
+      ],
+      "operatorIds": [
+        "char_4039_horn"
+      ]
+    },
+    "ISW-α": {
+      "classification": "special_review",
+      "scope": "mixed",
+      "conditions": [
+        "在集成战略模式中",
+        "其余触发条件与资源条件因干员原文而异"
+      ],
+      "summary": "集成战略限定；14 名干员 14 条文本互异，涵盖再部署、费用、回技力、攻速、增伤、额外目标、攻击距离、穿透、召唤物与治疗等。",
+      "applicability": "类型名不能作为可复用模板；必须按干员逐条登记，且仅在集成战略模式触发，当前标准模式单目标自身伤害默认不计入。",
+      "risks": [
+        "同名 14 份原文互不相同，不可按类型名统一套用。",
+        "集成战略限定效果在常规模式不触发。",
+        "SP、召唤物、额外目标、穿透与动态条件仍须独立建模。"
+      ],
+      "operatorIds": [
+        "char_003_kalts",
+        "char_1023_ghost2",
+        "char_1033_swire2",
+        "char_2012_typhon",
+        "char_2015_dusk",
+        "char_206_gnosis",
+        "char_250_phatom",
+        "char_291_aglina",
+        "char_300_phenxi",
+        "char_332_archet",
+        "char_391_rosmon",
+        "char_4009_irene",
+        "char_4027_heyak",
+        "char_437_mizuki"
+      ]
+    },
+    "LIB-X": {
+      "classification": "special_review",
+      "scope": "mixed",
+      "conditions": [
+        "部署后"
+      ],
+      "summary": "部署后获得+100%加成。原文未说明加成属性、基础值、叠层或持续时间。",
+      "applicability": "只有触发时机“部署后”和比例100%，未说明加成属性及持续/上限；无法安全进入任何乘区，也不能与基础40秒成长自动相乘，须人工查完整规则。",
+      "risks": [
+        "“加成”指向属性缺失，不能擅定为攻击力+100%。",
+        "是否只加成基础特性的动态成长、是否覆盖/叠加、是否常驻均须核。",
+        "若误按部署后攻击翻倍会严重高估；本项保持人工复核。"
+      ],
+      "operatorIds": [
+        "char_1043_leizi2",
+        "char_4064_mlynar",
+        "char_445_wscoot",
+        "char_486_takila"
+      ]
+    },
+    "LOR-X": {
+      "classification": "direct_calculation",
+      "scope": "self_all_damage",
+      "conditions": [],
+      "summary": "攻击附带10%攻击力的法术伤害；注释称伤害时触发，为预计算的法术附加伤害。",
+      "applicability": "每次攻击命中时可在单段或技能窗口追加一次10%攻击力的法术伤害；当前模型须把附加段与主伤害分开计法抗，不能并成单次伤害。",
+      "risks": [
+        "原文只给10%攻击力，未明示取快照时点或是否随技能倍率变化，不能写成最终伤害的10%。",
+        "附加伤害按法术处理，是否独立命中/触发效果及是否受目标法抗减伤需核。",
+        "“预计算”仅见注释，不足以推断所有技能均按同一攻击快照。"
+      ],
+      "operatorIds": [
+        "char_140_whitew",
+        "char_172_svrash",
+        "char_193_frostl",
+        "char_293_thorns",
+        "char_294_ayer",
+        "char_4082_qiubai"
+      ]
+    },
+    "LOR-Y": {
+      "classification": "special_review",
+      "scope": "self_all_damage",
+      "conditions": [
+        "芳汀：攻击范围内≥2名敌人；每0.1秒按初始攻击范围3-12格子检测；二技能期间改用二技能范围3-1",
+        "罗小黑：攻击范围内≥2名敌人；每0.1秒按初始攻击范围3-12格子检测；携带一技能且非初始状态时改用一技能范围x-5",
+        "仇白：攻击范围内≥2名敌人；按相当于当前攻击范围的光环碰撞检测；光环影响目标数增减时重判",
+        "烈夏：攻击范围内≥2名敌人；每0.1秒按初始攻击范围3-12格子检测",
+        "丰川祥子：初始攻击范围内≥2名敌人；每0.2秒按相当于当前攻击范围（考虑第二天赋）的光环影响目标数检测"
+      ],
+      "summary": "至少2名敌人在范围内时攻速+12；五人注释对初始/当前范围、技能换范围及0.1/0.2秒检测各不相同。",
+      "applicability": "核心数值都是范围内≥2敌人时攻速+12，但判定域与刷新方式不同。须有完整范围/敌人分布与检测时序才能应用；当前单目标默认仅1名敌人，不应触发，也不能把“初始范围”等同当前范围。",
+      "risks": [
+        "不可把五人合成“攻击范围内≥2敌人”常驻：初始/当前范围、格子/光环、技能/第二天赋改变及检测周期均不同，攻速开关会有延迟。",
+        "芳汀二技能改3-1范围、罗小黑一技能非初始状态改x-5、丰川考虑第二天赋且周期0.2秒；不能套用同一动态范围。",
+        "仇白原文有疑似笔误“每此光环”，引用需保留；光环明确碰撞判定并无视可选性，格子判定未说无视可选性。",
+        "阈值含“2名及以上”；是否计入不可选/潜行/自身阻挡等目标须结合检测方式核。"
+      ],
+      "operatorIds": [
+        "char_194_leto",
+        "char_271_spikes",
+        "char_4067_lolxh",
+        "char_4082_qiubai",
+        "char_4182_oblvns"
+      ]
+    },
+    "LOR-Δ": {
+      "classification": "special_review",
+      "scope": "self_all_damage",
+      "conditions": [
+        "造成伤害时"
+      ],
+      "summary": "造成伤害时附带相当于10%伤害的神经损伤。",
+      "applicability": "可按所造成伤害的10%记录神经损伤积累，但神经损伤是元素损伤条，不是直接生命伤害；需另建积累、元素抗性、阈值/爆发与冷却模型，当前HP伤害公式不能直接代入。",
+      "risks": [
+        "“10%伤害”的基数是实际生命伤害、单段伤害还是最终伤害须核。",
+        "神经损伤积累效率、元素抗性、爆发阈值/伤害及空窗期原文未给，不能当作直接神经伤害。",
+        "哪些伤害实例触发、是否每段触发需核。"
+      ],
+      "operatorIds": [
+        "char_293_thorns"
+      ]
+    },
+    "LPS-X": {
+      "classification": "conditional_calculation",
+      "scope": "self_all_damage",
+      "conditions": [
+        "目标位于自身周围8格内（原文“攻击周围8格的敌人时”）"
+      ],
+      "summary": "攻击周围8格的敌人时攻击力提升至110%。3名回环射手文本一致。",
+      "applicability": "已知目标在自身周围8格（3×3邻域）时套用110%攻击力倍率；范围外不生效。单目标模型需目标相对坐标；仍需回环投射物资源模型才能完整结算。",
+      "risks": [
+        "“周围8格”是否与九宫格邻域完全一致、是否含被阻挡格/高台落差，需按格位定义核对。",
+        "110%是攻击力倍率，不是伤害倍率。",
+        "仍受基础“持有回旋投射物才能攻击”限制；仅套 LPS-X 不足以得到完整攻击节奏。",
+        "条件检查时点是目标落点还是弹道回收时，需实测。"
+      ],
+      "operatorIds": [
+        "char_4100_caper",
+        "char_4138_narant",
+        "char_4177_brigid"
+      ]
+    },
+    "LPS-Y": {
+      "classification": "conditional_calculation",
+      "scope": "self_skill",
+      "conditions": [
+        "每回收5次回旋投射物",
+        "每次回收计数累积到5时获得1点技力"
+      ],
+      "summary": "每回收5次回旋投射物时获得1点技力。仅娜仁图亚；属回收计数换SP。",
+      "applicability": "只影响技力/技能回转，不直接改变伤害；需先有投射物回收事件模型，按每5次回收+1 SP。仅娜仁图亚。",
+      "risks": [
+        "“回收5次”是否含未命中/多目标回收、漏接如何计数需实测。",
+        "SP是否额外获得、是否受回复倍率/上限影响待核。",
+        "娜仁图亚同时有 LPS-X 与 LPS-Y（两模组），不能同时装备/合并。",
+        "回收频率依赖投射物轨迹/攻击间隔，当前固定间隔模型无法推出。"
+      ],
+      "operatorIds": [
+        "char_4138_narant"
+      ]
+    },
+    "MAR-X": {
+      "classification": "conditional_calculation",
+      "scope": "self_all_damage",
+      "conditions": [
+        "被攻击/攻击的目标为空中单位（不是“范围内存在空中单位”）"
+      ],
+      "summary": "攻击空中单位时攻击力提升至110%。9名速射手文本一致，逐字相同。",
+      "applicability": "单目标且已知目标为空中时可套用110%攻击力倍率；目标为地面时不生效。当前模型需把目标类型作为条件输入，默认不得自动假定为空中。",
+      "risks": [
+        "条件只写“攻击空中单位时”，未写是否所有技能/附加伤害/装置都适用；需逐技能核对。",
+        "110%是攻击力提升至（攻击力倍率），不是最终伤害×110%；与其它攻击力百分比加算/乘算顺序按项目公式确认。",
+        "速射手基础特性“优先攻击空中单位”只决定索敌，不等于命中空中；MAR-X 是对空伤害规则，另计。",
+        "模组等级是否改变该数值：数据每个模组仅存一份 trait.text，未区分1/2/3级，需确认。"
+      ],
+      "operatorIds": [
+        "char_1021_kroos2",
+        "char_103_angel",
+        "char_126_shotst",
+        "char_133_mm",
+        "char_190_clour",
+        "char_204_platnm",
+        "char_332_archet",
+        "char_456_ash",
+        "char_498_inside"
+      ]
+    },
+    "MAR-Y": {
+      "classification": "conditional_calculation",
+      "scope": "self_all_damage",
+      "conditions": [
+        "自身攻击范围内存在至少一个地面敌人（原文“范围内存在地面敌人时”，未限定为当前攻击目标）"
+      ],
+      "summary": "范围内存在地面敌人时攻击速度+8。7名速射手文本一致；加的是攻速平值。",
+      "applicability": "条件已知时可将攻速+8送入攻击间隔/攻击次数模型；它不改变单段伤害。当前单目标模型需输入“范围内有地面敌人”这一状态，默认不假定。",
+      "risks": [
+        "“范围内”是否等于当前攻击范围（含模组/技能范围变化）、是否包含自身格，需核对。",
+        "攻速只影响攻击轮数/间隔（项目公式注明不改变单段伤害），对攻击回复SP的技能也间接影响回转；不可当伤害乘区。",
+        "条件判定时点与“地面敌人”定义（召唤物/装置/隐匿/不可选中）待核。",
+        "与 MAR-X 可同时存在：能天使、空弦、灰烬同时有 MAR-X 与 MAR-Y；两者独立条件，不要合并成“对空加伤”。"
+      ],
+      "operatorIds": [
+        "char_103_angel",
+        "char_129_bluep",
+        "char_235_jesica",
+        "char_332_archet",
+        "char_365_aprl",
+        "char_367_swllow",
+        "char_456_ash"
+      ]
+    },
+    "MCN-X": {
+      "classification": "special_review",
+      "scope": "self_skill",
+      "conditions": [
+        "开启技能或使用装备应变并消耗费用时",
+        "本次技能期间",
+        "最多10层"
+      ],
+      "summary": "通过开启技能、使用装备应变消耗费用时，每消耗1点费用使本次技能期间攻击力+2%（上限10层）。",
+      "applicability": "需在技能窗口内按实际费用消耗逐次叠层，每点+2%、上限10层；不是常驻，也不能把技能启动与装备应变消耗混为同一触发。当前静态单段公式需扩展资源-层数时序。",
+      "risks": [
+        "每消耗1点才叠1层，上限10层；不能默认满层或直接固定+20%。",
+        "“开启技能、使用装备应变”两类触发、费用消耗口径及技能结束/重开时层数重置需核。",
+        "攻击力+2%的加算/乘区需核；费用消耗本身可能影响循环。"
+      ],
+      "operatorIds": [
+        "char_1049_catap2"
+      ]
+    },
+    "MER-X": {
+      "classification": "damage_irrelevant",
+      "scope": "non_damage",
+      "conditions": [
+        "在场时",
+        "每3秒（特性消耗费用）",
+        "费用不足时自动撤退"
+      ],
+      "summary": "再部署时间减少，撤退时不返还部署费用，在场时每3秒消耗2点部署费用（不足时自动撤退）。",
+      "applicability": "再部署减少、撤退不返费、每3秒消耗2点费用（基础为3点）属费用与周转，不进入自身伤害式。注意：琳琅诗怀雅的MER-X模组天赋（talents，非trait）在技能期间每次特性消耗费用时提升自身5%攻击力（最多8层），若按整模组归口则是费用→攻击的实际转化，应另核。",
+      "risks": [
+        "费用消耗从基础每3秒3点改为2点，撤退不返费；均属费用/周转，不进 trait 伤害式。",
+        "琳琅诗怀雅的MER-X模组天赋（独立字段）在技能期间每次特性消耗费用时+5%攻击力、最多8层；若按整模组归口，这是费用→攻击的实际转化，应考虑 special_review。",
+        "MER-Y 是与 MER-X 互斥的另一模组类型，二者不能同装；MER-Y的“每次消耗费用攻击力+4%”不能与MER-X叠加。",
+        "“不足时自动撤退”会改变在场时间与技能窗口，需时序模型。",
+        "老鲤/琳琅诗怀雅的额外消耗天赋（如消耗5费换眩晕/回血）与特性消耗事件的口径需区分。"
+      ],
+      "operatorIds": [
+        "char_1033_swire2",
+        "char_272_strong",
+        "char_322_lmlee",
+        "char_4155_talr",
+        "char_455_nothin"
+      ]
+    },
+    "MER-Y": {
+      "classification": "special_review",
+      "scope": "self_all_damage",
+      "conditions": [
+        "每次特性消耗费用时",
+        "最多叠加5次"
+      ],
+      "summary": "每次特性消耗费用时攻击力+4%，最多叠加5次。",
+      "applicability": "每次特性消耗费用时攻击力+4%，最多5层（按4%×5计满层+20%攻击力）；需记录消耗事件、层数、上限与撤退/离场重置，属动态叠层，当前不能静态套用；按“每次特性消耗”还是按费用点数触发需核。",
+      "risks": [
+        "“每次特性消耗费用”按事件计还是按费用点数计？特性每3秒消耗3点，需确认每次触发1层还是每点1层。",
+        "“最多叠加5次”=最多5层，按4%×5为+20%攻击力；是百分比加算还是最终乘算待核。",
+        "层数持续时间、撤退/再部署是否清零、离场是否保留未知，需实测/全文。",
+        "仅老鲤与琳琅诗怀雅2人；MER-Y与MER-X互斥，不能与MER-X叠加。",
+        "琳琅诗怀雅的技能金币机制/天赋可影响消耗事件，需与MER-Y分开接线。"
+      ],
+      "operatorIds": [
+        "char_1033_swire2",
+        "char_322_lmlee"
+      ]
+    },
+    "MSC-X": {
+      "classification": "special_review",
+      "scope": "self_all_damage",
+      "conditions": [
+        "找不到攻击目标时储存攻击能量",
+        "最多4个（替换基础文本的3个）",
+        "之后一齐发射"
+      ],
+      "summary": "更新秘术师特性：无目标时储存攻击能量，最多4个，之后一齐发射。4名秘术师文本一致。",
+      "applicability": "需要能量获取/储存/齐射模型；当前单段模型不适用。update 把最多3个改为4个。仅爱丽丝、深靛、黑键、和弦。",
+      "risks": [
+        "储存能量的获得节奏、齐射时的目标分配与每发倍率原文未给出。",
+        "update 替换基础“最多3个”，不能追加。",
+        "黑键同时有 MSC-X/MSC-Y/MSC-Δ（三模组），不能同时装备/合并；和弦只有 MSC-X。",
+        "“找不到攻击目标”的判定、攻击间隔与充能是否同时进行需另核。"
+      ],
+      "operatorIds": [
+        "char_297_hamoni",
+        "char_338_iris",
+        "char_4046_ebnhlz",
+        "char_469_indigo"
+      ]
+    },
+    "MSC-Y": {
+      "classification": "conditional_calculation",
+      "scope": "self_all_damage",
+      "conditions": [
+        "拥有已储存的攻击能量（至少1个）"
+      ],
+      "summary": "拥有已储存的攻击能量时攻击速度+30。3名秘术师文本一致；+30攻速。",
+      "applicability": "有充能时攻速+30，进入攻击间隔/攻击次数模型；不改变单段伤害。当前模型需能判定“能量>0”。仅黑键、戴菲恩、维伊。",
+      "risks": [
+        "“拥有已储存的攻击能量”是否要求≥1、释放齐射后多久算清空，需核对。",
+        "攻速只影响攻击间隔/轮数，不等于伤害+30%。",
+        "黑键同时有 MSC-X/MSC-Y/MSC-Δ，只能装备其一；但基础特性仍可储存能量（基础最多3个），MSC-Y 条件在装备 MSC-Y 时仍可能出现。",
+        "攻速上下限按引擎规范处理。"
+      ],
+      "operatorIds": [
+        "char_4046_ebnhlz",
+        "char_4110_delphn",
+        "char_4226_veen"
+      ]
+    },
+    "MSC-Δ": {
+      "classification": "special_review",
+      "scope": "self_all_damage",
+      "conditions": [],
+      "summary": "造成法术伤害时附带相当于8%伤害的凋亡损伤；※旧日残影造成的伤害也可附加。仅黑键。",
+      "applicability": "对每次法术伤害（含※注所称旧日残影伤害）的8%折算为凋亡损伤；不是HP伤害；损伤爆发/元素伤害另建。仅黑键。",
+      "risks": [
+        "“旧日残影”未能在本快照的干员天赋/技能文本中找到对应项，需回源确认其来源、单位与伤害段；不得臆测其机制或数值。",
+        "8%基数是否取最终法伤、取整规则、是否每段独立折算待核。",
+        "凋亡损伤≠灼燃/其他元素损伤，不能套用其它Δ模块的损伤类型。",
+        "※注是范围扩展（旧日残影伤害也附加），不可忽略；也不可把它扩大为所有友方伤害。"
+      ],
+      "operatorIds": [
+        "char_4046_ebnhlz"
+      ]
+    },
+    "PHY-X": {
+      "classification": "damage_irrelevant",
+      "scope": "ally",
+      "conditions": [
+        "治疗目标生命值低于50%"
+      ],
+      "summary": "治疗生命值低于50%的友方单位时，治疗量提升15%。",
+      "applicability": "仅提高残血友方的治疗量，与自身伤害无关；当前伤害模型不计入。若建治疗模型，可在治疗目标生命值低于50%时对治疗量×1.15（具体叠算待核）。",
+      "risks": [
+        "15%是治疗量提升，不是伤害提升；“生命值低于50%”是治疗目标而非自身。",
+        "“低于50%”是否严格小于、以何时/何种生命值判定需核。",
+        "7 人 mode=append 且文本逐字相同。"
+      ],
+      "operatorIds": [
+        "char_003_kalts",
+        "char_117_myrrh",
+        "char_147_shining",
+        "char_171_bldsk",
+        "char_298_susuro",
+        "char_402_tuye",
+        "char_4196_reckpr"
+      ]
+    },
+    "PHY-Y": {
+      "classification": "damage_irrelevant",
+      "scope": "ally",
+      "conditions": [
+        "治疗目标为地面单位"
+      ],
+      "summary": "治疗地面单位时治疗量提升15%。",
+      "applicability": "仅提高对地面单位的治疗量，与自身伤害无关；当前伤害模型不计入。若建治疗模型，按目标是否地面单位判断×1.15。",
+      "risks": [
+        "15%是治疗量提升，不是伤害提升；目标限定为“地面单位”。",
+        "地面/高台/飞行判定以及技能治疗效果是否沿用需核。",
+        "5 人 mode=append 且文本逐字相同。"
+      ],
+      "operatorIds": [
+        "char_003_kalts",
+        "char_108_silent",
+        "char_147_shining",
+        "char_187_ccheal",
+        "char_345_folnic"
+      ]
+    },
+    "PLX-X": {
+      "classification": "special_review",
+      "scope": "mixed",
+      "conditions": [
+        "通常时：不攻击，且防御力、法术抗性更大幅度提升（防御力+215%，法术抗性+25）",
+        "技能开启时：保留部分效果（防御力+100%，法术抗性+10）并攻击造成群体法术伤害"
+      ],
+      "summary": "更新为：通常不攻击，防+215%、法抗+25；技能开启时防+100%、法抗+10并造成群体法伤。",
+      "applicability": "伤害侧只覆盖技能开启态的群体法伤；通常态不攻击。防御/法抗数值非伤害，且法术抗性数值在原文缺单位，当前自身伤害模型不需要也不能直接套这些防御数值。",
+      "risks": [
+        "“法术抗性+25/+10”原文未写单位（点或%），不得擅自按百分比或平值解释；“防御力+215%/+100%”带%。",
+        "“更大幅度提升”“保留部分效果”的触发时点、技能结束恢复与技能开启瞬间边界需核对。",
+        "通常时不攻击→技能开启才攻击，是状态切换；当前模型若默认全程攻击会高估。",
+        "群体伤害的目标数需另建；4名干员（蜜蜡、薄绿、卡涅利安、林）文本一致，圣聆初雪没有 PLX-X。"
+      ],
+      "operatorIds": [
+        "char_344_beewax",
+        "char_388_mint",
+        "char_4080_lin",
+        "char_426_billro"
+      ]
+    },
+    "PLX-Y": {
+      "classification": "conditional_calculation",
+      "scope": "self_all_damage",
+      "conditions": [
+        "攻击范围内存在敌人",
+        "每存在1个敌人使自身造成的伤害提升3%",
+        "存在5个或以上敌人时达到最大值15%"
+      ],
+      "summary": "范围内敌人越多伤害越高，最高15%；※每有1个敌人伤害+3%，≥5个达到最大。",
+      "applicability": "已知攻击范围内敌人数量n时套用伤害提升 min(n,5)×3%（最高+15%）；范围外/0个无加成。当前单目标模型需输入范围内敌人数量（非仅当前目标）。",
+      "risks": [
+        "计的是“攻击范围内存在的敌人”数量，不是被命中的目标数；单目标模型若只看当前目标会错算。",
+        "“造成的伤害提升3%”是伤害提升类（加算/乘区归属待核），不是攻击力+3%。",
+        "敌人进入/离开范围、隐匿/不可选中/召唤物是否计数、死亡结算时点需核对。",
+        "n≥5均封顶15%；仅卡涅利安、林、圣聆初雪有 PLX-Y。"
+      ],
+      "operatorIds": [
+        "char_1046_sbell2",
+        "char_4080_lin",
+        "char_426_billro"
+      ]
+    },
+    "PRI-X": {
+      "classification": "conditional_calculation",
+      "scope": "self_all_damage",
+      "conditions": [
+        "目标处于元素爆发期间（原文“元素爆发期间”）"
+      ],
+      "summary": "对处于元素爆发期间的敌人造成的伤害提升至110%。6名本源术师文本一致。",
+      "applicability": "目标处于元素爆发状态时对该目标的伤害×1.10（伤害类提升至）；当前模型需状态输入且依赖损伤爆发系统，单目标可套用但需先判定爆发。",
+      "risks": [
+        "“元素爆发”是否等同于元素损伤爆发（凋亡/灼燃等）、各元素的爆发状态是否都算，原文未区分。",
+        "“造成的伤害提升至110%”是伤害倍率提升至（最终/增伤乘区待核），不是攻击力倍率。",
+        "所有伤害类型（含元素/附加伤害）是否都吃，逐技能核对。",
+        "本源术师默认“可造成元素伤害”但无触发数值；不能把 PRI-X 的110%自动套给未爆发的敌人。"
+      ],
+      "operatorIds": [
+        "char_1040_blaze2",
+        "char_4081_warmy",
+        "char_4146_nymph",
+        "char_4198_christ",
+        "char_4204_mantra",
+        "char_499_kaitou"
+      ]
+    },
+    "PRI-Y": {
+      "classification": "conditional_calculation",
+      "scope": "self_skill",
+      "conditions": [
+        "攻击范围内存在处于元素损伤爆发的敌人",
+        "触发时自身技力自然恢复速度+0.2/秒"
+      ],
+      "summary": "攻击范围内有处于元素损伤爆发的敌人时，自身技力自然恢复速度+0.2/秒。2名本源术师一致。",
+      "applicability": "只影响技力回复/技能回转，不直接改变伤害；需先能判定范围内元素损伤爆发敌人，再+0.2 SP/s（自然恢复）。仅妮芙、烛煌。",
+      "risks": [
+        "“+0.2/秒”是加到每秒自然回复（基础1/秒）还是变为0.2/秒，原文未明示；不直接等于伤害+。",
+        "“攻击范围内存在”是持续条件还是瞬时触发；多个敌人是否仍只+0.2；敌人离开/爆发结束的撤销时点需核对。",
+        "只写“元素损伤爆发”，各元素损伤爆发是否都算待核。",
+        "仅妮芙、烛煌有 PRI-Y；其余4名本源术师没有。"
+      ],
+      "operatorIds": [
+        "char_1040_blaze2",
+        "char_4146_nymph"
+      ]
+    },
+    "PRO-X": {
+      "classification": "damage_irrelevant",
+      "scope": "non_damage",
+      "conditions": [
+        "阻挡敌人时"
+      ],
+      "summary": "阻挡敌人时，防御力+20%。",
+      "applicability": "阻挡时自身防御+20%，属承伤，不进入自身输出伤害；可用于承伤/防御模型。",
+      "risks": [
+        "防御+20%是自身面板防御，不是敌人防御削减。",
+        "需自身阻挡状态输入，默认不假定已阻挡。",
+        "append 只加防御，不改变攻击。"
+      ],
+      "operatorIds": [
+        "char_136_hsguma",
+        "char_150_snakek",
+        "char_2014_nian",
+        "char_325_bison",
+        "char_381_bubble"
+      ]
+    },
+    "PRO-Y": {
+      "classification": "damage_irrelevant",
+      "scope": "non_damage",
+      "conditions": [],
+      "summary": "能够阻挡四个敌人；※已计入基础数值。",
+      "applicability": "update把阻挡数由基础改为四个敌人；属阻挡/防御，不进入自身伤害公式；※已计入基础数值，注意不要重复加阻挡。",
+      "risks": [
+        "“※已计入基础数值”提示阻挡数可能已在面板/引擎中加过，勿重复计。",
+        "阻挡四人不等于伤害提升；依赖阻挡的条件天赋需单独读取。"
+      ],
+      "operatorIds": [
+        "char_136_hsguma",
+        "char_199_yak",
+        "char_2014_nian",
+        "char_201_moeshd",
+        "char_304_zebra"
+      ]
+    },
+    "PRP-X": {
+      "classification": "special_review",
+      "scope": "self_all_damage",
+      "conditions": [
+        "阻挡敌人时"
+      ],
+      "summary": "阻挡敌人时，自身造成的元素损伤提升15%。",
+      "applicability": "阻挡敌人时自身造成的元素损伤+15%，需先有元素损伤（非HP伤害）累计/爆发模型并确认乘区；当前引擎虽支持元素伤害公式，但元素损伤累计与爆发未接入，不能直接套到HP伤害。",
+      "risks": [
+        "是“元素损伤”提升15%，不是元素伤害/攻击力+15%；对应损伤条积累。",
+        "仅自身造成的元素损伤；来源需为自身，队友/召唤物（除文本明确）不在内。",
+        "需自身阻挡敌人；不能默认。",
+        "PRP-X共6人；元素种类/爆发效果需按干员技能天赋另查（如神经/灼燃/侵蚀）。"
+      ],
+      "operatorIds": [
+        "char_2026_yu",
+        "char_4148_philae",
+        "char_4169_caledo",
+        "char_4214_cairn",
+        "char_4225_tanya",
+        "char_4235_thumpy"
+      ]
+    },
+    "PUM-X": {
+      "classification": "special_review",
+      "scope": "self_all_damage",
+      "conditions": [
+        "受到致命伤并切换为替身时",
+        "替身持续期间（20秒内）"
+      ],
+      "summary": "受到致命伤时不撤退，切换为替身（阻挡0、攻击力提升+15%），20秒后自身再次替换。",
+      "applicability": "替身存在期间攻击力+15%，数值可乘算，但需先建立“致命伤→替身切换→20秒→再替换”状态机与替身面板；当前模型无法直接套用。",
+      "risks": [
+        "+15%是替身的攻击力提升（原文“但plus-circle攻击力提升”），加算/乘算与作用伤害类型待核。",
+        "替身是否拥有与本体相同攻击/技能未知；需单查替身数据。",
+        "“持续20秒后自身再次替换”需记录切换时点与替身是否可提前退场。",
+        "PUM-X与PUM-Y互斥；风丸、归溟幽灵鲨、双月3人。",
+        "原文“plus-circle”为图标占位；风丸版本为空白占位，语义相同。"
+      ],
+      "operatorIds": [
+        "char_1023_ghost2",
+        "char_4016_kazema",
+        "char_4124_iana"
+      ]
+    },
+    "PUM-Y": {
+      "classification": "damage_irrelevant",
+      "scope": "non_damage",
+      "conditions": [
+        "受到致命伤并切换为替身时"
+      ],
+      "summary": "受到致命伤时不撤退，切换为替身（阻挡0、生命值提升+20%），20秒后自身再次替换。",
+      "applicability": "update给替身+20%生命（替身阻挡0），不直接改变伤害；可能影响替身存活/持续，属生存而非输出；若不建模替身生命周期，可视为非伤害。",
+      "risks": [
+        "+20%是替身生命值提升，不是伤害/攻击力。",
+        "替身存活时间可能间接影响输出时长，需生命周期模型才能判断。",
+        "原文图标占位“plus-circle”、括号写法各异；不能把占位当技能名。",
+        "PUM-Y与PUM-X为互斥模组，不能同装叠加。"
+      ],
+      "operatorIds": [
+        "char_1023_ghost2",
+        "char_369_bena",
+        "char_4107_vrdant",
+        "char_4183_mortis",
+        "char_4217_makoto"
+      ]
+    },
+    "PUS-X": {
+      "classification": "damage_irrelevant",
+      "scope": "non_damage",
+      "conditions": [
+        "返还该次部署费用的一半（触发时点原文未明示）"
+      ],
+      "summary": "同时攻击阻挡的所有敌人，可以放置于远程位，并返还该次部署费用的一半。",
+      "applicability": "update 文本保留基础“同时攻击阻挡的所有敌人/可部署于远程位”，新增“并返还该次部署费用的一半”，属费用返还，不进入自身伤害式；原文未明示返还触发时点。",
+      "risks": [
+        "文本“可以放置于远程位，蓝并返还…”中的“蓝”是变动数值lite模板的参数残留（蓝色增量注记），不是技能名/数值；应清洗为“并返还…”。",
+        "返还只写“该次部署费用的一半”，未写何时返还（撤退时/其他），不能自行补“撤退时”；需查完整规则。",
+        "“同时攻击阻挡的所有敌人”是多目标基础描述，本模组未给伤害倍率；不进自身伤害式。",
+        "仅温蒂、见行者有PUS-X；温蒂另有PUS-Y，为互斥模组，不能同装叠加。"
+      ],
+      "operatorIds": [
+        "char_400_weedy",
+        "char_4036_forcer"
+      ]
+    },
+    "PUS-Y": {
+      "classification": "damage_irrelevant",
+      "scope": "non_damage",
+      "conditions": [
+        "阻挡2个及以上敌人时"
+      ],
+      "summary": "同时攻击阻挡的所有敌人，阻挡2个及以上敌人时自身推力增加一级，可以放置于远程位。",
+      "applicability": "新增规则是阻挡≥2敌人时自身推力+1级，属位移控制，不进伤害；同时攻击阻挡的所有敌人、可远程位部署是继承的基础描述。当前模型无推拉力/位移，不适用。",
+      "risks": [
+        "推力+1级是控制力度，不是伤害倍率；推入地形/坑等环境效果不属于本特性伤害。",
+        "需自身阻挡2个及以上敌人，不能默认触发。",
+        "“同时攻击阻挡的所有敌人”是多目标，本特性未新增伤害数值。",
+        "与PUS-X为不同模组类型；温蒂两者都有但只能选装其一，勿叠加。"
+      ],
+      "operatorIds": [
+        "char_241_panda",
+        "char_277_sqrrel",
+        "char_400_weedy"
+      ]
+    },
+    "RA-α": {
+      "classification": "special_review",
+      "scope": "mixed",
+      "conditions": [
+        "在生息演算模式中",
+        "按干员另需首次开技能、携带资源、食物效果或阻挡状态等条件"
+      ],
+      "summary": "生息演算限定且 4 人 4 套规则：异客环境免伤、攻击力+60%、每秒回1技力；森蚺食物回技力并聚怪；百炼嘉维尔首次开技能后三属性提升至150%；佩佩携带资源再部署-90%。",
+      "applicability": "同类型跨四个分支，效果彼此无关，不能统一套公式；只能在生息演算模式内按干员与对应触发条件逐项建模，标准模式默认不计入。",
+      "risks": [
+        "同名四份原文机制完全不同，必须按干员分流。",
+        "“提升至150%”是提升至，不是增加150%。",
+        "森蚺的 ※ 与异客的环境免伤解释可能改变作用对象或时序。"
+      ],
+      "operatorIds": [
+        "char_1026_gvial2",
+        "char_4058_pepe",
+        "char_416_zumama",
+        "char_472_pasngr"
+      ]
+    },
+    "RAN-X": {
+      "classification": "conditional_calculation",
+      "scope": "self_all_damage",
+      "conditions": [
+        "攻击范围内有干员处于技能持续期间时（“有干员”是否包含岳羽由加莉自身需核；按字面通常包含自身）"
+      ],
+      "summary": "攻击范围内有干员处于技能持续期间时，自身攻击力+8%。",
+      "applicability": "条件成立时自身攻击力+8%，直接进入攻击力乘区（乘区/结算顺序待核）。若“有干员”包含自身，则岳羽由加莉自己技能持续期间必然满足条件（自身在攻击范围内）；若不包含，则需队友在范围内开技能。当前单目标自身伤害模型可把该条件作为外部开关；默认不得假定常驻。",
+      "risks": [
+        "“有干员处于技能持续期间”是否包含岳羽由加莉自身：包含则她自己的技能期间必触发；不包含则需队友技能，且队友是否在攻击范围内、技能何时开始/结束需外部状态。",
+        "“技能持续期间”是否包括瞬间技能、无限持续时间技能、弹药技能结束后/再部署期间、切换状态技能等需核。",
+        "攻击力+8%是加算/最终加/乘算的哪一层、“技能期间”条件是否在每个伤害时点重判需核。",
+        "仅岳羽由加莉 1 人，mode=append；不要把它与‘技能伤害提升8%’混同。"
+      ],
+      "operatorIds": [
+        "char_4219_yukari"
+      ]
+    },
+    "REA-X": {
+      "classification": "special_review",
+      "scope": "mixed",
+      "conditions": [
+        "攻击命中敌人时回复生命，最多生效数等于阻挡数"
+      ],
+      "summary": "无法被友方角色治疗，攻击造成群体伤害，每攻击到一个敌人回复自身60生命，最大生效数等于阻挡数。",
+      "applicability": "mode=update 后的完整特性：群攻与禁疗沿用，回血由基础50更新为60。群攻不能压成单体；回血须按实际命中数且受阻挡数封顶，两项均需独立建模。",
+      "risks": [
+        "mode=update；回血数值是60，不能把基础50再叠加。",
+        "群攻不是本模组新增，但完整特性仍须保留，不可误判成纯治疗模组。",
+        "回血按每个命中敌人计数且上限为阻挡数；回血不是伤害。"
+      ],
+      "operatorIds": [
+        "char_1032_excu2",
+        "char_4010_etlchi",
+        "char_4066_highmo",
+        "char_421_crow",
+        "char_491_humus"
+      ]
+    },
+    "REA-Y": {
+      "classification": "conditional_calculation",
+      "scope": "self_all_damage",
+      "conditions": [
+        "攻击范围内存在2名及以上敌人时"
+      ],
+      "summary": "攻击范围内存在2名及以上敌人时攻击速度+12。",
+      "applicability": "范围内敌人数至少为2时，把攻速+12纳入攻速项（影响普攻及按攻速的技能循环）；当前单目标默认仅1敌，不得触发，须外部提供范围计数。",
+      "risks": [
+        "原文只写“攻击范围内”，未说明当前/初始范围、动态范围和刷新时点，不能套用LOR-Y逐人注释。",
+        "“2名及以上”含2；是否计入不可选/潜在等敌方单位需核。",
+        "只是攻速+12，非伤害+12%。"
+      ],
+      "operatorIds": [
+        "char_1032_excu2",
+        "char_4010_etlchi"
+      ]
+    },
+    "RIN-X": {
+      "classification": "damage_irrelevant",
+      "scope": "non_damage",
+      "conditions": [],
+      "summary": "攻击范围扩大 y-3。",
+      "applicability": "只扩大群愈师的攻击/治疗范围，不改变伤害数值与类型；当前单目标伤害模型不计入。若模拟治疗覆盖，需将“y-3”解析成具体格子集合。",
+      "risks": [
+        "“攻击范围扩大 y-3”是范围表达式，数据没有展开成具体格子；不要自行推成固定射程。",
+        "只影响治疗覆盖范围，不是伤害范围/溅射范围。",
+        "4 人 mode=append 且文本逐字相同。"
+      ],
+      "operatorIds": [
+        "char_128_plosis",
+        "char_179_cgbird",
+        "char_275_breeze",
+        "char_4163_rosesa"
+      ]
+    },
+    "RIN-Y": {
+      "classification": "damage_irrelevant",
+      "scope": "ally",
+      "conditions": [],
+      "summary": "同时恢复四个友方单位的生命。",
+      "applicability": "mode=update 将同时治疗目标数由基础的 3 个更新为 4 个；只影响治疗目标数，无自身伤害。当前伤害模型不计入。",
+      "risks": [
+        "update 是治疗目标数 3→4，不是伤害目标数/弹射数增加。",
+        "4 个目标的选择优先级、范围与是否有第二个目标不足时的行为需核。",
+        "2 人（char_181_flower、char_179_cgbird）文本逐字一致。"
+      ],
+      "operatorIds": [
+        "char_179_cgbird",
+        "char_181_flower"
+      ]
+    },
+    "RIT-X": {
+      "classification": "special_review",
+      "scope": "target_enemy",
+      "conditions": [
+        "目标为精英或领袖敌人"
+      ],
+      "summary": "对精英和领袖敌人造成的元素损伤提升18%。",
+      "applicability": "提升的是对精英/领袖“造成的元素损伤”（元素损伤条的积累），不是直接生命伤害，也不是对元素伤害的18%增伤。需要元素损伤类型、积累效率、阈值/爆发与冷却模型；当前单目标HP伤害模型不能把它直接当倍率。",
+      "risks": [
+        "“元素损伤”是积累条/爆发机制（如凋亡/灼燃等），不是直接伤害；18%应作用在哪一层（元素损伤积累量/元素伤害）需核，不能直接乘到法术主伤或元素爆发伤害。",
+        "仅对“精英或领袖”敌人；敌人类别判定及BOSS/领袖标签需核。",
+        "提升的元素损伤类型随干员/技能而异，本特性没有说明；5 人 mode=append 且文本逐字相同。"
+      ],
+      "operatorIds": [
+        "char_1042_phatm2",
+        "char_245_cello",
+        "char_4102_threye",
+        "char_4223_botany",
+        "char_487_bobb"
+      ]
+    },
+    "RIT-Y": {
+      "classification": "conditional_calculation",
+      "scope": "target_enemy",
+      "conditions": [
+        "敌人在塑心攻击范围内",
+        "目标受到元素伤害（仅元素伤害类型）"
+      ],
+      "summary": "攻击范围内敌人受到10%的元素脆弱。",
+      "applicability": "对攻击范围内的敌人施加10%元素脆弱，只放大其受到的元素伤害。当前自身主伤为法术时无收益；若技能/天赋/其他来源造成元素伤害，且敌人在范围内，可按条件×1.10（与其它脆弱如何叠加/取最高需核）。没有元素伤害管道时该条不产生伤害。",
+      "risks": [
+        "“元素脆弱”只放大元素伤害，不能写成通用“脆弱”（全部伤害）或对法术主伤生效。",
+        "范围离开后立刻失效还是持续、是否刷新、与其它元素脆弱取最高还是加算，原文未给。",
+        "塑心自身以元素损伤积累为主；需确认其技能/天赋何时造成元素伤害，不能仅凭“元素脆弱”认为法术普攻吃加成。",
+        "仅塑心 1 人，mode=append。"
+      ],
+      "operatorIds": [
+        "char_245_cello"
+      ]
+    },
+    "RPR-X": {
+      "classification": "special_review",
+      "scope": "self_all_damage",
+      "conditions": [
+        "攻击命中攻击范围内所有敌人（群体）",
+        "目标位于自身前方一横排时攻击力提升至160%（基础为150%）",
+        "假日威龙陈额外：trait.text 混入天赋【节约风气】的“此等级下”描述修正注记（非特性机制）"
+      ],
+      "summary": "更新为攻击范围内所有敌人；对前方一横排敌人攻击力提升至160%。假日威龙陈另混入节约风气注记。",
+      "applicability": "单目标模型只能在前方一横排条件成立时用160%攻击倍率，且原文的群体攻击方式未建模；假日威龙陈的※注是天赋描述修正，不应当作特性伤害效果。",
+      "risks": [
+        "假日威龙陈的 trait.text 混入天赋【节约风气】描述修正：不是特性效果，若当特性追加会把无关概率词条带入特性和伤害模型；需回源分字段。",
+        "其注记写“此等级下”“实际应为20%/20%”，与 module.talents[] 的 stage2 自身23%、stage3 自身25%不同，疑似对应模组1级/未升级天赋文本；不可用这条※注覆盖2/3级天赋。",
+        "“前方一横排”的格定义、群体攻击方式、160%攻击力倍率的乘区与其他攻击力%加算需核对。",
+        "5人共享部分为 update 替换基础150%→160%；假日威龙陈同时有 RPR-Y（另一模组），不能同装/叠加。"
+      ],
+      "operatorIds": [
+        "char_1013_chen2",
+        "char_279_excu",
+        "char_346_aosta",
+        "char_4203_kichi",
+        "char_440_pinecn"
+      ]
+    },
+    "RPR-Y": {
+      "classification": "damage_irrelevant",
+      "scope": "non_damage",
+      "conditions": [],
+      "summary": "部署费用减少，※已计入基础数值。仅假日威龙陈；属部署费用，与自身伤害无关。",
+      "applicability": "不进入伤害计算；stages[] 已载 deployCost=-8，※称已计入基础数值，勿重复扣费。",
+      "risks": [
+        "避免重复扣费。",
+        "部署费用不影响伤害。",
+        "与 RPR-X 是同一干员的两个不同模组，不能同时装备。"
+      ],
+      "operatorIds": [
+        "char_1013_chen2"
+      ]
+    },
+    "SBL-X": {
+      "classification": "damage_irrelevant",
+      "scope": "non_damage",
+      "conditions": [
+        "自身生命值低于50%时"
+      ],
+      "summary": "生命值低于50%时，获得25%的庇护。",
+      "applicability": "庇护属于承伤减免，不直接增加输出；可入生存模型，当前自身伤害公式不计。若减伤改变低血线技能窗口，需另与技能时序联动。",
+      "risks": [
+        "“庇护”的减伤公式及与其它减伤的叠加需核，不能当作攻击或治疗。",
+        "阈值是严格低于50%，不是≤50%。"
+      ],
+      "operatorIds": [
+        "char_1030_noirc2",
+        "char_188_helage",
+        "char_337_utage",
+        "char_4121_zuole",
+        "char_475_akafyu"
+      ]
+    },
+    "SBL-Y": {
+      "classification": "damage_irrelevant",
+      "scope": "non_damage",
+      "conditions": [
+        "被击倒时",
+        "单次部署只触发1次"
+      ],
+      "summary": "被击倒时不撤退且回复30%生命（单次部署只触发1次）。",
+      "applicability": "一次免退场并回复30%生命，无自身输出规则；可延长站场，但额外输出时间须由独立时间轴建模，不能直接把回血折算为伤害。",
+      "risks": [
+        "30%的结算基数及是否受其它上限修正影响需按游戏规则核对。",
+        "“单次部署只触发1次”在再部署后的重置边界需核。"
+      ],
+      "operatorIds": [
+        "char_188_helage",
+        "char_4121_zuole"
+      ]
+    },
+    "SIE-X": {
+      "classification": "conditional_calculation",
+      "scope": "self_all_damage",
+      "conditions": [
+        "目标重量等级大于等于3（重量较重）"
+      ],
+      "summary": "攻击重量等级≥3的敌人时攻击力提升至115%。6名攻城手文本一致；条件为重量。",
+      "applicability": "已知目标重量等级≥3时对相应攻击套用115%攻击力倍率；重量<3不生效。单目标模型需重量输入，默认不假定。",
+      "risks": [
+        "重量等级数据需另取；重量≥3是明确阈值，但“重量较重”是否还有其它判定需核。",
+        "115%是攻击力倍率，不是伤害倍率。",
+        "是否所有技能/附加伤害都适用，原文只写“攻击…时”，逐技能核对；早露/提丰同时有 SIE-Y，不能同装。"
+      ],
+      "operatorIds": [
+        "char_197_poca",
+        "char_2012_typhon",
+        "char_363_toddi",
+        "char_4043_erato",
+        "char_4062_totter",
+        "char_4221_ju"
+      ]
+    },
+    "SIE-Y": {
+      "classification": "special_review",
+      "scope": "self_all_damage",
+      "conditions": [
+        "按目标与自身距离：越远伤害越高",
+        "最高提升12%（原文未给出距离分档/线性公式）"
+      ],
+      "summary": "攻击越远的敌人造成的伤害越高，最高提升12%。2名攻城手（早露、提丰）文本一致，无※注。",
+      "applicability": "只能确定“距离越远越高、上限+12%”；缺分档注记，当前无法仅凭特性建立精确距离函数。单目标模型若用需先取得距离-增伤对应表。",
+      "risks": [
+        "与 BLA-X/DEA-X 不同，此文本没有“1格起、4格最大、线性”的※注，不得照搬分档公式。",
+        "距离度量与目标格定义待核。",
+        "“伤害越高（最高提升12%）”是伤害提升区间，不是攻击力倍率。",
+        "早露/提丰同时有 SIE-X 与 SIE-Y（两个不同模组），不能同时装备/合并。"
+      ],
+      "operatorIds": [
+        "char_197_poca",
+        "char_2012_typhon"
+      ]
+    },
+    "SO-α": {
+      "classification": "special_review",
+      "scope": "mixed",
+      "conditions": [
+        "电弧：在【岁的界园志异】中",
+        "机械师：在【沉沦者的黑流树海】中，目标被自身或召唤物阻挡"
+      ],
+      "summary": "同名两套机制：电弧在岁的界园志异中召唤物上限+5且有25%概率回收；机械师在黑流树海中攻击被自身或召唤物阻挡的敌人时攻击力提升至150%。",
+      "applicability": "两套主题模式与机制互不兼容，不能按 SO-α 统一套模板；电弧依赖召唤物/概率，机械师依赖自身或召唤物阻挡，需分别建模。",
+      "risks": [
+        "电弧与机械师分属不同主题模式，效果不可互相套用。",
+        "电弧有 25% 概率与召唤物回收，机械师有阻挡归属条件。",
+        "SO-β 是电弧的另一模组（额外攻击一个目标），不可与 SO-α 合并。"
+      ],
+      "operatorIds": [
+        "char_4195_radian",
+        "char_4230_mcnist"
+      ]
+    },
+    "SO-β": {
+      "classification": "special_review",
+      "scope": "self_all_damage",
+      "conditions": [
+        "在【岁的界园志异】中"
+      ],
+      "summary": "在【岁的界园志异】中，自身额外攻击一个目标。",
+      "applicability": "在岁界园模式下，电弧自身攻击额外多打一个目标，属于多目标攻击；未说明额外目标的伤害倍率/目标选择/是否可对同一目标。当前单目标模型需扩展为双目标分别计算；SO-α/β 不可合并。",
+      "risks": [
+        "SO-β 与 SO-α 是电弧的两套不同模组：SO-β 是额外攻击目标，SO-α 是召唤物上限/回收；不可合并。",
+        "“额外攻击一个目标”是额外一个目标，不是额外一段伤害/倍率；是否承受完整攻击力、是否触发攻击特效/多段/治疗等未说明。",
+        "仅【岁的界园志异】生效，常规模式无效；mode=append，仅电弧 1 人。"
+      ],
+      "operatorIds": [
+        "char_4195_radian"
+      ]
+    },
+    "SOC-X": {
+      "classification": "special_review",
+      "scope": "mixed",
+      "conditions": [
+        "攻击造成法术伤害",
+        "通过击倒敌人生成召唤物",
+        "可攻击自身召唤物阻挡的敌人",
+        "攻击力提升至115%"
+      ],
+      "summary": "更新为：法伤、击倒敌人可生成召唤物、可攻击召唤物阻挡的敌人，且攻击力提升至115%。死芒文本含plus-circle异常串。",
+      "applicability": "115%可作为攻击力倍率，但同一文本混有召唤物生成与可攻击目标改变，当前自身单目标模型无法整体套用；需先单独拆出115%并另建召唤物。仅死芒、莫菲丝。",
+      "risks": [
+        "“plus-circle”是异常模板标记，不应原样进入规则文本；需回源确认真实图标/词义。",
+        "“击倒敌人生成召唤物”的召唤物属性/数量/上限/持续时间在天赋里有（如复燃），特性只述生成；需分开建模。",
+        "“可攻击到自身召唤物阻挡的敌人”改变可攻击集合，不是伤害倍率。",
+        "update 替换基础特性文本；115%攻击力倍率的乘区、与召唤物伤害归属需核对。"
+      ],
+      "operatorIds": [
+        "char_4152_morphs",
+        "char_450_necras"
+      ]
+    },
+    "SOC-Y": {
+      "classification": "description_only",
+      "scope": "none",
+      "conditions": [],
+      "summary": "攻击范围扩大，原文记为“3-18”。仅特克诺；无伤害数值规则。",
+      "applicability": "只改变可攻击格集合；当前模型不解析“3-18”范围码，需范围表解码。仅特克诺。",
+      "risks": [
+        "“3-18”是范围表代码/编码，不能猜成坐标区间；需查范围模板或实测。",
+        "攻击范围扩大可能间接改变可命中目标，但不是伤害数值。"
+      ],
+      "operatorIds": [
+        "char_4164_tecno"
+      ]
+    },
+    "SOL-X": {
+      "classification": "conditional_calculation",
+      "scope": "self_all_damage",
+      "conditions": [
+        "阻挡敌人时"
+      ],
+      "summary": "阻挡敌人时攻击力和防御力各+8％。",
+      "applicability": "自身阻挡状态已知时可对攻击力应用+8%修正；防御+8%不进入自身输出。当前单目标模型须由外部传入阻挡标志，不得默认已阻挡。",
+      "risks": [
+        "“各+8％”同时含攻击与防御，只计算攻击时不能把防御项并入伤害。",
+        "须核攻击力百分比与攻击倍率、最终伤害的乘区及叠加顺序。",
+        "原文使用全角％且条件不可省略。"
+      ],
+      "operatorIds": [
+        "char_112_siege",
+        "char_115_headbr",
+        "char_149_scave",
+        "char_198_blackd",
+        "char_362_saga",
+        "char_4026_vulpis",
+        "char_420_flamtl",
+        "char_488_buildr"
+      ]
+    },
+    "SOL-Y": {
+      "classification": "damage_irrelevant",
+      "scope": "non_damage",
+      "conditions": [
+        "首次部署时"
+      ],
+      "summary": "首次部署时部署费用-4。",
+      "applicability": "属于部署费用调整，不进入自身伤害公式；仅在首次部署计费与开局时序中使用，再部署不得沿用。",
+      "risks": [
+        "仅首次部署生效，不等于每次再部署。",
+        "费用减少会改变开局顺序和技能循环，但无直接伤害数值。"
+      ],
+      "operatorIds": [
+        "char_102_texas",
+        "char_112_siege",
+        "char_349_chiave",
+        "char_362_saga",
+        "char_4023_rfalcn",
+        "char_4026_vulpis",
+        "char_420_flamtl"
+      ]
+    },
+    "SPC-X": {
+      "classification": "description_only",
+      "scope": "none",
+      "conditions": [],
+      "summary": "攻击范围扩大，原文记为“3-1”。5名扩散术师一致；无伤害数值规则。",
+      "applicability": "只改变可攻击格集合，不直接改变伤害数值；当前单目标模型不解析“3-1”范围码，需另取范围表解码。",
+      "risks": [
+        "“3-1”是范围表代码还是格子编码原文未说明，需查游戏范围模板/实测，不能猜成坐标或坐标区间。",
+        "范围扩大影响可攻击目标与索敌，可能间接改变有效伤害；属攻击范围层。",
+        "数据仅存一份 trait.text，模组等级是否改变范围代码待核。"
+      ],
+      "operatorIds": [
+        "char_1011_lava2",
+        "char_109_fmout",
+        "char_2015_dusk",
+        "char_213_mostma",
+        "char_373_lionhd"
+      ]
+    },
+    "SPC-Y": {
+      "classification": "damage_irrelevant",
+      "scope": "non_damage",
+      "conditions": [],
+      "summary": "部署费用减少，※已计入基础数值。7名扩散术师一致；属部署费用，与自身伤害无关。",
+      "applicability": "不进入伤害计算；stages[] 已载 deployCost=-8，※称已计入基础数值，勿重复扣费。",
+      "risks": [
+        "若面板已计入，再次应用会有重复扣费风险（stages[] 三阶段均 deployCost=-8）。",
+        "部署费用不改变单次伤害，仅影响部署节奏。"
+      ],
+      "operatorIds": [
+        "char_166_skfire",
+        "char_2015_dusk",
+        "char_213_mostma",
+        "char_253_greyy",
+        "char_341_sntlla",
+        "char_4031_liesel",
+        "char_4141_marcil"
+      ]
+    },
+    "SPT-X": {
+      "classification": "description_only",
+      "scope": "target_enemy",
+      "conditions": [
+        "敌人在攻击范围内且处于隐匿状态时"
+      ],
+      "summary": "攻击范围内敌人的隐匿效果失效。",
+      "applicability": "是攻击范围内隐匿敌人的可见/可索敌权限，不提供伤害数值；当前单目标伤害模型可在“可选目标”层登记，但不能算数值。",
+      "risks": [
+        "“隐匿效果失效”不等于造成伤害/破隐易伤；不要当成伤害倍率。",
+        "只作用于攻击范围内；范围外隐匿敌人仍隐匿。",
+        "不同敌人的隐匿来源/层级需核；与SPT-Y射程+1可联动，但都是描述型。"
+      ],
+      "operatorIds": [
+        "char_1034_jesca2",
+        "char_107_liskam",
+        "char_4137_udflow",
+        "char_4194_rmixer",
+        "char_457_blitz"
+      ]
+    },
+    "SPT-Y": {
+      "classification": "description_only",
+      "scope": "mixed",
+      "conditions": [
+        "部分技能不受此影响"
+      ],
+      "summary": "攻击距离+1（部分技能不受此影响）。",
+      "applicability": "只改攻击距离+1（部分技能不受此影响），属射程/索敌范围，不提供伤害数值；不进入伤害公式。",
+      "risks": [
+        "是攻击距离+1（格），不是伤害+1或攻击力+1。",
+        "部分技能不受影响，需逐技能核对，不能对所有技能统一加范围。",
+        "仅涤火杰西卡、信仰搅拌机2人；其他哨戒铁卫无SPT-Y。"
+      ],
+      "operatorIds": [
+        "char_1034_jesca2",
+        "char_4194_rmixer"
+      ]
+    },
+    "SUM-X": {
+      "classification": "special_review",
+      "scope": "non_damage",
+      "conditions": [
+        "部署首个召唤物时"
+      ],
+      "summary": "首个召唤物部署时不消耗部署位（场上最后一个召唤物撤退或被击倒时不返还部署位）。",
+      "applicability": "只改变召唤物部署位占用与返还，不改变自身伤害；需在召唤物部署/撤退/击倒时序中建模。当前单目标自身伤害模型不适用；若召唤物参与输出，须按召唤物实体另算。",
+      "risks": [
+        "“首个召唤物”的判定（按部署顺序/场上存在？）、再部署或替换时是否重置需核。",
+        "括号说明最后一个召唤物撤退/被击倒时不返还部署位，是例外；不可只读前半句。",
+        "只影响部署位经济，不直接增伤。"
+      ],
+      "operatorIds": [
+        "char_242_otter",
+        "char_248_mgllan",
+        "char_336_folivo",
+        "char_4140_lasher"
+      ]
+    },
+    "SUM-Y": {
+      "classification": "special_review",
+      "scope": "non_damage",
+      "conditions": [],
+      "summary": "召唤物持有上限+3，召唤物部署费用减少；※按召唤物名称给出具体减费。",
+      "applicability": "只改变召唤物的持有上限与部署费用，不改变自身伤害；但费用/上限影响召唤物部署与循环，需按召唤物名称读取对应减费，不能把※不同变体合并。当前单目标自身伤害模型不适用。",
+      "risks": [
+        "基础句“召唤物部署费用减少”没给具体数额；实际减费只在※中，且同一模组不同召唤物数值不同，不能统一成“所有召唤物-1”。",
+        "※注记是实际数值来源，删除※只剩无数值的主干；不能按去空白/去※合并三个人。",
+        "持有上限+3是持有上限，不等于同时部署上限；“部署费用减少”也不直接增加伤害。",
+        "3 人 mode=append、主干逐字相同。"
+      ],
+      "operatorIds": [
+        "char_110_deepcl",
+        "char_2023_ling",
+        "char_248_mgllan"
+      ]
+    },
+    "SWO-X": {
+      "classification": "special_review",
+      "scope": "self_skill",
+      "conditions": [
+        "陈/柏喙/战车：自身技能发动期间造成的伤害",
+        "艾丽妮/锏：由技能造成的伤害"
+      ],
+      "summary": "技能期间造成的伤害提升10%（陈/柏喙/战车）；艾丽妮、锏为技能造成的伤害提升10%。",
+      "applicability": "三人为技能期间全部伤害，二人为技能来源伤害；不能按同一口径套用。用技能窗口模型前须先选对版本；艾丽妮/锏不能自动等同于技能期间的附加伤害。",
+      "risks": [
+        "“技能期间”与“技能造成的”存在范围差异，不能仅去空白合并。",
+        "是否含附加/触发伤害、普攻与技能伤害的归属、持续伤害的触发时点需核。",
+        "均为10%但乘区未说明（增伤/攻击/最终伤害），不能擅入固定乘区。"
+      ],
+      "operatorIds": [
+        "char_010_chen",
+        "char_252_bibeak",
+        "char_4009_irene",
+        "char_4116_blkkgt",
+        "char_459_tachak"
+      ]
+    },
+    "SWO-Y": {
+      "classification": "direct_calculation",
+      "scope": "self_all_damage",
+      "conditions": [],
+      "summary": "攻击时无视敌人70点的防御力。",
+      "applicability": "攻击时可直接将目标防御按固定70点削减；适用于自身物理伤害的单段或技能命中，但必须按每次命中与目标防御模型处理，不是增伤百分比。",
+      "risks": [
+        "固定无视70点防御，不是70%防御，也不是攻击力+70。",
+        "固定穿防与百分比减防/穿防的先后、目标防御不足70及叠加规则需核。",
+        "非物理伤害不应套用防御忽视；多段攻击是否每段都减70需按逐次命中处理。"
+      ],
+      "operatorIds": [
+        "char_010_chen",
+        "char_301_cutter",
+        "char_4009_irene",
+        "char_4116_blkkgt"
+      ]
+    },
+    "TAC-X": {
+      "classification": "damage_irrelevant",
+      "scope": "ally",
+      "conditions": [
+        "援军受到其自身阻挡单位的伤害时（原文“自身”的指代需核）"
+      ],
+      "summary": "援军受到来自自身阻挡单位的伤害降低15%。",
+      "applicability": "是援军的承伤减免，不是输出增益；当前自身伤害公式不使用。只有建立召唤物承伤/存活模型时才按来源判定，不能拿它提高自身或援军伤害。",
+      "risks": [
+        "“自身阻挡单位”的“自身”指援军还是干员存在指代歧义，须查完整说明。",
+        "减免对象是援军受到的伤害，不是自身造成伤害，也不是伤害提升。",
+        "15%的减伤乘区及援军阻挡关系需核。"
+      ],
+      "operatorIds": [
+        "char_249_mlyss",
+        "char_4228_closur",
+        "char_427_vigil",
+        "char_476_blkngt"
+      ]
+    },
+    "TAC-Y": {
+      "classification": "special_review",
+      "scope": "mixed",
+      "conditions": [
+        "已选择战术点并召唤援军",
+        "敌人被援军阻挡（嘲讽等级+1）",
+        "自身攻击被援军阻挡的敌人"
+      ],
+      "summary": "可召唤援军；被援军阻挡的敌人嘲讽等级+1，自身攻击该目标时攻击力提升至165%。原文含plus-circle占位残留。",
+      "applicability": "需建模战术点召援、阻挡与嘲讽，再对自身条件攻击套165%；外部确认目标是援军阻挡时才可用该倍率。召唤物伤害不纳入自身单目标公式。",
+      "risks": [
+        "原文“援军阻挡…”前混入字面量“plus-circle”，是异常占位；不可当技能名，也不应静默删去。",
+        "嘲讽等级+1影响友方索敌，不等同于伤害提升。",
+        "攻击提升至165%为mode=update，覆盖基础150%，不可叠加。",
+        "援军生成、阻挡与多目标关系需单独建模。"
+      ],
+      "operatorIds": [
+        "char_249_mlyss",
+        "char_4147_mitm",
+        "char_427_vigil",
+        "char_452_bstalk"
+      ]
+    },
+    "TAC-Δ": {
+      "classification": "special_review",
+      "scope": "mixed",
+      "conditions": [
+        "自身或援军造成伤害时"
+      ],
+      "summary": "自身与援军造成伤害时附带相当于12%伤害的侵蚀损伤。",
+      "applicability": "是自身与援军两种来源的元素损伤积累；须单独建立侵蚀损伤条、抗性/爆发与援军模型。当前自身单目标HP伤害公式只能算基础伤害，不能把12%当直接生命伤害。",
+      "risks": [
+        "来源包含自身和援军，不能只算自身。",
+        "“12%伤害”的基数、每段触发、侵蚀积累效率与爆发伤害需核。",
+        "侵蚀损伤不是直接生命伤害，需按元素模型处理。"
+      ],
+      "operatorIds": [
+        "char_249_mlyss"
+      ]
+    },
+    "TRP-X": {
+      "classification": "special_review",
+      "scope": "mixed",
+      "conditions": [
+        "使用陷阱时"
+      ],
+      "summary": "多萝西：陷阱费-1、可同时部署+3，并混入天赋【共振装置】更新；望：陷阱费-1、可同时部署+1。",
+      "applicability": "update均改陷阱费用与同时部署数量，非直接伤害数值；多萝西的trait.text还明示“天赋【共振装置】更新 可以使用8个共振装置（最多拥有13个）…部署后立刻在召唤2个共振装置”，而modules[].talents stage2写召唤3个、stage3写3个+50%概率额外召唤1个；必须按模组阶段取用，不能把2当满级。望无天赋更新文字。",
+      "risks": [
+        "trait.text混入天赋【共振装置】更新（多萝西）；该段不是纯特性，分类/建模时需拆出交给天赋侧。",
+        "多萝西“部署后立刻…召唤2个”与talents[] stage2/3“召唤3个/3个+50%额外1个”不同，疑为stage1与stage2/3的差异，需按阶段核对。",
+        "陷阱费-1/可同时部署数量提升本身不进入单段伤害式；陷阱伤害与触发在talent/skill中另算。",
+        "望的trait只改陷阱费与数量，不含召唤/天赋文字；不要套多萝西文本。",
+        "type为TRP-X，与TRP-Y/TRP-Δ不同；多萝西另有TRP-Y互斥。"
+      ],
+      "operatorIds": [
+        "char_2027_wang",
+        "char_4048_doroth"
+      ]
+    },
+    "TRP-Y": {
+      "classification": "special_review",
+      "scope": "mixed",
+      "conditions": [
+        "部署陷阱时（20%概率）"
+      ],
+      "summary": "有20%概率部署造成2倍伤害的陷阱；※对应陷阱在部署后获得红色提示。",
+      "applicability": "陷阱部署时20%概率造成2倍伤害，属概率触发；由哪枚/哪种陷阱触发、与陷阱基础伤害的乘算（是否“最终伤害×2”）需按陷阱实体建模；当前模型无陷阱与概率分支。",
+      "risks": [
+        "概率20%明确；不能未经核实就按期望×1.2或其它方式自动折算。",
+        "“造成2倍伤害”的乘区（攻击力/最终伤害）与作用范围未明；需查具体陷阱。",
+        "对应陷阱部署后红色提示为表现（原文“红色的 提示”缺图标），不影响伤害。",
+        "仅4人（罗宾、霜华、多萝西、钼铅）；艾拉为TRP-Δ、望为TRP-X，勿混。"
+      ],
+      "operatorIds": [
+        "char_4048_doroth",
+        "char_4171_wulfen",
+        "char_451_robin",
+        "char_458_rfrost"
+      ]
+    },
+    "TRP-Δ": {
+      "classification": "special_review",
+      "scope": "mixed",
+      "conditions": [
+        "携带进入战斗后（※注）"
+      ],
+      "summary": "自身可额外部署在近战位，陷阱可额外部署在远程位；※携带进入战斗后，将自身部署类型改为。",
+      "applicability": "仅艾拉：部署位置/类型规则，无伤害数值；PRTS_INTRINSICS的※注在“将自身部署类型改为”处截断，本地原始wikitext可见目标为<全部位>（被清洗器当HTML去除）。当前模型不进入伤害式，但需人工确认部署类型。",
+      "risks": [
+        "PRTS_INTRINSICS的trait.text末尾缺“全部位”（原wikitext为<全部位>被清洗）；引用原文时不能自行补词。",
+        "“自身可额外部署在近战位/陷阱在远程位”是部署资格，不是伤害/射程数值。",
+        "陷阱实体/数量/伤害另见trap数据；本特性不含。",
+        "仅艾拉1人；她只有TRP-Δ，不涉及TRP-Y。"
+      ],
+      "operatorIds": [
+        "char_4123_ela"
+      ]
+    },
+    "UMD-X": {
+      "classification": "damage_irrelevant",
+      "scope": "target_enemy",
+      "conditions": [
+        "对目标造成虚弱效果（原文未写触发时点；按特性追加通常为攻击命中，需核）"
+      ],
+      "summary": "对目标造成10％虚弱效果，持续2秒。",
+      "applicability": "“虚弱”是降低目标攻击力，不是“脆弱”（目标受伤增加），因此不增加自身伤害；当前伤害模型不计入，仅可作为敌方减攻/生存减伤。原文全角％；触发时点与刷新/叠层未写。",
+      "risks": [
+        "“虚弱”≠“脆弱”：前者降低目标攻击力，后者放大其受到的伤害；本规则不应写进增伤乘区。",
+        "“对目标造成”的触发时点、持续2秒是否刷新/可叠加、10％是否全角及是否随等级变化需核。",
+        "prts-intrinsics 的 tags/signals 为空，docs 也将初雪该模组列为未命中标签；不能据标签有无判断机制。",
+        "4 人 mode=append 且文本逐字相同。"
+      ],
+      "operatorIds": [
+        "char_174_slbell",
+        "char_206_gnosis",
+        "char_254_vodfox",
+        "char_4079_haini"
+      ]
+    },
+    "UMD-Y": {
+      "classification": "conditional_calculation",
+      "scope": "self_skill",
+      "conditions": [
+        "攻击范围内存在精英或领袖敌人时"
+      ],
+      "summary": "攻击范围内存在精英或领袖敌人时技力自然恢复速度+0.25/秒。",
+      "applicability": "条件成立时自然技力回复速度+0.25/秒；不进入单段伤害乘区，只影响技能循环/覆盖率。当前单个技能窗口模型若假定技能已开启，没有直接增益；需扩展到多轮技能时序后才有意义。",
+      "risks": [
+        "只加“自然恢复”速度；与其它技力光环/回复的叠算（取最高/加算）未在本特性说明。",
+        "“精英或领袖”的敌人类别定义、同场多个是否仍只触发一次、敌人离开范围后的失效需核。",
+        "0.25/秒是SP资源规则，不是伤害+25%；不得写入伤害乘区。",
+        "仅灵知、德·托莱多 2 人，mode=append，文本逐字相同。"
+      ],
+      "operatorIds": [
+        "char_206_gnosis",
+        "char_393_toledo"
+      ]
+    },
+    "UNY-X": {
+      "classification": "damage_irrelevant",
+      "scope": "non_damage",
+      "conditions": [
+        "受到自身阻挡单位的伤害时"
+      ],
+      "summary": "受到来自自身阻挡单位的伤害降低15%。",
+      "applicability": "仅降低受到自身阻挡单位伤害15%，属承伤削减，不进入自身输出伤害；需知道伤害来源是否为自身阻挡。",
+      "risks": [
+        "是受到的伤害降低15%，不是造成伤害提升15%。",
+        "来源须为自身阻挡的单位；非阻挡/友方来源不适用。",
+        "只对自身，不作用于友军。"
+      ],
+      "operatorIds": [
+        "char_163_hpsts",
+        "char_311_mudrok",
+        "char_4065_judge",
+        "char_4130_luton",
+        "char_4207_branch"
+      ]
+    },
+    "UNY-Y": {
+      "classification": "conditional_calculation",
+      "scope": "self_all_damage",
+      "conditions": [
+        "周围8格没有友方干员时"
+      ],
+      "summary": "周围8格没有友方干员时，攻击力和防御力+8%。",
+      "applicability": "若周围8格没有友方干员，攻击力+8%可进入攻击力乘区（同条件防御+8%非伤害）；缺口：需周围8格友军状态，不能默认触发。",
+      "risks": [
+        "“周围8格”含斜角八格，不含自身；需站位/友军状态。",
+        "“友方干员”是否含召唤物/装置需核。",
+        "攻击力+8%是百分比加成，乘区及与技能加算顺序待核；防御+8%不进自身伤害。",
+        "条件不满足时无该加成。"
+      ],
+      "operatorIds": [
+        "char_311_mudrok",
+        "char_4065_judge"
+      ]
+    },
+    "WAH-X": {
+      "classification": "damage_irrelevant",
+      "scope": "non_damage",
+      "conditions": [],
+      "summary": "自身获得抵抗且更不容易受到敌人的攻击。",
+      "applicability": "“抵抗”缩短自身受到的异常状态持续时间，“更不容易受到敌人的攻击”降低敌方索敌优先级；均不增加自身伤害。当前伤害模型不计入，仅可作为生存/受击模型输入。",
+      "risks": [
+        "“抵抗”是状态持续时间缩短（通常50%），不是伤害减免或增伤；具体比例/覆盖状态需核。",
+        "“更不容易受到敌人的攻击”是受击权重/仇恨描述，非伤害规则。",
+        "3 人 mode=append 且文本逐字相同。"
+      ],
+      "operatorIds": [
+        "char_348_ceylon",
+        "char_4042_lumen",
+        "char_436_whispr"
+      ]
+    },
+    "WAH-Y": {
+      "classification": "damage_irrelevant",
+      "scope": "ally",
+      "conditions": [],
+      "summary": "拥有较大治疗范围，治疗较远目标时治疗量不再降低。",
+      "applicability": "mode=update 移除基础特性中远距离治疗量降为80%的惩罚，只提高治疗量；无自身伤害。当前伤害模型不计入。",
+      "risks": [
+        "update 消除的是治疗量衰减，不是伤害衰减/增伤；不要把“不再降低”当作自身伤害提高。",
+        "治疗范围与“较远目标”的边界如何定义原文未展开。",
+        "3 人 mode=update 且文本逐字相同。"
+      ],
+      "operatorIds": [
+        "char_385_finlpp",
+        "char_4042_lumen",
+        "char_4173_nowell"
+      ]
+    },
+    "WDM-X": {
+      "classification": "damage_irrelevant",
+      "scope": "ally",
+      "conditions": [],
+      "summary": "恢复友方单位生命，并回复相当于攻击力60%的元素损伤（可以回复未受伤友方单位的元素损伤）。",
+      "applicability": "mode=update 仅把对友方的元素损伤回复量由基础 50% 攻击力更新为 60%；无自身伤害。当前伤害模型不计入；若建治疗/元素损伤回复模型，按 60% 攻击力处理。",
+      "risks": [
+        "“元素损伤”是友方元素损伤值/损伤条的回复，不是对敌元素伤害；60% 不是伤害倍率。",
+        "update 只改 50%→60%；不要与基础 50% 叠加，也不要把 tags 的 attack.scale 当伤害。",
+        "5 人 mode=update 且文本逐字相同。"
+      ],
+      "operatorIds": [
+        "char_1016_agoat2",
+        "char_4041_chnut",
+        "char_4114_harold",
+        "char_449_glider",
+        "char_473_mberry"
+      ]
+    },
+    "WDM-Y": {
+      "classification": "damage_irrelevant",
+      "scope": "non_damage",
+      "conditions": [
+        "攻击范围内存在受到元素损伤的友方单位时"
+      ],
+      "summary": "攻击范围内存在受到元素损伤的友方单位时，攻击速度+8。",
+      "applicability": "行医以治疗和回复友方元素损伤为业，本特性给自身+8攻击速度，只改变治疗/回复频率，不产生自身伤害。当前伤害模型不计入；若建治疗模型可按条件提高攻速。",
+      "risks": [
+        "+8是攻击速度，不是攻击力/伤害；对行医只影响治疗频率。该类型仅纯烬艾雅法拉（char_1016_agoat2），其三个技能均为治疗/元素损伤屏障，没有自身伤害技能（技能 tags 中的 damage.attackScale 900% 实为“元素损伤屏障”吸收量，不能按伤害读取）。",
+        "“受到元素损伤”的判定（损伤值>0、正在爆发、还是受到元素伤害）原文未说明。",
+        "若未来同分支出现伤害技能需重评；本条仅针对当前数据。"
+      ],
+      "operatorIds": [
+        "char_1016_agoat2"
+      ]
+    },
+    "XAH-X": {
+      "classification": "damage_irrelevant",
+      "scope": "ally",
+      "conditions": [],
+      "summary": "恢复友方单位生命，且会在3个友方单位间跳跃，每次跳跃治疗量降低15%。",
+      "applicability": "mode=update 把治疗链每次跳跃的衰减由基础 25% 更新为 15%，只影响治疗量；无自身伤害。当前伤害模型不计入。",
+      "risks": [
+        "update 是治疗衰减 25%→15%，不是伤害倍率；跳跃发生在友方单位之间，不是伤害弹射。",
+        "跳跃次数/衰减是每次跳跃后的治疗量，具体是从第二次开始降 15% 还是别的方式需核；不要与基础 25% 叠加。",
+        "4 人 mode=update 且文本逐字相同。"
+      ],
+      "operatorIds": [
+        "char_4071_peper",
+        "char_4139_papyrs",
+        "char_4179_monstr",
+        "char_4224_turdus"
+      ]
+    }
+  }
+}

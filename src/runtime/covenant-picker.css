@@ -1,0 +1,27 @@
+.covenant-picker-field { position: relative; }
+.covenant-picker-control { position: relative; }
+.covenant-search-shell { display: flex; align-items: center; gap: 6px; }
+.covenant-search-shell > .icon { flex: 0 0 auto; color: var(--dim); }
+.covenant-combobox-input { flex: 1; width: 100%; min-width: 0; border: 0; outline: none; background: transparent; padding: 10px 0; color: var(--text); }
+.covenant-combobox-toggle { position: absolute; top: 1px; right: 1px; display: inline-flex; align-items: center; justify-content: center; width: 34px; height: calc(100% - 2px); padding: 0; border: 0; border-radius: 8px; background: transparent; color: var(--dim); cursor: pointer; }
+.covenant-combobox-toggle:hover { color: var(--text); background: var(--surface-soft); }
+.covenant-combobox-chevron { width: 7px; height: 7px; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: rotate(45deg) translateY(-2px); }
+.covenant-picker-field.is-open .covenant-combobox-chevron { transform: rotate(-135deg) translateY(-2px); }
+.covenant-picker-field .covenant-search-shell { padding-right: 36px; }
+.covenant-combobox-panel { position: absolute; z-index: 40; top: calc(100% + 4px); left: 0; right: 0; max-height: 320px; overflow: auto; border: 1px solid var(--line-strong, var(--line)); border-radius: 10px; background: var(--surface); box-shadow: 0 12px 28px rgba(0, 0, 0, .18); }
+.covenant-combobox-panel[hidden], .covenant-option[hidden], .covenant-combobox-empty[hidden] { display: none; }
+.covenant-combobox-head { position: sticky; top: 0; z-index: 1; display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 10px; border-bottom: 1px solid var(--line); background: var(--surface-soft); color: var(--dim); font-size: 10.5px; }
+.covenant-combobox-keyhint { font-family: var(--mono); font-size: 9px; white-space: nowrap; }
+.covenant-options { display: flex; flex-direction: column; padding: 4px; }
+.covenant-option { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; width: 100%; padding: 8px; border: 0; border-radius: 8px; background: transparent; color: var(--text); text-align: left; cursor: pointer; }
+.covenant-option:hover, .covenant-option.is-active { background: var(--primary-soft); }
+.covenant-option-main { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.covenant-option-title { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; }
+.covenant-option-title strong { font-size: 12.5px; }
+.covenant-option-title small { color: var(--dim); font-size: 10px; }
+.covenant-option-effect { color: var(--dim); font-size: 10.5px; line-height: 1.5; }
+.covenant-option-side { display: flex; align-items: center; flex: 0 0 auto; flex-direction: column; gap: 4px; color: var(--dim); font-size: 10px; }
+.covenant-option-tag { padding: 1px 6px; border: 1px solid var(--primary-line); border-radius: 999px; background: var(--primary-soft); color: var(--primary-strong); font-size: 9.5px; white-space: nowrap; }
+.covenant-option-tag.is-reference { border-color: var(--line); background: var(--surface-soft); color: var(--muted, var(--dim)); }
+.covenant-combobox-empty { padding: 12px 10px; color: var(--dim); font-size: 11px; }
+.covenant-native-select { display: none; }

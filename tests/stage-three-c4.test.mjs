@@ -1,0 +1,265 @@
+import './helpers/load-default-data.mjs';
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { calculate } from '../src/runtime/application/calculate.js';
+import { standardAdapter } from '../src/runtime/adapters/standard.js';
+import { decodeState, encodeState } from '../src/runtime/application/share.js';
+import { getOperatorById } from '../src/runtime/data/prts-dataset.js';
+import { automaticCounts, setConditionDefaultMode } from '../src/runtime/mechanics/condition-inputs.js';
+import {
+  createInitialState, setOperatorSelection, setSkillSelection, setSkillLevelSelection, setTalentInput,
+  setModuleSelection, setModuleStageSelection,
+} from '../src/runtime/state/defaults.js';
+
+setConditionDefaultMode('full');
+const run = state => calculate(state, { adapter: standardAdapter });
+const close = (actual, expected, message = '') => assert.ok(
+  Math.abs(actual - expected) <= 1e-6 * Math.max(1, Math.abs(expected)), `${message}${actual} != ${expected}`);
+const setup = (id, skill, level = 10) => setSkillLevelSelection(
+  setSkillSelection(setOperatorSelection(createInitialState(), id), skill), level);
+const hit = (value, defense) => Math.max(value - defense, value * 0.05);
+const SWO_X_SKILL_DAMAGE = 1.1;
+
+const BLKKGT_S2_SCALE = [2.2,2.3,2.35,2.5,2.6,2.7,2.8,2.9,3,3.1];
+const SAGA_S3_ATK = [0.4,0.5,0.6,0.7,0.8,0.9,1,1.1,1.2,1.3];
+const ORCHD2_S1_BASE = [0.8,0.85,0.9,1,1.1,1.15,1.2,1.3,1.45,1.6];
+const ORCHD2_S1_RAPID = [1.2,1.2,1.2,1.4,1.4,1.4,1.6,1.8,1.8,2];
+const ORCHD2_S2_LOOP = [1.2,1.25,1.3,1.35,1.4,1.45,1.5,1.6,1.7,1.8];
+const ORCHD2_S2_END = [2.4,2.45,2.5,2.55,2.6,2.65,2.7,2.8,2.9,3];
+
+test('锏 S2 十档必触发且阻挡仅切换 2/3 段', () => {
+  const id = 'char_4116_blkkgt';
+  const blockedKey = 'char_4116_blkkgt:skill:sk2:blockedTarget';
+  for (let i = 0; i < 10; i++) {
+    let state = setup(id, 'sk2', i + 1);
+    state = setTalentInput(state, id + ':talent:2:targetTrembling', false);
+    state.enemy = { ...state.enemy, defense: 1500, resistance: 0 };
+    const { summary: m, executions, coverage } = run(state);
+    assert.equal(m.measure, 'hit');
+    assert.equal(m.hitsPerAttack, 2);
+    assert.equal(Boolean(m.singleCast), false);
+    assert.equal(executions.length, 1);
+    assert.equal(executions[0].expectedCount, 2);
+    assert.equal(m.proc.chance, 1);
+    assert.equal(m.proc.scale, 1.6);
+    const scale = BLKKGT_S2_SCALE[i];
+    const boosted = hit(m.finalAtk * scale * 1.6, 1500);
+    close(m.finalDamage, boosted, `Lv.${i + 1} 单段必触发 `);
+    close(m.roundDamage, boosted * 2, `Lv.${i + 1} 两段必触发 `);
+    assert.match(coverage.missing.join(' '), /阻挡|三段/);
+    const blocked = run(setTalentInput(state, blockedKey, true));
+    const bm = blocked.summary;
+    assert.equal(bm.measure, 'hit');
+    assert.equal(bm.hitsPerAttack, 3);
+    assert.equal(bm.singleCast, true);
+    assert.equal(bm.proc.chance, 1);
+    assert.equal(bm.proc.scale, 1.6);
+    close(bm.finalDamage, boosted, `Lv.${i + 1} 阻挡单段 `);
+    close(bm.roundDamage, boosted * 3, `Lv.${i + 1} 阻挡三段 `);
+    assert.equal(blocked.executions.length, 1);
+    assert.equal(blocked.executions[0].expectedCount, 3);
+    assert.equal(blocked.executions[0].hits, 3);
+  }
+  let lv10 = setup(id, 'sk2', 10);
+  lv10 = setTalentInput(lv10, id + ':talent:2:targetTrembling', false);
+  lv10.enemy = { ...lv10.enemy, defense: 0, resistance: 0 };
+  const m10 = run(lv10).summary;
+  close(m10.finalAtk, 685, '专三基础攻击 ');
+  close(m10.roundDamage, 6795.2, '专三0防潜一无模组 ');
+  const op = getOperatorById(id);
+  const x = op.modules.find(module => module.type === 'SWO-X');
+  assert.ok(x, '锏 SWO-X 模组缺失');
+  let xState = setModuleSelection(lv10, x.id);
+  xState = setModuleStageSelection(xState, 2);
+  const x2 = run(xState).summary;
+  assert.equal(x2.proc.chance, 1);
+  assert.equal(x2.proc.scale, 1.65);
+  close(x2.roundDamage, x2.finalAtk * 3.1 * 1.65 * 2 * SWO_X_SKILL_DAMAGE, 'SWO-X 二级不重复乘 ');
+  const x2Blocked = run(setTalentInput(xState, blockedKey, true)).summary;
+  assert.equal(x2Blocked.hitsPerAttack, 3);
+  assert.equal(x2Blocked.proc.scale, 1.65);
+  close(x2Blocked.roundDamage, x2Blocked.finalAtk * 3.1 * 1.65 * 3 * SWO_X_SKILL_DAMAGE, 'SWO-X 二级阻挡 ');
+  xState = setModuleStageSelection(xState, 3);
+  const x3 = run(xState).summary;
+  assert.equal(x3.proc.chance, 1);
+  assert.equal(x3.proc.scale, 1.7);
+  close(x3.roundDamage, x3.finalAtk * 3.1 * 1.7 * 2 * SWO_X_SKILL_DAMAGE, 'SWO-X 三级不重复乘 ');
+});
+
+test('嵯峨 S3 十档窗口与低血追加次数独立结算', () => {
+  const id = 'char_362_saga';
+  const key = 'char_362_saga:skill:sk3:explicitCount';
+  for (let i = 0; i < 10; i++) {
+    const state = setup(id, 'sk3', i + 1);
+    state.enemy = { ...state.enemy, defense: 200, resistance: 0 };
+    const baseRun = run(state);
+    const m = baseRun.summary;
+    assert.equal(m.measure, 'window');
+    assert.equal(m.windowDuration, 20);
+    assert.equal(m.frames, 47);
+    assert.equal(m.attackRounds, 12);
+    assert.equal(m.hitsPerAttack, 1);
+    assert.equal(m.hitCount, 12);
+    close(m.finalAtk, m.baseAttack * (1 + SAGA_S3_ATK[i]), `Lv.${i + 1} 攻击力 `);
+    const single = hit(m.finalAtk, 200);
+    close(m.roundDamage, single, `Lv.${i + 1} 单轮 `);
+    close(m.totalDamage, single * 12, `Lv.${i + 1} 总伤 `);
+    assert.equal(baseRun.executions.length, 1);
+    const extraRun = run(setTalentInput(state, key, 3));
+    const em = extraRun.summary;
+    assert.equal(extraRun.executions.length, 2);
+    assert.equal(em.attackRounds, 12);
+    assert.equal(em.hitCount, 12);
+    close(em.roundDamage, single, `Lv.${i + 1} 追加不改单轮 `);
+    close(em.totalDamage, single * 15, `Lv.${i + 1} 追加总伤 `);
+    const row = extraRun.executions.find(item => item.id === 'saga-s3-lowhp');
+    assert.ok(row);
+    assert.equal(row.trigger, 'explicitCount');
+    assert.equal(row.expectedCount, 3);
+    close(row.singleDamage, single, `Lv.${i + 1} 追加单次 `);
+    close(row.total, single * 3, `Lv.${i + 1} 追加合计 `);
+    const capped = run(setTalentInput(state, key, 99)).summary;
+    close(capped.totalDamage, single * 24, `Lv.${i + 1} 追加上限 `);
+    const zero = run(setTalentInput(state, key, 0));
+    assert.equal(zero.executions.length, 1);
+    close(zero.summary.totalDamage, single * 12, `Lv.${i + 1} 零追加 `);
+  }
+});
+
+test('焰狐龙梓兰 S1 两组箭数按实际命中结算且刚连射可关闭', () => {
+  const id = 'char_1048_orchd2';
+  const baseKey = 'char_1048_orchd2:skill:sk1:explicitCount';
+  const chargeKey = 'char_1048_orchd2:skill:sk1:hasCharge';
+  const rapidKey = 'char_1048_orchd2:skill:sk1:rapidHits';
+  for (let i = 0; i < 10; i++) {
+    let state = setup(id, 'sk1', i + 1);
+    state = setTalentInput(state, id + ':talent:1:firstSkill', false);
+    state = setTalentInput(state, id + ':talent:2:deployWindow', false);
+    state.enemy = { ...state.enemy, defense: 200, resistance: 0 };
+    const baseRun = run(state);
+    const m = baseRun.summary;
+    assert.equal(m.measure, 'hit');
+    assert.equal(m.hitsPerAttack, 1);
+    assert.equal(m.singleCast, true);
+    assert.equal(m.castRounds, 1);
+    assert.equal(baseRun.executions.length, 1);
+    const atk = m.finalAtk;
+    const baseHit = hit(atk * ORCHD2_S1_BASE[i], 200);
+    close(m.finalDamage, baseHit, `Lv.${i + 1} 单箭 `);
+    close(m.roundDamage, baseHit, `Lv.${i + 1} 单箭轮伤 `);
+    close(m.castDamage, baseHit, `Lv.${i + 1} 单箭合计 `);
+    const four = run(setTalentInput(state, baseKey, 4));
+    assert.equal(four.summary.hitsPerAttack, 4);
+    assert.equal(four.executions[0].expectedCount, 4);
+    assert.equal(four.executions[0].hits, 4);
+    close(four.executions[0].total, baseHit * 4, `Lv.${i + 1} 四箭 `);
+    close(four.summary.castDamage, baseHit * 4, `Lv.${i + 1} 四箭合计 `);
+    close(run(setTalentInput(state, baseKey, 99)).summary.castDamage, baseHit * 4, `Lv.${i + 1} 四箭上限 `);
+    const charged = run(setTalentInput(state, chargeKey, true));
+    const cm = charged.summary;
+    assert.equal(charged.executions.length, 2);
+    const rapidRow = charged.executions.find(item => item.id === 'orchd2-s1-rapid');
+    assert.ok(rapidRow);
+    assert.equal(rapidRow.trigger, 'explicitCount');
+    assert.equal(rapidRow.expectedCount, 5);
+    const rapidHit = hit(atk * ORCHD2_S1_RAPID[i], 200);
+    close(rapidRow.singleDamage, rapidHit, `Lv.${i + 1} 刚连射单箭 `);
+    close(rapidRow.total, rapidHit * 5, `Lv.${i + 1} 刚连射五箭 `);
+    close(cm.castDamage, baseHit + rapidHit * 5, `Lv.${i + 1} 一起释放合计 `);
+    close(cm.roundDamage, baseHit, `Lv.${i + 1} 刚连射不改基础轮伤 `);
+    assert.equal(charged.executions[0].expectedCount, 1);
+  }
+  let state = setup(id, 'sk1', 10);
+  state = setTalentInput(state, id + ':talent:2:deployWindow', false);
+  state = setTalentInput(state, chargeKey, true);
+  state = setTalentInput(state, rapidKey, 2);
+  state = setTalentInput(state, baseKey, 3);
+  state.enemy = { ...state.enemy, defense: 200, resistance: 0 };
+  const mixed = run(state);
+  const atk = mixed.summary.finalAtk;
+  const baseHit = hit(atk * ORCHD2_S1_BASE[9] * 1.15, 200);
+  const rapidHit = hit(atk * ORCHD2_S1_RAPID[9] * 1.15, 200);
+  close(mixed.summary.castDamage, baseHit * 3 + rapidHit * 2, '混合命中 ');
+  const rapidRow = mixed.executions.find(item => item.id === 'orchd2-s1-rapid');
+  assert.ok(rapidRow);
+  close(rapidRow.singleDamage, rapidHit, '刚连射继承强击瓶专家 ');
+  const none = run(setTalentInput(setTalentInput(setup(id, 'sk1', 10), chargeKey, true), rapidKey, 0));
+  assert.equal(none.executions.length, 1);
+});
+
+test('焰狐龙梓兰 S2 十档实际中箭与固定落地冲击分别扣防', () => {
+  const id = 'char_1048_orchd2';
+  const key = 'char_1048_orchd2:skill:sk2:explicitCount';
+  for (let i = 0; i < 10; i++) {
+    let state = setup(id, 'sk2', i + 1);
+    state = setTalentInput(state, id + ':talent:1:firstSkill', false);
+    state = setTalentInput(state, id + ':talent:2:deployWindow', false);
+    state.enemy = { ...state.enemy, defense: 200, resistance: 0 };
+    const baseRun = run(state);
+    const m = baseRun.summary;
+    assert.equal(m.measure, 'hit');
+    assert.equal(m.singleCast, true);
+    assert.equal(m.castRounds, 1);
+    assert.equal(m.hitsPerAttack, 1);
+    assert.equal(baseRun.executions.length, 2);
+    const atk = m.finalAtk;
+    const arrowHit = hit(atk * ORCHD2_S2_LOOP[i], 200);
+    const landingHit = hit(atk * ORCHD2_S2_END[i], 200);
+    assert.equal(baseRun.executions[0].id, 'primary');
+    assert.equal(baseRun.executions[0].expectedCount, 1);
+    close(baseRun.executions[0].singleDamage, arrowHit, `Lv.${i + 1} 单箭 `);
+    assert.equal(baseRun.executions[1].name, '落地冲击');
+    assert.equal(baseRun.executions[1].damageType, 'physical');
+    assert.equal(baseRun.executions[1].expectedCount, 1);
+    close(baseRun.executions[1].singleDamage, landingHit, `Lv.${i + 1} 落地 `);
+    close(m.roundDamage, arrowHit + landingHit, `Lv.${i + 1} 合计 `);
+    close(m.castDamage, arrowHit + landingHit, `Lv.${i + 1} 释放合计 `);
+    assert.equal(m.skillHits, 2);
+    const twelve = run(setTalentInput(state, key, 12));
+    const tm = twelve.summary;
+    assert.equal(tm.hitsPerAttack, 12);
+    assert.equal(twelve.executions[0].expectedCount, 12);
+    assert.equal(twelve.executions[0].hits, 12);
+    close(twelve.executions[0].singleDamage, arrowHit, `Lv.${i + 1} 十二箭单箭 `);
+    close(twelve.executions[0].total, arrowHit * 12, `Lv.${i + 1} 十二箭 `);
+    close(twelve.executions[1].singleDamage, landingHit, `Lv.${i + 1} 落地不随箭数 `);
+    close(tm.castDamage, arrowHit * 12 + landingHit, `Lv.${i + 1} 十二箭合计 `);
+    assert.equal(tm.skillHits, 13);
+    close(run(setTalentInput(state, key, 99)).summary.castDamage, arrowHit * 12 + landingHit, `Lv.${i + 1} 箭数上限 `);
+  }
+  let floorState = setup(id, 'sk2', 10);
+  floorState = setTalentInput(floorState, id + ':talent:1:firstSkill', false);
+  floorState = setTalentInput(floorState, id + ':talent:2:deployWindow', false);
+  floorState = setTalentInput(floorState, key, 12);
+  floorState.enemy = { ...floorState.enemy, defense: 10000, resistance: 0 };
+  const floorM = run(floorState).summary;
+  close(floorM.castDamage, 12 * floorM.finalAtk * ORCHD2_S2_LOOP[9] * 0.05 + floorM.finalAtk * ORCHD2_S2_END[9] * 0.05, '逐段保底 ');
+});
+
+test('C4 次数与阻挡开关可分享并在快速计算回落默认', () => {
+  let s1 = setup('char_1048_orchd2', 'sk1');
+  s1 = setTalentInput(setTalentInput(setTalentInput(s1, 'char_1048_orchd2:skill:sk1:hasCharge', true), 'char_1048_orchd2:skill:sk1:rapidHits', 2), 'char_1048_orchd2:skill:sk1:explicitCount', 3);
+  const restoredS1 = decodeState(encodeState(s1));
+  assert.equal(restoredS1.talentInputs['char_1048_orchd2:skill:sk1:explicitCount'], 3);
+  assert.equal(restoredS1.talentInputs['char_1048_orchd2:skill:sk1:hasCharge'], true);
+  assert.equal(restoredS1.talentInputs['char_1048_orchd2:skill:sk1:rapidHits'], 2);
+  close(run(restoredS1).summary.castDamage, run(s1).summary.castDamage, 'S1 分享 ');
+  const quickS1 = automaticCounts(restoredS1);
+  assert.equal(Object.hasOwn(quickS1.talentInputs, 'char_1048_orchd2:skill:sk1:explicitCount'), false);
+  assert.equal(run(quickS1).summary.hitsPerAttack, 1);
+  let s2 = setTalentInput(setup('char_1048_orchd2', 'sk2'), 'char_1048_orchd2:skill:sk2:explicitCount', 12);
+  const restoredS2 = decodeState(encodeState(s2));
+  assert.equal(restoredS2.talentInputs['char_1048_orchd2:skill:sk2:explicitCount'], 12);
+  close(run(restoredS2).summary.castDamage, run(s2).summary.castDamage, 'S2 分享 ');
+  close(run(automaticCounts(restoredS2)).summary.castDamage, run(setup('char_1048_orchd2', 'sk2')).summary.castDamage, 'S2 快速 ');
+  let saga = setTalentInput(setup('char_362_saga', 'sk3'), 'char_362_saga:skill:sk3:explicitCount', 5);
+  const restoredSaga = decodeState(encodeState(saga));
+  assert.equal(restoredSaga.talentInputs['char_362_saga:skill:sk3:explicitCount'], 5);
+  close(run(restoredSaga).summary.totalDamage, run(saga).summary.totalDamage, '嵯峨分享 ');
+  close(run(automaticCounts(restoredSaga)).summary.totalDamage, run(setup('char_362_saga', 'sk3')).summary.totalDamage, '嵯峨快速 ');
+  let blocked = setTalentInput(setup('char_4116_blkkgt', 'sk2'), 'char_4116_blkkgt:skill:sk2:blockedTarget', true);
+  const restoredBlocked = decodeState(encodeState(blocked));
+  assert.equal(restoredBlocked.talentInputs['char_4116_blkkgt:skill:sk2:blockedTarget'], true);
+  close(run(restoredBlocked).summary.roundDamage, run(blocked).summary.roundDamage, '锏分享 ');
+  close(run(automaticCounts(restoredBlocked)).summary.roundDamage, run(blocked).summary.roundDamage, '锏快速 ');
+});
